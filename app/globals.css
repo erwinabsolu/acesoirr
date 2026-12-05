@@ -331,3 +331,29 @@ button { font-family: inherit; }
 .barre-flottante input::placeholder { color: var(--ink); }
 .barre-flottante button { width: 62px; height: 62px; flex: none; border-radius: 50%; border: 0; background: var(--red); color: #fff; display: grid; place-items: center; cursor: pointer; }
 @media (max-width: 720px) { .barre-flottante input { font-size: 17px; } .barre-flottante button { width: 56px; height: 56px; } }
+.barre-ou { background: transparent; padding: 0; box-shadow: 0 14px 34px rgba(246, 0, 38, 0.28); }
+.barre-ou form { background: var(--red); color: #fff; padding: 8px 8px 8px 26px; }
+.barre-ou input { color: #fff; }
+.barre-ou input::placeholder { color: #fff; }
+.barre-ou button { background: #fff; color: var(--red); }
+
+/* Page metier facon liste */
+.hero-liste { background: #fdeff1; padding: 48px 0 110px; }
+.hero-liste h1 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.32; max-width: 22ch; }
+.hero-liste ul { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; font-size: 20px; }
+.hero-liste li { display: flex; gap: 14px; align-items: center; }
+.hero-liste li span:first-child { font-size: 26px; width: 32px; text-align: center; }
+.carte-avis-global { position: relative; margin: -70px auto 0; max-width: var(--max); padding: 0 24px; }
+.carte-avis-global > div { background: #fff; border-radius: 40px; box-shadow: var(--ombre); padding: 30px; text-align: center; display: grid; gap: 14px; font-size: 21px; max-width: 620px; }
+.carte-avis-global .etoiles-ligne { vertical-align: middle; }
+.fil-ariane { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 17px; margin: 40px 0 28px; }
+.fil-ariane a { text-decoration: none; }
+.fil-ariane a:hover { color: var(--red-text); }
+.titre-liste { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.3; margin-bottom: 32px; }
+.page-liste { padding-bottom: 140px; }
+@media (max-width: 720px) {
+  .hero-liste { padding: 32px 0 96px; }
+  .hero-liste ul { font-size: 18px; }
+  .carte-avis-global > div { padding: 24px; font-size: 19px; }
+  .grille { grid-template-columns: 1fr; gap: 40px; }
+}

@@ -59,7 +59,7 @@ export default async function Accueil() {
             </h2>
             <div className="grille">
               {annonces.map((a) => (
-                <CarteCommunicant key={a.id} a={a} note={notes.get(a.id)} />
+                <CarteCommunicant key={a.id} a={a} note={notes.get(a.id)} href={`/recherche?metier=${a.metiers[0] ?? ''}&premier=${a.slug}`} />
               ))}
             </div>
           </div>

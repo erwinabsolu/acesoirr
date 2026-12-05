@@ -24,9 +24,9 @@ export function lieuAnnonce(a: { ville: string | null; a_distance: boolean; se_d
   return a.ville || (a.a_distance ? 'À distance' : '');
 }
 
-export function CarteCommunicant({ a, note }: { a: AnnonceCarte; note?: Note }) {
+export function CarteCommunicant({ a, note, href }: { a: AnnonceCarte; note?: Note; href?: string }) {
   return (
-    <Link href={`/c/${a.slug}`} className="carte">
+    <Link href={href ?? `/c/${a.slug}`} className="carte">
       <div className="carte-image">
         {a.photo_url ? (
           <img src={a.photo_url} alt={`Photo de ${a.prenom}`} loading="lazy" />
