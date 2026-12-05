@@ -322,3 +322,12 @@ button { font-family: inherit; }
 .pied a { text-decoration: none; margin-right: 18px; display: inline-block; padding: 10px 0; }
 .pied a:hover { color: var(--red-text); }
 .souligne { text-decoration: underline; }
+
+/* Barre de recherche flottante (suit le defilement apres le hero) */
+.barre-flottante { position: fixed; left: 50%; bottom: 18px; width: min(680px, calc(100% - 32px)); transform: translate(-50%, 140%); transition: transform 0.28s ease, opacity 0.28s ease; opacity: 0; z-index: 35; background: #ffd0d7; border-radius: 999px; padding: 7px; pointer-events: none; }
+.barre-flottante.visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.barre-flottante form { display: flex; align-items: center; background: var(--white); border-radius: 999px; padding: 7px 7px 7px 26px; gap: 10px; }
+.barre-flottante input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: 700 18px var(--font); color: var(--ink); }
+.barre-flottante input::placeholder { color: var(--ink); }
+.barre-flottante button { width: 62px; height: 62px; flex: none; border-radius: 50%; border: 0; background: var(--red); color: #fff; display: grid; place-items: center; cursor: pointer; }
+@media (max-width: 720px) { .barre-flottante input { font-size: 17px; } .barre-flottante button { width: 56px; height: 56px; } }

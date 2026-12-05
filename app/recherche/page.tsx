@@ -3,6 +3,7 @@ import { IconeCheck, IconeLieu, ICONES_METIERS } from '@/components/Icones';
 import { LeadForm } from '@/components/LeadForm';
 import { METIERS, SECTEURS, metierLabel, slugify } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
+import { BarreFlottante } from '@/components/BarreFlottante';
 import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -63,7 +64,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
                 <IconeCheck size={22} /> Vos vidéos tournées enfin montées et publiées
               </li>
             </ul>
-            <div className="barre">
+            <div className="barre" id="barre-hero">
               <form action="/recherche" role="search">
                 <label className="champ">
                   <Icone size={24} />
@@ -173,6 +174,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
           </div>
         </div>
       </section>
+      <BarreFlottante />
     </main>
   );
 }

@@ -3,6 +3,7 @@ import { CarteCommunicant, CHAMPS_CARTE, type AnnonceCarte } from '@/components/
 import { ICONES_METIERS, IconeEtoile } from '@/components/Icones';
 import { METIERS, metierLabel } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
+import { BarreFlottante } from '@/components/BarreFlottante';
 import { createClient } from '@/lib/supabase/server';
 import { VILLES } from '@/lib/villes';
 
@@ -23,7 +24,7 @@ export default async function Accueil() {
     <main>
       <section className="hero-centre">
         <h1>Trouvez le communicant qui fait vos vidéos</h1>
-        <div className="barre">
+        <div className="barre" id="barre-hero">
           <form action="/recherche" role="search">
             <label className="champ">
               <ICONES_METIERS.monteur size={24} />
@@ -105,6 +106,7 @@ export default async function Accueil() {
           </div>
         </div>
       </section>
+      <BarreFlottante />
     </main>
   );
 }
