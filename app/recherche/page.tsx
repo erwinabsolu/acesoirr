@@ -37,6 +37,10 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
           {ville && annonces.length ? ', dont ceux qui travaillent à distance' : ''}
         </p>
 
+        <input type="checkbox" id="voir-filtres" className="filtres-case" aria-label="Afficher les filtres" />
+        <label htmlFor="voir-filtres" className="btn btn-ghost filtres-bouton" aria-hidden="true">
+          Filtres
+        </label>
         <form className="filtres" method="get">
           <div className="field">
             <label htmlFor="f-metier">Métier</label>

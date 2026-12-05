@@ -206,3 +206,37 @@ p { margin: 0; }
 @media (max-width: 520px) { .photo-upload { flex-direction: column; text-align: center; } }
 .fiche .photo-vide-lien { aspect-ratio: 1; border-radius: 14px; background: var(--grey); display: grid; place-items: center; text-align: center; text-decoration: none; color: var(--red-text); font-weight: 800; padding: 20px; border: 2px dashed var(--edge); }
 .bandeau-proprio { background: var(--red-soft); border-radius: 14px; padding: 14px 18px; margin-top: 24px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-weight: 700; }
+
+/* ---- Mobile first : correctifs ---- */
+.profil > * { min-width: 0; }
+.texte, .profil h1, .carte .titre, .portfolio a, .encadre .texte, .bulle { overflow-wrap: anywhere; }
+.chip { padding: 12px 15px; }
+.pied a { display: inline-block; padding: 10px 0; }
+
+/* Menu mobile (sans JavaScript) */
+.menu-case { position: absolute; opacity: 0; pointer-events: none; }
+.menu-bouton { display: none; width: 44px; height: 44px; border: 1.5px solid var(--edge); border-radius: 12px; cursor: pointer; place-items: center; font-size: 20px; font-weight: 800; }
+.menu-mobile { display: none; }
+@media (max-width: 720px) {
+  .menu-bouton { display: grid; }
+  .menu-case:checked ~ .menu-mobile { display: grid; }
+  .menu-case:focus-visible + .wrap .menu-bouton { outline: 3px solid var(--red); outline-offset: 2px; }
+  .menu-mobile { border-top: 1px solid var(--edge); padding: 8px 20px 16px; gap: 2px; background: var(--white); }
+  .menu-mobile a { display: block; padding: 13px 0; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--grey); }
+}
+
+/* Filtres repliables sur mobile */
+.filtres-case { position: absolute; opacity: 0; pointer-events: none; }
+.filtres-bouton { display: none; }
+@media (max-width: 720px) {
+  .filtres-bouton { display: inline-flex; margin: 16px 0 4px; }
+  .filtres { display: none; }
+  .filtres-case:checked ~ .filtres { display: grid; }
+}
+
+/* Profil sur mobile : photo compacte */
+@media (max-width: 900px) {
+  .profil { padding-top: 20px; }
+  .fiche { padding: 16px; }
+  .fiche .photo, .fiche .photo-vide-lien { width: 128px; height: 128px; aspect-ratio: auto; border-radius: 50%; font-size: 14px; padding: 12px; }
+}

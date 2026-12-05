@@ -25,6 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <header className="header">
+          <input type="checkbox" id="menu" className="menu-case" aria-label="Ouvrir le menu" />
           <div className="wrap">
             <Link href="/" className="logo" aria-label="acesoirr, accueil">
               <img src="/logo.webp" alt="acesoirr" width={1369} height={337} />
@@ -47,8 +48,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   Connexion
                 </Link>
               )}
+              <label htmlFor="menu" className="menu-bouton" aria-hidden="true">
+                ☰
+              </label>
             </nav>
           </div>
+          <nav className="menu-mobile" aria-label="Menu">
+            <a href="/recherche">Trouver un communicant</a>
+            {profile?.role !== 'entreprise' && <a href="/devenir-communicant">Devenir communicant</a>}
+            {user ? <a href="/espace">Mon espace</a> : <a href="/inscription">Créer un compte</a>}
+          </nav>
         </header>
         {children}
         <footer className="pied">
