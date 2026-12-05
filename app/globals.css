@@ -357,3 +357,118 @@ button { font-family: inherit; }
   .carte-avis-global > div { padding: 24px; font-size: 19px; }
   .grille { grid-template-columns: 1fr; gap: 40px; }
 }
+
+/* =====================================================================
+   Normes d'interface (echelle typographique, grille de 8 px, cibles 44 px)
+   Mobile d'abord. Ces regles priment sur les valeurs ci-dessus.
+   ===================================================================== */
+:root {
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s10: 80px; --s12: 96px;
+  --t-corps: 17px; --t-petit: 14px; --t-legende: 15px;
+  --t-h1-hero: clamp(40px, 6.2vw, 72px);
+  --t-h1: clamp(32px, 4.4vw, 52px);
+  --t-h2: clamp(26px, 3vw, 36px);
+  --t-h3: 21px;
+  --gris-texte: #6f6966;
+}
+body { font-size: var(--t-corps); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.15; }
+.wrap, .narrow { padding-left: var(--s3); padding-right: var(--s3); }
+.muted, .aide { color: var(--gris-texte); }
+.small, .aide { font-size: var(--t-petit); }
+
+/* Cibles tactiles >= 44 px */
+.pill, .menu-bouton { min-height: 44px; }
+.btn { min-height: 48px; padding: var(--s2) var(--s3); font-size: var(--t-corps); }
+.btn-big { min-height: 56px; padding: 18px var(--s4); font-size: 18px; }
+.chip { min-height: 44px; padding: 12px var(--s2); }
+.input, .select { min-height: 52px; padding: 14px var(--s2); font-size: var(--t-corps); }
+.textarea { padding: var(--s2); font-size: var(--t-corps); }
+
+/* En-tete */
+.header .wrap { height: 72px; padding: 0 var(--s3); }
+@media (max-width: 720px) { .header .wrap { height: 64px; padding: 0 var(--s2); } }
+
+/* Accueil */
+.hero-centre { padding: var(--s8) var(--s3) var(--s8); }
+.hero-centre h1 { font-size: var(--t-h1-hero); line-height: 1.08; }
+.barre { margin-top: var(--s5); }
+.barre input, .barre select { font-size: 18px; }
+.bande-metiers { margin-top: var(--s4); padding: var(--s2) var(--s3); }
+.bande-metiers a { font-size: var(--t-legende); padding: var(--s1) var(--s2); }
+.section { padding: var(--s8) 0; }
+.section-titre { font-size: var(--t-h3); margin-bottom: var(--s3); }
+.grand-titre { font-size: var(--t-h2); margin-bottom: var(--s4); }
+.grille { gap: var(--s4) var(--s3); }
+.carte { gap: var(--s1); }
+.carte-image { border-radius: var(--s4); }
+.carte-image .voile { padding: var(--s8) var(--s3) var(--s3); }
+.carte-image .voile strong { font-size: 28px; line-height: 1.15; }
+.carte-image .voile span { font-size: var(--t-legende); }
+.carte .ligne-note, .carte .descr, .carte .prix { font-size: var(--t-legende); }
+.carte .ligne-note { margin-top: var(--s1); }
+.bloc-devenir .carte-texte { padding: var(--s5); gap: var(--s3); }
+.bloc-devenir .carte-texte h2 { font-size: var(--t-h2); }
+.bloc-devenir .carte-texte p { font-size: var(--t-corps); }
+.villes { gap: var(--s3); }
+.villes .colonne { padding: var(--s5) var(--s4); gap: var(--s4); border-radius: var(--s4); }
+.villes h3 { font-size: var(--t-h3); margin-bottom: var(--s1); }
+.villes a { font-size: var(--t-legende); padding: 6px 0; }
+
+/* Page metier */
+.hero-liste { padding: var(--s6) 0 var(--s12); }
+.hero-liste h1 { font-size: var(--t-h1); line-height: 1.2; }
+.hero-liste ul { margin-top: var(--s4); gap: var(--s2); font-size: 18px; }
+.carte-avis-global > div { padding: var(--s3) var(--s4); gap: var(--s1); font-size: 18px; border-radius: var(--s4); }
+.fil-ariane { margin: var(--s5) 0 var(--s3); font-size: var(--t-legende); }
+.titre-liste { font-size: var(--t-h2); line-height: 1.25; margin-bottom: var(--s4); }
+
+/* Fiche */
+.profil { gap: var(--s6); padding-top: var(--s5); }
+.profil h1 { font-size: var(--t-h1); line-height: 1.25; margin: var(--s3) 0 var(--s5); }
+.profil h2 { font-size: 26px; margin: var(--s6) 0 var(--s2); }
+.texte { font-size: var(--t-corps); line-height: 1.7; }
+.tag { font-size: var(--t-petit); padding: var(--s1) var(--s2); }
+.lieux span { padding: 12px var(--s3); font-size: var(--t-legende); }
+.fiche { padding: var(--s5) var(--s5); border-radius: var(--s5); }
+.fiche .nom { font-size: 32px; margin-top: var(--s2); }
+.fiche .stats { margin: var(--s4) 0 var(--s3); gap: var(--s2); }
+.fiche .stats div { font-size: var(--t-corps); }
+.fiche .stats strong { font-size: 21px; }
+.avis-carte { padding: var(--s3); border-radius: var(--s4); margin-bottom: var(--s2); }
+.avis-reponse { padding: var(--s3); border-radius: var(--s3); }
+
+/* Tunnel */
+.tunnel-page { padding: var(--s3) var(--s3) var(--s10); }
+.tunnel-grille { gap: var(--s8); }
+.carte-prof { padding: var(--s5) var(--s4); border-radius: var(--s5); }
+.carte-prof .nom { font-size: 30px; }
+.tunnel-droite h1 { font-size: var(--t-h1); }
+.tunnel-droite .sous-titre { font-size: 20px; }
+.tunnel-droite h2 { font-size: var(--t-h3); margin: var(--s5) 0 var(--s2); }
+.deux-champs { gap: var(--s3); margin-top: var(--s3); }
+.avantages { padding: var(--s4); gap: var(--s3); border-radius: var(--s4); }
+.avantages div { font-size: var(--t-corps); }
+.prix-pastille { font-size: 22px; padding: 12px var(--s3); }
+.modal { gap: var(--s2); padding: var(--s6) var(--s6) var(--s4); }
+.modal h2 { font-size: 28px; }
+
+/* Espace */
+.espace h1 { font-size: var(--t-h1); }
+.blocs { gap: var(--s3); margin: var(--s3) 0; }
+.bloc { padding: var(--s3); gap: var(--s2); }
+.bloc h2 { font-size: var(--t-h3); }
+
+@media (max-width: 720px) {
+  .hero-centre { padding: var(--s5) var(--s3) var(--s6); border-radius: 0 0 var(--s4) var(--s4); }
+  .section { padding: var(--s6) 0; }
+  .grille { gap: var(--s5); }
+  .bloc-devenir .carte-texte { padding: var(--s4) var(--s3); }
+  .villes .colonne { padding: var(--s4) var(--s3); }
+  .profil { padding-left: var(--s3); padding-right: var(--s3); }
+  .fiche { padding: var(--s4) var(--s3); }
+  .tunnel-page { padding: var(--s2) var(--s3) var(--s10); }
+  .carte-prof { padding: var(--s3); }
+  .avantages { padding: var(--s3); }
+  .modal { padding: var(--s6) var(--s3) var(--s4); }
+}
