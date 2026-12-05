@@ -156,7 +156,7 @@ export default async function DevenirCommunicant() {
         <div className="narrow">
           <h2 className="titre-gauche rouge">Votre argent, en direct</h2>
           {[
-            ['🐷', 'Définissez vos tarifs', 'C’est vous qui fixez votre prix. Celui affiché sur votre annonce est celui que vous avez choisi.'],
+            ['💶', 'Définissez vos tarifs', 'C’est vous qui fixez votre prix. Celui affiché sur votre annonce est celui que vous avez choisi.'],
             ['🪙', 'Aucune commission', 'acesoirr ne prend rien sur vos prestations : ni sur le premier client, ni sur les suivants.'],
             ['🤝', 'Paiement direct', 'L’entreprise vous règle directement, selon les conditions que vous convenez ensemble.'],
           ].map(([i, t, d]) => (
