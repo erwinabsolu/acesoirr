@@ -92,7 +92,7 @@ export function Inscription() {
       </div>
       <div className="field">
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" className="input" autoComplete="email" />
+        <input id="email" name="email" type="email" className="input" autoComplete="email" defaultValue={sp.get('email') || ''} />
       </div>
       <div className="field">
         <label htmlFor="password">Mot de passe</label>

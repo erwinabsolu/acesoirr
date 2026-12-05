@@ -11,9 +11,9 @@ export const metadata = {
 
 // Verbatims reels issus des entretiens avec des dirigeants (anonymises).
 const VERBATIMS = [
-  { qui: 'Dirigeant, covering automobile', texte: 'J’ai eu trois commandes derrière. Mais je ne prends pas le temps de faire les montages.' },
-  { qui: 'Dirigeant, transport routier', texte: 'Ah ben j’en ai plein. Si, si, vraiment, j’en ai plein.' },
-  { qui: 'Coach sportif', texte: 'C’est vraiment les montages qui me prennent le plus de temps.' },
+  { qui: 'Dirigeant', role: 'Covering automobile', texte: 'J’ai eu trois commandes derrière. Mais je ne prends pas le temps de faire les montages.' },
+  { qui: 'Dirigeant', role: 'Transport routier', texte: 'Ah ben j’en ai plein. Si, si, vraiment, j’en ai plein.' },
+  { qui: 'Coach', role: 'Sport et coaching', texte: 'C’est vraiment les montages qui me prennent le plus de temps.' },
 ];
 
 const FAQ = [
@@ -29,121 +29,151 @@ const FAQ = [
   },
 ];
 
+const ETAPES = [
+  ['01', 'Créez votre annonce gratuitement', 'Votre métier, un titre clair, votre méthode, votre zone, votre tarif, une vraie photo et vos réalisations. Elle est en ligne tout de suite.'],
+  ['02', 'Fixez vos conditions', 'Vos tarifs, votre zone, sur place ou à distance, le premier échange offert ou non : c’est vous qui décidez.'],
+  ['03', 'Recevez des demandes et acceptez', 'Les entreprises vous décrivent leur projet. Si le projet vous plaît, acceptez : vous recevez leurs coordonnées et travaillez en direct.'],
+];
+
 export default async function DevenirCommunicant() {
   const { supabase, user, profile } = await getSessionProfile();
-  const href = user && profile?.role === 'communicant' ? '/espace/annonce' : '/inscription?role=communicant&next=/espace/annonce';
+  const dejaCommunicant = !!user && profile?.role === 'communicant';
+  const hrefAnnonce = dejaCommunicant ? '/espace/annonce' : '/inscription?role=communicant&next=/espace/annonce';
   const { count } = await supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee');
   const nb = count ?? 0;
 
-  const cta = (
-    <Link href={href} className="btn btn-big">
-      Je crée mon annonce
-    </Link>
-  );
-
   return (
-    <main>
-      <section className="hero-liste">
-        <div className="wrap">
-          <h1>Faites des vidéos des entrepreneurs votre métier</h1>
-          <ul>
-            <li>
-              <span aria-hidden="true">🎬</span>
-              <span>Sur place, chez le client ou à distance</span>
-            </li>
-            <li>
-              <span aria-hidden="true">💶</span>
-              <span>Vous fixez vos tarifs, sans commission</span>
-            </li>
-            <li>
-              <span aria-hidden="true">🗓️</span>
-              <span>Vous choisissez les missions que vous acceptez</span>
-            </li>
-          </ul>
-          <div style={{ marginTop: 'var(--s5)' }}>{cta}</div>
+    <main className="page-devenir">
+      <section className="devenir-hero">
+        <div className="narrow">
+          <h1>Filmer, monter, publier : vivre de votre savoir-faire</h1>
+          <div className="carte-inscription">
+            <h2>Créez votre annonce</h2>
+            {dejaCommunicant ? (
+              <Link href="/espace/annonce" className="btn btn-big btn-block">
+                Gérer mon annonce
+              </Link>
+            ) : (
+              <form action="/inscription" method="get" className="stack">
+                <input type="hidden" name="role" value="communicant" />
+                <input type="hidden" name="next" value="/espace/annonce" />
+                <input className="input" type="email" name="email" placeholder="Email" autoComplete="email" aria-label="Email" required />
+                <button className="btn btn-big btn-block">Inscription par e-mail</button>
+              </form>
+            )}
+            {!user && (
+              <p className="muted" style={{ textAlign: 'center' }}>
+                Vous avez déjà un compte ?
+                <br />
+                <Link href="/connexion?next=/espace/annonce" style={{ fontWeight: 700, color: 'var(--ink)', textDecoration: 'none' }}>
+                  Connexion
+                </Link>
+              </p>
+            )}
+          </div>
+          <div className="devenir-intro">
+            <p>
+              Des artisans, des commerçants, des coachs et des transporteurs cherchent quelqu&apos;un pour filmer, monter et publier leurs vidéos.
+              Ils savent que la vidéo leur ramène des clients, ils n&apos;ont pas le temps de s&apos;en occuper.
+            </p>
+            <p>Vidéo, montage, réseaux sociaux, photo, motion design, graphisme : {METIERS.length} métiers recherchés.</p>
+            <ul>
+              <li>
+                <span aria-hidden="true">🎬</span> Travaillez <strong>sur place ou à distance</strong>
+              </li>
+              <li>
+                <span aria-hidden="true">💶</span> <strong>Fixez vos tarifs</strong>, sans commission
+              </li>
+              <li>
+                <span aria-hidden="true">🗓️</span> <strong>Choisissez</strong> les missions que vous acceptez
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="wrap">
-          <h2 className="grand-titre">Ils ont des vidéos qui attendent</h2>
-          <div className="trio">
+        <div className="narrow">
+          <h2 className="titre-centre">Ils ont des vidéos qui attendent</h2>
+          <div className="pile">
             {VERBATIMS.map((v) => (
-              <figure key={v.qui} className="citation">
-                <blockquote>« {v.texte} »</blockquote>
-                <figcaption>{v.qui}</figcaption>
+              <figure key={v.role} className="temoignage">
+                <figcaption>
+                  <strong>{v.qui}</strong>
+                  <span>{v.role}</span>
+                </figcaption>
+                <blockquote>{v.texte}</blockquote>
               </figure>
             ))}
           </div>
-          <p className="texte" style={{ marginTop: 'var(--s4)', maxWidth: '62ch' }}>
-            Des artisans, des commerçants, des coachs, des transporteurs savent que la vidéo leur ramène des clients. Ils filment, parfois. Ils ne
-            montent jamais. C&apos;est là que vous intervenez.
+          <h2 className="titre-gauche">Mettez votre talent au service des entreprises</h2>
+          <p className="texte">
+            Rejoindre acesoirr, c&apos;est rencontrer des dirigeants qui ont des choses à montrer : un savoir-faire, des chantiers, des clients
+            satisfaits. Vous transformez ce qu&apos;ils vivent chaque jour en contenus qui leur ramènent des clients.
+          </p>
+          <h2 className="titre-gauche">Des collaborations qui durent</h2>
+          <p className="texte">
+            Une entreprise qui publie régulièrement a besoin de vous chaque mois. Les avis laissés après chaque mission construisent votre
+            réputation, et votre réputation vous amène les demandes suivantes.
           </p>
         </div>
       </section>
 
-      <section className="section fond-gris">
-        <div className="wrap">
-          <h2 className="grand-titre">Comment devenir communicant acesoirr</h2>
-          <div className="trio">
-            {[
-              ['01', 'Créez votre annonce', 'Votre métier, un titre clair, votre méthode, votre zone, votre tarif, une vraie photo et vos réalisations. Elle est en ligne tout de suite.'],
-              ['02', 'Recevez des demandes', 'Les entreprises vous écrivent pour décrire leur projet. Vous recevez un email à chaque nouvelle demande.'],
-              ['03', 'Acceptez et travaillez en direct', 'Si le projet vous plaît, acceptez : vous recevez les coordonnées de l’entreprise et vous organisez la suite ensemble.'],
-            ].map(([n, t, d]) => (
-              <div key={n} className="etape-num">
-                <span className="numero">{n}</span>
-                <h3>{t}</h3>
-                <p className="muted">{d}</p>
-              </div>
-            ))}
-          </div>
+      <section className="section devenir-etapes">
+        <div className="narrow">
+          <h2 className="titre-centre">
+            Comment devenir
+            <br />
+            <span className="rouge-gros">communicant acesoirr ?</span>
+          </h2>
+          {ETAPES.map(([n, t, d], i) => (
+            <div key={n} className={`etape-alt${i % 2 ? ' gauche' : ''}`}>
+              <span className="numero">{n}</span>
+              <h3>{t}</h3>
+              <p className="texte">{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section devenir-confiance">
+        <div className="narrow">
+          <h2 className="titre-gauche">Nous sommes là pour vous</h2>
+          <p className="texte">
+            Quand on filme chez un client ou qu&apos;on travaille sur ses vidéos, la confiance compte. Vos coordonnées restent privées tant que
+            vous n&apos;avez pas accepté, et vous gardez le contrôle de chaque mission.
+          </p>
+          <ul className="coches">
+            <li>Des coordonnées personnelles protégées</li>
+            <li>Des entreprises engagées : elles paient un Pass pour vous écrire</li>
+            <li>Une annonce en ligne sans attente de validation</li>
+            <li>Des avis laissés uniquement par vos vrais clients</li>
+          </ul>
         </div>
       </section>
 
       <section className="section">
-        <div className="wrap">
-          <h2 className="grand-titre">Nous sommes là pour vous</h2>
-          <div className="quatuor">
-            {[
-              ['⚡', 'Annonce en ligne immédiatement', 'Pas d’attente de validation.'],
-              ['🎯', 'Des demandes qualifiées', 'Les entreprises paient un Pass pour vous écrire.'],
-              ['🔒', 'Vos coordonnées protégées', 'Partagées seulement si vous acceptez.'],
-              ['⭐', 'Des avis vérifiés', 'Seules les entreprises avec qui vous avez travaillé peuvent vous noter.'],
-            ].map(([i, t, d]) => (
-              <div key={t} className="point">
-                <span className="icone" aria-hidden="true">
-                  {i}
-                </span>
+        <div className="narrow">
+          <h2 className="titre-gauche rouge">Votre argent, en direct</h2>
+          {[
+            ['🐷', 'Définissez vos tarifs', 'C’est vous qui fixez votre prix. Celui affiché sur votre annonce est celui que vous avez choisi.'],
+            ['🪙', 'Aucune commission', 'acesoirr ne prend rien sur vos prestations : ni sur le premier client, ni sur les suivants.'],
+            ['🤝', 'Paiement direct', 'L’entreprise vous règle directement, selon les conditions que vous convenez ensemble.'],
+          ].map(([i, t, d]) => (
+            <div key={t} className="argent">
+              <div className="argent-titre">
+                <span aria-hidden="true">{i}</span>
                 <h3>{t}</h3>
-                <p className="muted">{d}</p>
               </div>
-            ))}
-          </div>
+              <p className="texte">{d}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="section fond-gris">
-        <div className="wrap">
-          <h2 className="grand-titre">Votre argent, en direct</h2>
-          <div className="trio">
-            {[
-              ['Vos tarifs', 'Vous fixez votre prix. Celui affiché sur votre annonce est celui que vous avez choisi.'],
-              ['0 % de commission', 'acesoirr ne prend rien sur vos prestations, ni sur le premier client ni sur les suivants.'],
-              ['Paiement direct', 'L’entreprise vous règle directement, selon ce que vous convenez ensemble.'],
-            ].map(([t, d]) => (
-              <div key={t} className="point">
-                <h3>{t}</h3>
-                <p className="muted">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <h2 className="grand-titre">acesoirr, c&apos;est</h2>
+        <div className="narrow">
+          <h2 className="titre-gauche">acesoirr, c&apos;est</h2>
           <div className="chiffres">
             <div>
               <strong>{nb}</strong>
@@ -161,30 +191,34 @@ export default async function DevenirCommunicant() {
         </div>
       </section>
 
-      <section className="section fond-gris">
-        <div className="wrap">
-          <h2 className="grand-titre">Réussir votre annonce</h2>
-          <ol className="conseils">
-            <li>
-              <strong>Un titre précis.</strong> Dites pour qui vous travaillez et ce que vous livrez : « Monteur vidéo pour artisans : vos vidéos de
-              téléphone en Reels prêts à publier ».
-            </li>
-            <li>
-              <strong>Une vraie photo de vous.</strong> Visage visible, lumière naturelle : les entreprises veulent savoir à qui elles parlent.
-            </li>
-            <li>
-              <strong>Vos réalisations.</strong> Deux ou trois liens suffisent, de préférence dans le secteur de vos futurs clients.
-            </li>
-            <li>
-              <strong>Répondre vite.</strong> Votre délai de réponse s&apos;affiche sur votre fiche. Une réponse dans la journée fait la différence.
-            </li>
-          </ol>
+      <section className="section">
+        <div className="narrow">
+          <div className="carte-liens rose">
+            <h2>Des entreprises par ville</h2>
+          </div>
+          <div className="deux-colonnes">
+            {VILLES.slice(0, 10).map(([v]) => (
+              <Link key={v} href={`/recherche?ville=${encodeURIComponent(v)}`}>
+                {v}
+              </Link>
+            ))}
+          </div>
+          <div className="carte-liens gris">
+            <h2>Tous nos métiers</h2>
+          </div>
+          <div className="deux-colonnes">
+            {METIERS.map((m) => (
+              <Link key={m.id} href={`/recherche?metier=${m.id}`}>
+                {metierLabel(m.id)}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <h2 className="grand-titre">Questions fréquentes</h2>
+      <section className="section fond-gris">
+        <div className="narrow">
+          <h2 className="titre-gauche">Les questions fréquentes</h2>
           <div className="faq">
             {FAQ.map((f) => (
               <details key={f.q}>
@@ -195,44 +229,17 @@ export default async function DevenirCommunicant() {
           </div>
           <p style={{ marginTop: 'var(--s3)' }}>
             <Link href="/cgu" className="lien">
-              Voir les conditions générales
+              Voir les conditions générales →
             </Link>
           </p>
         </div>
       </section>
 
-      <section className="section fond-gris">
-        <div className="wrap">
-          <h2 className="grand-titre">Des entreprises vous cherchent</h2>
-          <div className="liens-colonnes">
-            <div>
-              <h3>Par ville</h3>
-              {VILLES.slice(0, 10).map(([v]) => (
-                <Link key={v} href={`/recherche?ville=${encodeURIComponent(v)}`}>
-                  Communicants à {v}
-                </Link>
-              ))}
-            </div>
-            <div>
-              <h3>Par métier</h3>
-              {METIERS.map((m) => (
-                <Link key={m.id} href={`/recherche?metier=${m.id}`}>
-                  {metierLabel(m.id)}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="bandeau-final">
-            <h2>Votre première demande peut arriver cette semaine.</h2>
-            {cta}
-          </div>
-        </div>
-      </section>
+      <div className="cta-collant">
+        <Link href={hrefAnnonce} className="btn btn-big btn-block">
+          {dejaCommunicant ? 'Gérer mon annonce' : 'Je crée mon annonce'}
+        </Link>
+      </div>
     </main>
   );
 }
