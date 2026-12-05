@@ -40,7 +40,14 @@ export function Inscription() {
       },
     });
     setOccupe(false);
-    if (error) return setErreur(error.message.includes('registered') ? 'Un compte existe déjà avec cet email. Connecte-toi.' : "L'inscription n'a pas marché. Réessaie.");
+    if (error) {
+      if (error.status === 429 || error.code === 'over_email_send_rate_limit')
+        return setErreur("Trop d'inscriptions en peu de temps. Réessaie dans quelques minutes.");
+      if (error.code === 'user_already_exists' || error.message.includes('registered'))
+        return setErreur('Un compte existe déjà avec cet email. Connecte-toi.');
+      if (error.code === 'weak_password') return setErreur('Mot de passe trop faible : 8 caractères minimum, avec des lettres et des chiffres.');
+      return setErreur("L'inscription n'a pas marché. Réessaie.");
+    }
     if (data.session) {
       router.push(next);
       router.refresh();
