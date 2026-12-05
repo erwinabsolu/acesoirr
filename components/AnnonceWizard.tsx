@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { METIERS, SECTEURS, metierLabel, slugify } from '@/lib/constantes';
 import { createClient } from '@/lib/supabase/client';
+import { PhotoUpload } from '@/components/PhotoUpload';
 
 type Annonce = {
   slug?: string;
@@ -28,14 +29,16 @@ export function AnnonceWizard({
   prenom: prenomInitial,
   telephone: telInitial,
   existante,
+  etapeInitiale = 0,
 }: {
   userId: string;
   prenom: string;
   telephone: string;
   existante: Record<string, any> | null;
+  etapeInitiale?: number;
 }) {
   const router = useRouter();
-  const [etape, setEtape] = useState(0);
+  const [etape, setEtape] = useState(Math.min(Math.max(etapeInitiale, 0), 4));
   const [prenom, setPrenom] = useState(prenomInitial);
   const [telephone, setTelephone] = useState(telInitial);
   const [erreur, setErreur] = useState('');
@@ -64,6 +67,7 @@ export function AnnonceWizard({
     if (i === 2 && a.bio.trim().length < 80) return 'Présente-toi en au moins 80 caractères.';
     if (i === 3 && !a.ville.trim() && !a.a_distance) return 'Indique ta ville ou coche « à distance ».';
     if (i === 3 && a.tarif_min && !(Number(a.tarif_min) >= 0)) return 'Ton tarif doit être un nombre.';
+    if (i === 4 && !a.photo_url) return 'Ajoute ta photo : les entreprises veulent voir à qui elles parlent.';
     if (i === 4 && !prenom.trim()) return 'Indique ton prénom.';
     if (i === 4 && telephone.replace(/\D/g, '').length < 6) return 'Indique ton téléphone (partagé seulement après acceptation).';
     return '';
@@ -73,19 +77,6 @@ export function AnnonceWizard({
     const e = verifier(etape);
     setErreur(e);
     if (!e) setEtape(etape + 1);
-  }
-
-  async function envoyerPhoto(file: File) {
-    if (file.size > 5 * 1024 * 1024) return setErreur('Photo trop lourde (5 Mo maximum).');
-    setOccupe(true);
-    const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
-    const chemin = `${userId}/photo-${Date.now()}.${ext}`;
-    const supabase = createClient();
-    const { error } = await supabase.storage.from('photos').upload(chemin, file, { upsert: true, contentType: file.type });
-    setOccupe(false);
-    if (error) return setErreur("La photo n'a pas pu être envoyée.");
-    maj({ photo_url: supabase.storage.from('photos').getPublicUrl(chemin).data.publicUrl });
-    setErreur('');
   }
 
   async function publier() {
@@ -116,7 +107,7 @@ export function AnnonceWizard({
       tarif_min: a.tarif_min ? Math.round(Number(a.tarif_min)) : null,
       premier_echange_offert: a.premier_echange_offert,
       photo_url: a.photo_url || null,
-      portfolio: a.portfolio.map((u) => u.trim()).filter(Boolean).map((u) => (/^https?:\/\//.test(u) ? u : `https://${u}`)),
+      portfolio: a.portfolio.map((u) => u.trim()).filter(Boolean).map((u) => (/^https?:\/\//i.test(u) ? u.replace(/^https?:\/\//i, 'https://') : `https://${u}`)),
       statut: 'publiee',
     };
     const { error } = await supabase.from('annonces').upsert(ligne, { onConflict: 'communicant_id' });
@@ -215,14 +206,7 @@ export function AnnonceWizard({
 
         {etape === 4 && (
           <>
-            <div className="field">
-              <span className="label">Ta photo</span>
-              <span className="aide">Une vraie photo de toi, visage visible. Les profils avec photo sont bien plus contactés.</span>
-              <div className="mini-profil">
-                {a.photo_url ? <img src={a.photo_url} alt="" /> : <span className="avatar">{prenom[0] || '?'}</span>}
-                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => e.target.files?.[0] && envoyerPhoto(e.target.files[0])} />
-              </div>
-            </div>
+            <PhotoUpload userId={userId} url={a.photo_url} prenom={prenom} onChange={(u) => maj({ photo_url: u })} />
             <div className="field">
               <span className="label">Tes réalisations</span>
               <span className="aide">Liens Instagram, TikTok, YouTube, Drive…</span>

@@ -196,3 +196,13 @@ p { margin: 0; }
 .pied .wrap { display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; }
 .pied a { text-decoration: none; margin-right: 16px; }
 .pied a:hover { color: var(--red-text); }
+
+/* Photo de profil */
+.photo-upload { display: flex; gap: 20px; align-items: center; border: 1.5px dashed var(--edge); border-radius: 16px; padding: 18px; }
+.photo-zone { width: 132px; height: 132px; flex: none; border-radius: 50%; border: 2px solid var(--edge); background: var(--grey); cursor: pointer; overflow: hidden; display: grid; place-items: center; padding: 0; }
+.photo-zone:hover { border-color: var(--red); }
+.photo-zone img { width: 100%; height: 100%; object-fit: cover; }
+.photo-plus { font-size: 48px; font-weight: 800; color: var(--red); line-height: 1; }
+@media (max-width: 520px) { .photo-upload { flex-direction: column; text-align: center; } }
+.fiche .photo-vide-lien { aspect-ratio: 1; border-radius: 14px; background: var(--grey); display: grid; place-items: center; text-align: center; text-decoration: none; color: var(--red-text); font-weight: 800; padding: 20px; border: 2px dashed var(--edge); }
+.bandeau-proprio { background: var(--red-soft); border-radius: 14px; padding: 14px 18px; margin-top: 24px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-weight: 700; }

@@ -3,6 +3,11 @@ import { notFound } from 'next/navigation';
 import { metierLabel } from '@/lib/constantes';
 import { createClient } from '@/lib/supabase/server';
 
+function lienPropre(u: string) {
+  const sans = u.replace(/^(https?:\/\/)+/i, '');
+  return { href: `https://${sans}`, texte: sans };
+}
+
 export const dynamic = 'force-dynamic';
 
 type P = Promise<{ slug: string }>;
@@ -16,7 +21,10 @@ async function charger(slug: string) {
     .select('id, auteur, note, commentaire, created_at')
     .eq('annonce_id', a.id)
     .order('created_at', { ascending: false });
-  return { a, avis: avis ?? [] };
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  return { a, avis: avis ?? [], estProprio: user?.id === a.communicant_id };
 }
 
 export async function generateMetadata({ params }: { params: P }) {
@@ -30,10 +38,14 @@ export default async function Profil({ params }: { params: P }) {
   const { slug } = await params;
   const r = await charger(slug);
   if (!r) notFound();
-  const { a, avis } = r;
+  const { a, avis, estProprio } = r;
   const moyenne = avis.length ? Math.round((avis.reduce((s, x) => s + x.note, 0) / avis.length) * 10) / 10 : null;
   const lieu = [a.ville, a.se_deplace ? 'se déplace' : null, a.a_distance ? 'à distance' : null].filter(Boolean).join(' · ');
-  const cta = (
+  const cta = estProprio ? (
+    <Link href="/espace/annonce" className="btn btn-big btn-block">
+      Modifier mon annonce
+    </Link>
+  ) : (
     <Link href={`/c/${a.slug}/contacter`} className="btn btn-big btn-block">
       Contacter {a.prenom}
     </Link>
@@ -41,10 +53,22 @@ export default async function Profil({ params }: { params: P }) {
 
   return (
     <main className="wrap">
+      {estProprio && (
+        <div className="bandeau-proprio">
+          <span>C&apos;est ton annonce : voici ce que voient les entreprises.</span>
+          <Link href="/espace/annonce" className="lien">
+            Modifier
+          </Link>
+        </div>
+      )}
       <div className="profil">
         <aside className="fiche">
           {a.photo_url ? (
             <img className="photo" src={a.photo_url} alt={`Photo de ${a.prenom}`} />
+          ) : estProprio ? (
+            <Link href="/espace/annonce?etape=5" className="photo-vide-lien">
+              + Ajouter ma photo
+            </Link>
           ) : (
             <div className="photo" />
           )}
@@ -72,7 +96,13 @@ export default async function Profil({ params }: { params: P }) {
             <strong>{moyenne ? `★ ${moyenne} (${avis.length})` : 'Nouveau'}</strong>
           </div>
           {cta}
-          <p className="aide">Ses coordonnées te sont transmises dès qu&apos;il accepte ta demande.</p>
+          {estProprio ? (
+            <Link href="/espace" className="btn btn-ghost btn-block">
+              Mes demandes reçues
+            </Link>
+          ) : (
+            <p className="aide">Ses coordonnées te sont transmises dès qu&apos;il accepte ta demande.</p>
+          )}
         </aside>
 
         <article>
@@ -101,11 +131,14 @@ export default async function Profil({ params }: { params: P }) {
             <>
               <h2>Ses réalisations</h2>
               <div className="portfolio">
-                {a.portfolio.map((u: string) => (
-                  <a key={u} href={u} target="_blank" rel="noopener noreferrer nofollow">
-                    {u.replace(/^https?:\/\//, '')}
-                  </a>
-                ))}
+                {a.portfolio.map((u: string) => {
+                  const l = lienPropre(u);
+                  return (
+                    <a key={u} href={l.href} target="_blank" rel="noopener noreferrer nofollow">
+                      {l.texte}
+                    </a>
+                  );
+                })}
               </div>
             </>
           )}
