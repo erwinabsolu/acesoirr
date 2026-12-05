@@ -53,11 +53,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </label>
             </nav>
           </div>
-          <nav className="menu-mobile" aria-label="Menu">
+          <div className="menu-mobile">
             <a href="/recherche">Trouver un communicant</a>
             {profile?.role !== 'entreprise' && <a href="/devenir-communicant">Devenir communicant</a>}
             {user ? <a href="/espace">Mon espace</a> : <a href="/inscription">Créer un compte</a>}
-          </nav>
+          </div>
         </header>
         {children}
         <footer className="pied">
