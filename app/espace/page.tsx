@@ -57,7 +57,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
               </>
             ) : (
               <>
-                <p className="muted">Tu n&apos;as pas encore d&apos;annonce. Sans annonce, les entreprises ne te trouvent pas.</p>
+                <p className="muted">Vous n&apos;avez pas encore d&apos;annonce. Sans annonce, les entreprises ne vous trouvent pas.</p>
                 <Link className="btn" href="/espace/annonce">
                   Créer mon annonce
                 </Link>
@@ -79,7 +79,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
           demandes={(demandes ?? []).map((d) => ({
             id: d.id,
             titre: `${d.prenom_contact}, ${d.nom_entreprise}`,
-            sous: `${d.type_projet} · ${date(d.created_at)}`,
+            sous: `Reçue le ${date(d.created_at)}`,
             statut: d.statut,
           }))}
           vide="Les demandes des entreprises apparaîtront ici."
@@ -112,15 +112,22 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
               <span className="statut statut-acceptee">Actif</span>{' '}
               <span className="muted">jusqu&apos;au {date(profile.pass_actif_jusqu)}, renouvelé automatiquement</span>
             </p>
+          ) : profile.stripe_pm_id ? (
+            <p className="muted">
+              Carte enregistrée. Vous serez prélevé de {PASS.prixAffiche} seulement quand un communicant acceptera votre demande.
+            </p>
           ) : (
-            <p className="muted">Pas de Pass actif. Il s&apos;active au moment où tu contactes ton premier communicant ({PASS.prixAffiche}/mois, sans engagement).</p>
+            <p className="muted">
+              Pas de Pass actif. Vous enregistrez votre carte en contactant un communicant : {PASS.prixAffiche}/mois, prélevés seulement à la première
+              acceptation, sans engagement.
+            </p>
           )}
           {profile.stripe_customer_id && (
             <form action="/api/stripe/portal" method="post">
-              <button className="btn btn-ghost">Gérer ou résilier mon abonnement</button>
+              <button className="btn btn-ghost">Gérer ma carte ou résilier</button>
             </form>
           )}
-          {sp.portail === 'indisponible' && <p className="erreur">La gestion de l&apos;abonnement est indisponible. Réessaie plus tard.</p>}
+          {sp.portail === 'indisponible' && <p className="erreur">La gestion de l&apos;abonnement est indisponible. Réessayez plus tard.</p>}
           <Link className="btn" href="/recherche">
             Trouver un communicant
           </Link>
@@ -139,9 +146,9 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
       <ListeDemandes
         demandes={(demandes ?? []).map((d) => {
           const a = (Array.isArray(d.annonces) ? d.annonces[0] : d.annonces) as { prenom: string } | null;
-          return { id: d.id, titre: a?.prenom ?? 'Communicant', sous: `${d.type_projet} · ${date(d.created_at)}`, statut: d.statut };
+          return { id: d.id, titre: a?.prenom ?? 'Communicant', sous: `Reçue le ${date(d.created_at)}`, statut: d.statut };
         })}
-        vide="Tu n'as encore contacté personne."
+        vide="Vous n'avez encore contacté personne."
       />
     </main>
   );

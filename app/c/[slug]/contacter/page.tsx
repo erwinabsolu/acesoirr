@@ -1,31 +1,50 @@
-import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
-import { Contacter } from '@/components/Contacter';
+import Link from 'next/link';
+import { notFound, redirect } from 'next/navigation';
+import { CarteProf, chargerCommunicant } from '@/components/CarteProf';
+import { IconeEclair, IconeRetour } from '@/components/Icones';
+import { Programmer } from '@/components/Programmer';
+import { metierLabel } from '@/lib/constantes';
 import { getSessionProfile } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Contacter un communicant | acesoirr' };
+export const metadata = { title: 'Programmez votre premier échange | acesoirr' };
 
-export default async function PageContacter({ params }: { params: Promise<{ slug: string }> }) {
+export default async function PageMessage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { supabase, user, profile } = await getSessionProfile();
-  const { data: a } = await supabase
-    .from('annonces')
-    .select('id, slug, prenom, titre, photo_url, communicant_id')
-    .eq('slug', slug)
-    .eq('statut', 'publiee')
-    .maybeSingle();
-  if (!a) notFound();
+  if (!user || !profile) redirect(`/c/${slug}?contacter=1`);
+  const r = await chargerCommunicant(supabase, slug);
+  if (!r) notFound();
+  if (r.a.communicant_id === user.id) redirect(`/c/${slug}`);
+  const metier = metierLabel(r.a.metiers[0] ?? 'monteur').toLowerCase();
+  const message = `Bonjour ${r.a.prenom},
+Je m'appelle ${profile.prenom || ''}${profile.nom_entreprise ? `, de ${profile.nom_entreprise}` : ''}, et je cherche un ${metier}.
+J'ai des vidéos de mon activité sur mon téléphone que je n'ai jamais publiées, et je n'ai pas le temps de m'en occuper.
+J'aimerais qu'on en fasse des contenus pour mes réseaux, idéalement au plus tôt.
+Est-ce que cela vous irait ? Pouvez-vous me recontacter pour qu'on en parle ?
+Belle journée,
+${profile.prenom || ''}`;
+
   return (
-    <main className="narrow tunnel">
-      <Suspense>
-      <Contacter
-        annonce={{ slug: a.slug, prenom: a.prenom, titre: a.titre, photo_url: a.photo_url }}
-        connecte={!!user}
-        estLeCommunicant={user?.id === a.communicant_id}
-        prenomUtilisateur={profile?.prenom ?? null}
-      />
-      </Suspense>
+    <main className="tunnel-page">
+      <Link href={`/c/${slug}`} className="tunnel-retour" aria-label="Retour au profil">
+        <IconeRetour size={28} />
+      </Link>
+      <div className="tunnel-grille">
+        <div>
+          <CarteProf prenom={r.a.prenom} photo={r.a.photo_url} tarif={r.a.tarif_min} note={r.note} nbAvis={r.nbAvis} offert={r.a.premier_echange_offert} />
+          {r.reponseH != null && (
+            <p className="sous-carte">
+              <IconeEclair size={22} /> Disponible et répond en général en {r.reponseH < 1 ? 'moins d’une heure' : `${Math.round(r.reponseH)} h`}
+            </p>
+          )}
+        </div>
+        <div className="tunnel-droite">
+          <h1>Programmez</h1>
+          <p className="sous-titre">votre premier échange avec {r.a.prenom}</p>
+          <Programmer slug={slug} messageInitial={message} ville={profile.ville || ''} telephone={profile.telephone || ''} />
+        </div>
+      </div>
     </main>
   );
 }

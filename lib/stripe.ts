@@ -65,3 +65,53 @@ export async function synchroniserPass(userId: string, customerId: string | null
   await createAdminClient().from('profiles').update({ pass_actif_jusqu: iso }).eq('id', userId);
   return iso;
 }
+
+// Carte enregistree via Stripe Checkout (mode setup) : rien n'est preleve a ce moment-la.
+export async function enregistrerCarte(userId: string, customerId: string | null, sessionId: string) {
+  if (!customerId) return false;
+  const stripe = getStripe();
+  const s = await stripe.checkout.sessions.retrieve(sessionId, { expand: ['setup_intent'] });
+  if (s.customer !== customerId || s.mode !== 'setup' || s.status !== 'complete') return false;
+  const si = s.setup_intent as Stripe.SetupIntent | null;
+  const pm = typeof si?.payment_method === 'string' ? si.payment_method : si?.payment_method?.id;
+  if (!pm) return false;
+  await stripe.customers.update(customerId, { invoice_settings: { default_payment_method: pm } });
+  await createAdminClient().from('profiles').update({ stripe_pm_id: pm }).eq('id', userId);
+  return true;
+}
+
+// Le Pass demarre (premier prelevement) quand un communicant accepte la demande.
+export async function demarrerPassSiBesoin(entrepriseId: string): Promise<{ ok: boolean; raison?: 'carte' | 'paiement' }> {
+  const admin = createAdminClient();
+  const { data: p } = await admin
+    .from('profiles')
+    .select('id, stripe_customer_id, stripe_pm_id, pass_actif_jusqu')
+    .eq('id', entrepriseId)
+    .single();
+  if (!p) return { ok: false, raison: 'carte' };
+  if (p.pass_actif_jusqu && new Date(p.pass_actif_jusqu) > new Date()) return { ok: true };
+  if (!p.stripe_customer_id) return { ok: false, raison: 'carte' };
+  const deja = await synchroniserPass(p.id, p.stripe_customer_id);
+  if (deja && new Date(deja) > new Date()) return { ok: true };
+  if (!p.stripe_pm_id) return { ok: false, raison: 'carte' };
+  const stripe = getStripe();
+  try {
+    const sub = await stripe.subscriptions.create(
+      {
+        customer: p.stripe_customer_id,
+        items: [{ price: await getPassPriceId(stripe) }],
+        default_payment_method: p.stripe_pm_id,
+        off_session: true,
+        payment_behavior: 'error_if_incomplete',
+        metadata: { user_id: p.id },
+      },
+      { idempotencyKey: `pass-${p.id}-${Math.floor(Date.now() / 600000)}` },
+    );
+    if (!['active', 'trialing'].includes(sub.status)) return { ok: false, raison: 'paiement' };
+    await synchroniserPass(p.id, p.stripe_customer_id);
+    return { ok: true };
+  } catch (e) {
+    console.error('pass', e);
+    return { ok: false, raison: 'paiement' };
+  }
+}

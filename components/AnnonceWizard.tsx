@@ -22,7 +22,7 @@ type Annonce = {
   portfolio: string[];
 };
 
-const TITRES = ['Ton métier', 'Ton titre', 'Toi et ta méthode', 'Ta zone et ton tarif', 'Ta photo et tes réalisations'];
+const TITRES = ['Votre métier', 'Votre titre', 'Vous et votre méthode', 'Votre zone et votre tarif', 'Votre photo et vos réalisations'];
 
 export function AnnonceWizard({
   userId,
@@ -62,14 +62,14 @@ export function AnnonceWizard({
   const bascule = (liste: string[], v: string) => (liste.includes(v) ? liste.filter((x) => x !== v) : [...liste, v]);
 
   function verifier(i: number): string {
-    if (i === 0 && !a.metiers.length) return 'Choisis au moins un métier.';
-    if (i === 1 && a.titre.trim().length < 40) return 'Ton titre doit faire au moins 40 caractères.';
-    if (i === 2 && a.bio.trim().length < 80) return 'Présente-toi en au moins 80 caractères.';
-    if (i === 3 && !a.ville.trim() && !a.a_distance) return 'Indique ta ville ou coche « à distance ».';
-    if (i === 3 && a.tarif_min && !(Number(a.tarif_min) >= 0)) return 'Ton tarif doit être un nombre.';
-    if (i === 4 && !a.photo_url) return 'Ajoute ta photo : les entreprises veulent voir à qui elles parlent.';
-    if (i === 4 && !prenom.trim()) return 'Indique ton prénom.';
-    if (i === 4 && telephone.replace(/\D/g, '').length < 6) return 'Indique ton téléphone (partagé seulement après acceptation).';
+    if (i === 0 && !a.metiers.length) return 'Choisissez au moins un métier.';
+    if (i === 1 && a.titre.trim().length < 40) return 'Votre titre doit faire au moins 40 caractères.';
+    if (i === 2 && a.bio.trim().length < 80) return 'Présentez-vous en au moins 80 caractères.';
+    if (i === 3 && !a.ville.trim() && !a.a_distance) return 'Indiquez votre ville ou cochez « à distance ».';
+    if (i === 3 && a.tarif_min && !(Number(a.tarif_min) >= 0)) return 'Votre tarif doit être un nombre.';
+    if (i === 4 && !a.photo_url) return 'Ajoutez votre photo : les entreprises veulent voir à qui elles parlent.';
+    if (i === 4 && !prenom.trim()) return 'Indiquez votre prénom.';
+    if (i === 4 && telephone.replace(/\D/g, '').length < 6) return 'Indiquez votre téléphone (partagé seulement après acceptation).';
     return '';
   }
 
@@ -112,7 +112,7 @@ export function AnnonceWizard({
     };
     const { error } = await supabase.from('annonces').upsert(ligne, { onConflict: 'communicant_id' });
     setOccupe(false);
-    if (error) return setErreur("La publication n'a pas marché. Réessaie.");
+    if (error) return setErreur("La publication n'a pas marché. Réessayez.");
     router.push(`/c/${slug}`);
     router.refresh();
   }
@@ -133,7 +133,7 @@ export function AnnonceWizard({
         {etape === 0 && (
           <>
             <div className="field">
-              <span className="label">Ce que tu proposes</span>
+              <span className="label">Ce que vous proposez</span>
               <div className="chips">
                 {METIERS.map((m) => (
                   <button key={m.id} type="button" className="chip" aria-pressed={a.metiers.includes(m.id)} onClick={() => maj({ metiers: bascule(a.metiers, m.id) })}>
@@ -143,7 +143,7 @@ export function AnnonceWizard({
               </div>
             </div>
             <div className="field">
-              <span className="label">Les secteurs que tu connais</span>
+              <span className="label">Les secteurs que vous connaissez</span>
               <span className="aide">Les entreprises cherchent quelqu&apos;un qui comprend déjà leur métier.</span>
               <div className="chips">
                 {SECTEURS.map((s) => (
@@ -158,10 +158,10 @@ export function AnnonceWizard({
 
         {etape === 1 && (
           <div className="field">
-            <label htmlFor="titre">Le titre de ton annonce</label>
+            <label htmlFor="titre">Le titre de votre annonce</label>
             <textarea id="titre" className="textarea" style={{ minHeight: 100 }} value={a.titre} maxLength={160} onChange={(e) => maj({ titre: e.target.value })} />
             <span className="aide">
-              {a.titre.trim().length}/40 caractères minimum. Exemple : « Monteur vidéo pour artisans : je transforme les vidéos de ton téléphone en Reels prêts à publier ».
+              {a.titre.trim().length}/40 caractères minimum. Exemple : « Monteur vidéo pour artisans : je transforme les vidéos de votre téléphone en Reels prêts à publier ».
             </span>
           </div>
         )}
@@ -169,14 +169,14 @@ export function AnnonceWizard({
         {etape === 2 && (
           <>
             <div className="field">
-              <label htmlFor="bio">À propos de toi</label>
+              <label htmlFor="bio">À propos de vous</label>
               <textarea id="bio" className="textarea" value={a.bio} onChange={(e) => maj({ bio: e.target.value })} />
-              <span className="aide">{a.bio.trim().length}/80 caractères minimum. Ton parcours, avec qui tu as travaillé, ce que tu aimes faire.</span>
+              <span className="aide">{a.bio.trim().length}/80 caractères minimum. Votre parcours, avec qui vous avez travaillé, ce que vous aimez faire.</span>
             </div>
             <div className="field">
-              <label htmlFor="methode">Ta méthode</label>
+              <label htmlFor="methode">Votre méthode</label>
               <textarea id="methode" className="textarea" value={a.methode} onChange={(e) => maj({ methode: e.target.value })} />
-              <span className="aide">Comment se passe une collaboration avec toi, du premier échange à la publication.</span>
+              <span className="aide">Comment se passe une collaboration avec vous, du premier échange à la publication.</span>
             </div>
           </>
         )}
@@ -184,7 +184,7 @@ export function AnnonceWizard({
         {etape === 3 && (
           <>
             <div className="field">
-              <label htmlFor="ville">Ta ville</label>
+              <label htmlFor="ville">Votre ville</label>
               <input id="ville" className="input" value={a.ville} onChange={(e) => maj({ ville: e.target.value })} />
             </div>
             <label className="check">
@@ -194,9 +194,9 @@ export function AnnonceWizard({
               <input type="checkbox" checked={a.a_distance} onChange={(e) => maj({ a_distance: e.target.checked })} /> Je travaille aussi à distance
             </label>
             <div className="field">
-              <label htmlFor="tarif">Ton tarif de départ (€)</label>
+              <label htmlFor="tarif">Votre tarif de départ (€)</label>
               <input id="tarif" className="input" inputMode="numeric" value={a.tarif_min} onChange={(e) => maj({ tarif_min: e.target.value.replace(/[^\d]/g, '') })} />
-              <span className="aide">Affiché « dès X € ». Laisse vide pour « sur devis ».</span>
+              <span className="aide">Affiché « dès X € ». Laissez vide pour « sur devis ».</span>
             </div>
             <label className="check">
               <input type="checkbox" checked={a.premier_echange_offert} onChange={(e) => maj({ premier_echange_offert: e.target.checked })} /> J&apos;offre le premier échange
@@ -208,7 +208,7 @@ export function AnnonceWizard({
           <>
             <PhotoUpload userId={userId} url={a.photo_url} prenom={prenom} onChange={(u) => maj({ photo_url: u })} />
             <div className="field">
-              <span className="label">Tes réalisations</span>
+              <span className="label">Vos réalisations</span>
               <span className="aide">Liens Instagram, TikTok, YouTube, Drive…</span>
               {a.portfolio.map((u, i) => (
                 <input
@@ -226,13 +226,13 @@ export function AnnonceWizard({
               )}
             </div>
             <div className="field">
-              <label htmlFor="prenom">Ton prénom</label>
+              <label htmlFor="prenom">Votre prénom</label>
               <input id="prenom" className="input" value={prenom} onChange={(e) => setPrenom(e.target.value)} />
             </div>
             <div className="field">
-              <label htmlFor="tel">Ton téléphone</label>
+              <label htmlFor="tel">Votre téléphone</label>
               <input id="tel" className="input" type="tel" value={telephone} onChange={(e) => setTelephone(e.target.value)} />
-              <span className="aide">Jamais affiché : partagé uniquement avec les entreprises dont tu acceptes la demande.</span>
+              <span className="aide">Jamais affiché : partagé uniquement avec les entreprises dont vous acceptez la demande.</span>
             </div>
           </>
         )}

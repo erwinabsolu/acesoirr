@@ -52,19 +52,21 @@ export default async function PageDemande({
       </p>
       {sp.envoyee && (
         <div className="encadre" style={{ margin: '16px 0', fontWeight: 700 }}>
-          Ta demande est partie. {annonce.prenom} te répond ici, et tu reçois ses coordonnées dès qu&apos;il accepte.
+          Votre demande est partie. {annonce.prenom} vous répond ici, et vous recevez ses coordonnées dès qu&apos;il accepte. Votre carte n&apos;est prélevée qu&apos;à ce moment-là.
         </div>
       )}
-      <h1 style={{ marginTop: 16 }}>{estCommunicant ? `Demande de ${d.prenom_contact}` : `Ta demande à ${annonce.prenom}`}</h1>
+      <h1 style={{ marginTop: 16 }}>{estCommunicant ? `Demande de ${d.prenom_contact}` : `Votre demande à ${annonce.prenom}`}</h1>
       <p style={{ margin: '10px 0 24px' }}>
         <span className={`statut statut-${d.statut}`}>{LIBELLES[d.statut]}</span>
       </p>
 
       <div className="encadre stack">
         {estCommunicant && <div className="label">{d.nom_entreprise}</div>}
-        <div className="small muted">
-          {d.type_projet} · Budget : {d.budget} · {d.delai}
-        </div>
+        {d.type_projet && (
+          <div className="small muted">
+            {[d.type_projet, d.budget && `Budget : ${d.budget}`, d.delai].filter(Boolean).join(' · ')}
+          </div>
+        )}
         <p className="texte" style={{ fontSize: 16 }}>
           {d.message}
         </p>
@@ -93,7 +95,7 @@ export default async function PageDemande({
 
       {d.statut === 'refusee' && !estCommunicant && (
         <div className="bloc" style={{ marginTop: 24 }}>
-          <p>{annonce.prenom} n&apos;est pas disponible pour ce projet. Avec ton Pass, contacte un autre communicant.</p>
+          <p>{annonce.prenom} n&apos;est pas disponible pour ce projet. Contactez un autre communicant : vous n&apos;êtes prélevé que lorsqu&apos;un communicant accepte.</p>
           <Link className="btn" href="/recherche">
             Trouver un autre communicant
           </Link>

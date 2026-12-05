@@ -22,8 +22,8 @@ export function Reponse({ id }: { id: string }) {
   }
   return (
     <div className="bloc" style={{ marginTop: 24 }}>
-      <h2>Tu es disponible ?</h2>
-      <p className="muted">Si tu acceptes, vous recevez tous les deux vos coordonnées.</p>
+      <h2>Êtes-vous disponible ?</h2>
+      <p className="muted">Si vous acceptez, vous recevez tous les deux vos coordonnées.</p>
       {erreur && <p className="erreur">{erreur}</p>}
       <div style={{ display: 'flex', gap: 10 }}>
         <button className="btn btn-big" style={{ flex: 1 }} disabled={occupe} onClick={() => repondre('acceptee')}>
@@ -68,7 +68,7 @@ export function Messages({ demandeId, userId, autre, messages, accepte }: { dema
         {messages.map((m) => (
           <div key={m.id} className={`bulle${m.auteur_id === userId ? ' moi' : ''}`}>
             <div className="qui">
-              {m.auteur_id === userId ? 'Toi' : autre} · {new Date(m.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}
+              {m.auteur_id === userId ? 'Vous' : autre} · {new Date(m.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}
             </div>
             {m.contenu}
           </div>
@@ -92,8 +92,8 @@ export function AvisForm({ demandeId, annonceId, prenom }: { demandeId: string; 
   const [erreur, setErreur] = useState('');
   async function envoyer(e: React.FormEvent) {
     e.preventDefault();
-    if (!note) return setErreur('Choisis une note.');
-    if (commentaire.trim().length < 10) return setErreur('Écris au moins quelques mots.');
+    if (!note) return setErreur('Choisissez une note.');
+    if (commentaire.trim().length < 10) return setErreur('Écrivez au moins quelques mots.');
     const supabase = createClient();
     const {
       data: { user },
@@ -108,7 +108,7 @@ export function AvisForm({ demandeId, annonceId, prenom }: { demandeId: string; 
   }
   return (
     <form onSubmit={envoyer} className="bloc" style={{ marginTop: 32 }}>
-      <h2>Ton avis sur {prenom}</h2>
+      <h2>Votre avis sur {prenom}</h2>
       <div className="etoiles" role="radiogroup" aria-label="Note">
         {[1, 2, 3, 4, 5].map((i) => (
           <button key={i} type="button" className={i <= note ? 'on' : ''} aria-label={`${i} sur 5`} aria-pressed={i === note} onClick={() => setNote(i)}>

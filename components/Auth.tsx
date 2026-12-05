@@ -29,7 +29,7 @@ export function Inscription() {
     const email = String(f.get('email') || '').trim();
     const password = String(f.get('password') || '');
     if (!prenom || !email || password.length < 8 || (role === 'entreprise' && !nom_entreprise))
-      return setErreur('Remplis tous les champs. Mot de passe : 8 caractères minimum.');
+      return setErreur('Remplissez tous les champs. Mot de passe : 8 caractères minimum.');
     setOccupe(true);
     const { data, error } = await createClient().auth.signUp({
       email,
@@ -42,11 +42,11 @@ export function Inscription() {
     setOccupe(false);
     if (error) {
       if (error.status === 429 || error.code === 'over_email_send_rate_limit')
-        return setErreur("Trop d'inscriptions en peu de temps. Réessaie dans quelques minutes.");
+        return setErreur("Trop d'inscriptions en peu de temps. Réessayez dans quelques minutes.");
       if (error.code === 'user_already_exists' || error.message.includes('registered'))
-        return setErreur('Un compte existe déjà avec cet email. Connecte-toi.');
+        return setErreur('Un compte existe déjà avec cet email. Connectez-vous.');
       if (error.code === 'weak_password') return setErreur('Mot de passe trop faible : 8 caractères minimum, avec des lettres et des chiffres.');
-      return setErreur("L'inscription n'a pas marché. Réessaie.");
+      return setErreur("L'inscription n'a pas marché. Réessayez.");
     }
     if (data.session) {
       router.push(next);
@@ -57,16 +57,16 @@ export function Inscription() {
   if (verifier)
     return (
       <div className="stack">
-        <h1>Vérifie ta boîte mail</h1>
+        <h1>Vérifiez votre boîte mail</h1>
         <p className="muted">
-          On t&apos;a envoyé un lien à <strong>{verifier}</strong>. Clique dessus pour activer ton compte : tu reviendras directement là où tu en étais.
+          Nous vous avons envoyé un lien à <strong>{verifier}</strong>. Cliquez dessus pour activer votre compte : vous reviendrez directement là où vous en étiez.
         </p>
       </div>
     );
 
   return (
     <form onSubmit={envoyer} className="stack">
-      <h1>{role === 'entreprise' ? 'Crée ton compte entreprise' : 'Crée ton compte communicant'}</h1>
+      <h1>{role === 'entreprise' ? 'Créez votre compte entreprise' : 'Créez votre compte communicant'}</h1>
       <div className="chips">
         <button type="button" className="chip" aria-pressed={role === 'entreprise'} onClick={() => setRole('entreprise')}>
           Je cherche un communicant
@@ -81,7 +81,7 @@ export function Inscription() {
       </div>
       {role === 'entreprise' && (
         <div className="field">
-          <label htmlFor="nom_entreprise">Nom de ton entreprise</label>
+          <label htmlFor="nom_entreprise">Nom de votre entreprise</label>
           <input id="nom_entreprise" name="nom_entreprise" className="input" autoComplete="organization" />
         </div>
       )}
@@ -103,9 +103,9 @@ export function Inscription() {
         Créer mon compte
       </button>
       <p className="small muted">
-        En créant ton compte, tu acceptes les <Link href="/cgu" className="lien">conditions générales</Link>. Déjà inscrit ?{' '}
+        En créant votre compte, vous acceptez les <Link href="/cgu" className="lien">conditions générales</Link>. Déjà inscrit ?{' '}
         <Link href={`/connexion?next=${encodeURIComponent(next)}`} className="lien">
-          Connecte-toi
+          Connectez-vous
         </Link>
       </p>
     </form>
@@ -130,19 +130,19 @@ export function Connexion() {
       password: String(f.get('password') || ''),
     });
     setOccupe(false);
-    if (error) return setErreur(error.message.includes('confirmed') ? "Active d'abord ton compte avec le lien reçu par email." : 'Email ou mot de passe incorrect.');
+    if (error) return setErreur(error.message.includes('confirmed') ? "Activez d'abord votre compte avec le lien reçu par email." : 'Email ou mot de passe incorrect.');
     router.push(next);
     router.refresh();
   }
 
   async function oubli() {
     const email = (document.getElementById('email') as HTMLInputElement | null)?.value.trim();
-    if (!email) return setErreur("Indique ton email, puis clique à nouveau sur « Mot de passe oublié ».");
+    if (!email) return setErreur("Indiquez votre email, puis cliquez à nouveau sur « Mot de passe oublié ».");
     await createClient().auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/auth/callback?next=/nouveau-mot-de-passe`,
     });
     setErreur('');
-    setInfo('Si un compte existe, un lien pour changer ton mot de passe vient de partir.');
+    setInfo('Si un compte existe, un lien pour changer votre mot de passe vient de partir.');
   }
 
   return (
@@ -167,7 +167,7 @@ export function Connexion() {
       <p className="small muted">
         Pas encore de compte ?{' '}
         <Link href={`/inscription?next=${encodeURIComponent(next)}`} className="lien">
-          Inscris-toi
+          Inscrivez-vous
         </Link>
       </p>
     </form>
@@ -182,7 +182,7 @@ export function NouveauMotDePasse() {
     const password = String(new FormData(e.currentTarget).get('password') || '');
     if (password.length < 8) return setErreur('8 caractères minimum.');
     const { error } = await createClient().auth.updateUser({ password });
-    if (error) return setErreur("Le lien a expiré. Recommence depuis la page de connexion.");
+    if (error) return setErreur("Le lien a expiré. Recommencez depuis la page de connexion.");
     router.push('/espace');
     router.refresh();
   }

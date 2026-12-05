@@ -1,109 +1,107 @@
 import Link from 'next/link';
 import { CarteCommunicant, CHAMPS_CARTE, type AnnonceCarte } from '@/components/CarteCommunicant';
-import { METIERS, PASS } from '@/lib/constantes';
+import { ICONES_METIERS, IconeEtoile } from '@/components/Icones';
+import { METIERS, metierLabel } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
+import { VILLES } from '@/lib/villes';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Accueil() {
   const supabase = await createClient();
-  const { data } = await supabase
-    .from('annonces')
-    .select(CHAMPS_CARTE)
-    .eq('statut', 'publiee')
-    .order('created_at', { ascending: false })
-    .limit(8);
+  const [{ data }, { count }] = await Promise.all([
+    supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee').order('created_at', { ascending: false }).limit(6),
+    supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee'),
+  ]);
   const annonces = (data ?? []) as AnnonceCarte[];
   const notes = await notesPour(supabase, annonces.map((a) => a.id));
+  const photoDevenir = annonces.find((a) => a.photo_url)?.photo_url;
+  const total = count ?? annonces.length;
 
   return (
     <main>
-      <section className="hero">
-        <div className="wrap">
-          <h1>
-            Tes vidéos dorment dans ton <em>téléphone</em>&nbsp;?
-          </h1>
-          <p className="sous">Trouve le communicant qui les fait pour toi.</p>
-
-          <form className="recherche" action="/recherche" method="get" role="search">
-            <select className="select" name="metier" aria-label="Métier recherché" defaultValue="">
-              <option value="">Quel communicant ?</option>
-              {METIERS.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.label}
-                </option>
-              ))}
-            </select>
-            <input className="input" name="ville" placeholder="Ville, ou laisse vide" aria-label="Ville" />
-            <button className="btn btn-big" type="submit">
+      <section className="hero-centre">
+        <h1>Trouvez le communicant qui fait vos vidéos</h1>
+        <div className="barre">
+          <form action="/recherche" role="search">
+            <label className="champ">
+              <ICONES_METIERS.monteur size={24} />
+              <input name="q" placeholder='Essayez "Monteur vidéo"' aria-label="Quel communicant cherchez-vous ?" />
+            </label>
+            <button className="btn" type="submit">
               Rechercher
             </button>
           </form>
-
-          <p className="verbatim">
-            «&nbsp;Ah ben j&apos;en ai plein. Si, si, vraiment, j&apos;en ai plein.&nbsp;» <strong>Un dirigeant, à propos des vidéos qu&apos;il n&apos;a jamais publiées.</strong>
-          </p>
         </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <h2>Comment ça marche</h2>
-          <div className="etapes">
-            <div className="etape">
-              <h3>Cherche</h3>
-              <p className="muted">Vidéaste, monteur, community manager&nbsp;: compare les profils, les tarifs et les avis.</p>
-            </div>
-            <div className="etape">
-              <h3>Contacte</h3>
-              <p className="muted">
-                Décris ce que tu veux en quelques lignes. Avec le {PASS.nom}, tu contactes autant de communicants que tu veux.
-              </p>
-            </div>
-            <div className="etape">
-              <h3>Publie</h3>
-              <p className="muted">Le communicant accepte, vous échangez vos coordonnées, et tes vidéos sortent enfin du téléphone.</p>
-            </div>
-          </div>
-        </div>
+        <nav className="bande-metiers" aria-label="Métiers">
+          {METIERS.map((m) => {
+            const Icone = ICONES_METIERS[m.id];
+            return (
+              <Link key={m.id} href={`/recherche?metier=${m.id}`}>
+                <Icone size={30} />
+                {m.label}
+              </Link>
+            );
+          })}
+        </nav>
       </section>
 
       {annonces.length > 0 && (
-        <section className="section" style={{ paddingTop: 0 }}>
+        <section className="section">
           <div className="wrap">
-            <h2>Ils sont prêts à faire tes vidéos</h2>
+            <h2 className="section-titre">
+              {total} communicant{total > 1 ? 's' : ''} prêt{total > 1 ? 's' : ''} à faire vos vidéos
+              <span className="etoiles-rouges" aria-hidden="true">
+                ★★★★★
+              </span>
+            </h2>
             <div className="grille">
               {annonces.map((a) => (
                 <CarteCommunicant key={a.id} a={a} note={notes.get(a.id)} />
               ))}
             </div>
-            <p style={{ marginTop: 24 }}>
-              <Link href="/recherche" className="lien">
-                Voir tous les communicants
-              </Link>
-            </p>
           </div>
         </section>
       )}
 
+      <section className="section" style={{ paddingTop: annonces.length ? 0 : 72 }}>
+        <div className="wrap">
+          <div className="bloc-devenir">
+            {photoDevenir && <img src={photoDevenir} alt="" />}
+            <div className="carte-texte">
+              <h2>Vous aussi, devenez communicant acesoirr</h2>
+              <p>Vous filmez, montez ou gérez des réseaux ? Des entreprises ont des vidéos qui attendent quelqu&apos;un comme vous.</p>
+              <Link href="/devenir-communicant" className="btn btn-ink btn-big">
+                En savoir plus <IconeEtoile size={20} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="chips" style={{ marginBottom: 40 }}>
-            {METIERS.map((m) => (
-              <Link key={m.id} href={`/recherche?metier=${m.id}`} className="chip">
-                {m.label}
-              </Link>
+          <h2 className="grand-titre">
+            Communiquez,
+            <br />
+            explorez votre ville
+          </h2>
+          <div className="villes">
+            {[0, 1, 2].map((col) => (
+              <div key={col} className="colonne">
+                {VILLES.filter((_, i) => i % 3 === col).map(([ville, metiers]) => (
+                  <div key={ville}>
+                    <h3>{ville}</h3>
+                    {metiers.map((m) => (
+                      <Link key={m} href={`/recherche?metier=${m}&ville=${encodeURIComponent(ville)}`}>
+                        {metierLabel(m)}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
             ))}
-          </div>
-          <div className="bandeau">
-            <div>
-              <h2>Tu filmes, tu montes ou tu gères des réseaux&nbsp;?</h2>
-              <p>Crée ton annonce gratuitement. Des entreprises te contactent directement.</p>
-            </div>
-            <Link href="/devenir-communicant" className="btn btn-big">
-              Je crée mon annonce
-            </Link>
           </div>
         </div>
       </section>

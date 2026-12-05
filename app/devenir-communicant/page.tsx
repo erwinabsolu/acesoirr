@@ -8,12 +8,12 @@ export default async function DevenirCommunicant() {
   const href = user && profile?.role === 'communicant' ? '/espace/annonce' : '/inscription?role=communicant&next=/espace/annonce';
   return (
     <main>
-      <section className="hero">
+      <section className="hero-simple">
         <div className="wrap">
           <h1>
             Des entrepreneurs ont des vidéos <em>à faire</em>.
           </h1>
-          <p className="sous">Tu filmes, tu montes ou tu gères des réseaux&nbsp;? Ils te contactent directement.</p>
+          <p className="sous">Vous filmez, montez ou gérez des réseaux&nbsp;? Des entreprises vous contactent directement.</p>
           <div style={{ marginTop: 32 }}>
             <Link href={href} className="btn btn-big">
               Je crée mon annonce gratuitement
@@ -26,16 +26,16 @@ export default async function DevenirCommunicant() {
           <h2>Comment ça marche</h2>
           <div className="etapes">
             <div className="etape">
-              <h3>Crée ton annonce</h3>
-              <p className="muted">5 étapes : ton métier, ton titre, ta méthode, ta zone et ton tarif, ta photo et tes réalisations.</p>
+              <h3>Créez votre annonce</h3>
+              <p className="muted">5 étapes : votre métier, votre titre, votre méthode, votre zone et votre tarif, votre photo et vos réalisations.</p>
             </div>
             <div className="etape">
               <h3>Reçois des demandes</h3>
-              <p className="muted">Les entreprises te décrivent leur projet, leur budget et leur délai. Tu acceptes ou tu refuses.</p>
+              <p className="muted">Les entreprises vous décrivent leur projet. Vous acceptez ou vous refusez.</p>
             </div>
             <div className="etape">
               <h3>Travaille en direct</h3>
-              <p className="muted">Quand tu acceptes, vous recevez vos coordonnées. Tu fixes tes tarifs, l&apos;inscription est gratuite et sans commission.</p>
+              <p className="muted">Quand vous acceptez, vous recevez vos coordonnées. Vous fixez vos tarifs, l&apos;inscription est gratuite et sans commission.</p>
             </div>
           </div>
         </div>

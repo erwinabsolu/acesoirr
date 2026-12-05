@@ -1,30 +1,47 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import { BoutonContacter, BoutonPartager } from '@/components/ContactModal';
+import { IconeEtoile, IconeMaison, IconeLieu, IconeVisio } from '@/components/Icones';
+import { ReponseAvis } from '@/components/ReponseAvis';
 import { metierLabel } from '@/lib/constantes';
 import { createClient } from '@/lib/supabase/server';
+
+export const dynamic = 'force-dynamic';
+
+type P = Promise<{ slug: string }>;
 
 function lienPropre(u: string) {
   const sans = u.replace(/^(https?:\/\/)+/i, '');
   return { href: `https://${sans}`, texte: sans };
 }
 
-export const dynamic = 'force-dynamic';
-
-type P = Promise<{ slug: string }>;
+function formatHeures(h: number | null) {
+  if (h == null) return '-';
+  if (h < 1) return '< 1h';
+  if (h < 48) return `${Math.round(h)}h`;
+  return `${Math.round(h / 24)} j`;
+}
 
 async function charger(slug: string) {
   const supabase = await createClient();
   const { data: a } = await supabase.from('annonces').select('*').eq('slug', slug).eq('statut', 'publiee').maybeSingle();
   if (!a) return null;
-  const { data: avis } = await supabase
-    .from('avis')
-    .select('id, auteur, note, commentaire, created_at')
-    .eq('annonce_id', a.id)
-    .order('created_at', { ascending: false });
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  return { a, avis: avis ?? [], estProprio: user?.id === a.communicant_id };
+  const [{ data: avis }, { data: stats }, { data: auth }] = await Promise.all([
+    supabase.from('avis').select('id, auteur, note, commentaire, reponse, reponse_at, created_at').eq('annonce_id', a.id).order('created_at', { ascending: false }),
+    supabase.rpc('stats_annonce', { p_annonce: a.id }),
+    supabase.auth.getUser(),
+  ]);
+  const s = Array.isArray(stats) ? stats[0] : null;
+  const user = auth.user;
+  return {
+    a,
+    avis: avis ?? [],
+    reponseH: s?.reponse_heures != null ? Number(s.reponse_heures) : null,
+    entreprises: s?.entreprises ?? 0,
+    connecte: !!user,
+    estProprio: user?.id === a.communicant_id,
+  };
 }
 
 export async function generateMetadata({ params }: { params: P }) {
@@ -38,84 +55,67 @@ export default async function Profil({ params }: { params: P }) {
   const { slug } = await params;
   const r = await charger(slug);
   if (!r) notFound();
-  const { a, avis, estProprio } = r;
+  const { a, avis, reponseH, entreprises, connecte, estProprio } = r;
   const moyenne = avis.length ? Math.round((avis.reduce((s, x) => s + x.note, 0) / avis.length) * 10) / 10 : null;
-  const lieu = [a.ville, a.se_deplace ? 'se déplace' : null, a.a_distance ? 'à distance' : null].filter(Boolean).join(' · ');
-  const cta = estProprio ? (
-    <Link href="/espace/annonce" className="btn btn-big btn-block">
-      Modifier mon annonce
-    </Link>
-  ) : (
-    <Link href={`/c/${a.slug}/contacter`} className="btn btn-big btn-block">
-      Contacter {a.prenom}
-    </Link>
-  );
+  const date = (d: string) => new Date(d).toLocaleDateString('fr-FR');
+
+  const cta = (auto: boolean) =>
+    estProprio ? (
+      <Link href="/espace/annonce" className="btn btn-big btn-block">
+        Modifier mon annonce
+      </Link>
+    ) : (
+      <Suspense>
+        <BoutonContacter slug={a.slug} prenom={a.prenom} photo={a.photo_url} note={moyenne} connecte={connecte} auto={auto} />
+      </Suspense>
+    );
 
   return (
-    <main className="wrap">
+    <main>
       {estProprio && (
-        <div className="bandeau-proprio">
-          <span>C&apos;est ton annonce : voici ce que voient les entreprises.</span>
-          <Link href="/espace/annonce" className="lien">
-            Modifier
-          </Link>
+        <div className="wrap" style={{ marginTop: 16 }}>
+          <div className="bandeau-proprio">
+            <span>C&apos;est votre annonce : voici ce que voient les entreprises.</span>
+            <Link href="/espace" className="lien">
+              Mes demandes reçues
+            </Link>
+          </div>
         </div>
       )}
       <div className="profil">
-        <aside className="fiche">
-          {a.photo_url ? (
-            <img className="photo" src={a.photo_url} alt={`Photo de ${a.prenom}`} />
-          ) : estProprio ? (
-            <Link href="/espace/annonce?etape=5" className="photo-vide-lien">
-              + Ajouter ma photo
-            </Link>
-          ) : (
-            <div className="photo" />
-          )}
-          <div>
-            <div style={{ fontWeight: 800, fontSize: 24 }}>{a.prenom}</div>
-            <div className="muted">{a.metiers.map(metierLabel).join(', ')}</div>
-          </div>
-          {a.premier_echange_offert && (
-            <div>
-              <span className="badge">1er échange offert</span>
-            </div>
-          )}
-          <div className="ligne">
-            <span className="muted">Tarif</span>
-            <strong>{a.tarif_min != null ? `dès ${a.tarif_min} €` : 'Sur devis'}</strong>
-          </div>
-          {lieu && (
-            <div className="ligne">
-              <span className="muted">Zone</span>
-              <strong style={{ textAlign: 'right' }}>{lieu}</strong>
-            </div>
-          )}
-          <div className="ligne">
-            <span className="muted">Avis</span>
-            <strong>{moyenne ? `★ ${moyenne} (${avis.length})` : 'Nouveau'}</strong>
-          </div>
-          {cta}
-          {estProprio ? (
-            <Link href="/espace" className="btn btn-ghost btn-block">
-              Mes demandes reçues
-            </Link>
-          ) : (
-            <p className="aide">Ses coordonnées te sont transmises dès qu&apos;il accepte ta demande.</p>
-          )}
-        </aside>
-
         <article>
+          <div className="chips">
+            {a.metiers.map((m: string) => (
+              <Link key={m} href={`/recherche?metier=${m}`} className="tag">
+                {metierLabel(m)}
+              </Link>
+            ))}
+            {(a.secteurs ?? []).map((s: string) => (
+              <span key={s} className="tag">
+                {s}
+              </span>
+            ))}
+          </div>
           <h1>{a.titre}</h1>
-          {a.secteurs?.length > 0 && (
-            <div className="chips" style={{ marginTop: 16 }}>
-              {a.secteurs.map((s: string) => (
-                <span key={s} className="chip">
-                  {s}
-                </span>
-              ))}
-            </div>
-          )}
+
+          <h2 style={{ marginTop: 0 }}>Lieux de la prestation</h2>
+          <div className="lieux">
+            {a.se_deplace && (
+              <span>
+                <IconeMaison size={20} /> Chez vous
+              </span>
+            )}
+            {a.a_distance && (
+              <span>
+                <IconeVisio size={20} /> À distance
+              </span>
+            )}
+            {a.ville && (
+              <span>
+                <IconeLieu size={20} /> {a.ville}
+              </span>
+            )}
+          </div>
 
           <h2>À propos de {a.prenom}</h2>
           <p className="texte">{a.bio}</p>
@@ -143,24 +143,97 @@ export default async function Profil({ params }: { params: P }) {
             </>
           )}
 
-          <h2>Avis ({avis.length})</h2>
+          <div className="avis-tete">
+            <h2>Avis</h2>
+            {moyenne && (
+              <span className="pastille-note">
+                <IconeEtoile size={18} /> {moyenne} ({avis.length} avis)
+              </span>
+            )}
+          </div>
           {avis.length ? (
             avis.map((v) => (
-              <div key={v.id} className="avis-item">
-                <div>
-                  <strong>{v.auteur}</strong> <span className="note" style={{ color: 'var(--red)' }}>{'★'.repeat(v.note)}</span>
+              <div key={v.id}>
+                <div className="avis-carte">
+                  <div className="haut">
+                    <span className="avatar">{v.auteur.slice(0, 1).toUpperCase()}</span>
+                    <strong>{v.auteur}</strong>
+                    <span className="date">{date(v.created_at)}</span>
+                    <span className="note-avis">
+                      <IconeEtoile size={14} /> {v.note}
+                    </span>
+                  </div>
+                  <p className="texte" style={{ fontSize: 17 }}>
+                    {v.commentaire}
+                  </p>
                 </div>
-                <p className="texte" style={{ fontSize: 16, marginTop: 4 }}>
-                  {v.commentaire}
-                </p>
+                {v.reponse ? (
+                  <div className="avis-reponse">
+                    <div className="haut">
+                      {a.photo_url ? <img src={a.photo_url} alt="" /> : <span className="mini" />}
+                      <div>
+                        Réponse de {a.prenom} :
+                        <div className="small muted" style={{ fontWeight: 400 }}>
+                          {v.reponse_at ? date(v.reponse_at) : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <p className="texte" style={{ fontSize: 17 }}>
+                      {v.reponse}
+                    </p>
+                  </div>
+                ) : (
+                  estProprio && <ReponseAvis avisId={v.id} />
+                )}
               </div>
             ))
           ) : (
-            <p className="muted">Pas encore d&apos;avis. Sois la première entreprise à travailler avec {a.prenom}.</p>
+            <p className="muted">Pas encore d&apos;avis. Soyez la première entreprise à travailler avec {a.prenom}.</p>
           )}
         </article>
+
+        <aside className="colonne-fiche">
+          <div className="fiche">
+            <div className="outils">
+              <BoutonPartager titre={`${a.prenom} sur acesoirr`} />
+            </div>
+            {a.photo_url ? (
+              <img className="photo" src={a.photo_url} alt={`Photo de ${a.prenom}`} />
+            ) : estProprio ? (
+              <Link href="/espace/annonce?etape=5" className="photo-vide-lien">
+                + Ajouter ma photo
+              </Link>
+            ) : (
+              <div className="photo" />
+            )}
+            <div className="nom">{a.prenom}</div>
+            {moyenne ? (
+              <span className="note">
+                <IconeEtoile size={18} /> {moyenne} <span className="souligne small">({avis.length} avis)</span>
+              </span>
+            ) : (
+              <span className="muted">Nouveau sur acesoirr</span>
+            )}
+            <div className="stats">
+              <div>
+                <span>Tarif</span>
+                <strong>{a.tarif_min != null ? `dès ${a.tarif_min}€` : 'Sur devis'}</strong>
+              </div>
+              <div>
+                <span>Réponse</span>
+                <strong>{formatHeures(reponseH)}</strong>
+              </div>
+              <div>
+                <span>Entreprises</span>
+                <strong>{entreprises > 50 ? '50+' : entreprises}</strong>
+              </div>
+            </div>
+            {cta(true)}
+            {a.premier_echange_offert && <div className="offert">1er échange offert</div>}
+          </div>
+        </aside>
       </div>
-      <div className="cta-mobile">{cta}</div>
+      <div className="cta-mobile">{cta(false)}</div>
     </main>
   );
 }

@@ -13,26 +13,26 @@ export function LeadForm({ metier, ville }: { metier: string; ville: string }) {
     const email = String(f.get('email') || '').trim();
     const besoin = String(f.get('besoin') || '').trim();
     if (!email.includes('@') || besoin.length < 5) {
-      setErreur('Indique ton email et ton besoin.');
+      setErreur('Indiquez votre email et votre besoin.');
       return;
     }
     setEtat('envoi');
     const { error } = await createClient().from('leads').insert({ email, besoin, metier: metier || null, ville: ville || null });
     if (error) {
-      setErreur("L'envoi n'a pas marché. Réessaie.");
+      setErreur("L'envoi n'a pas marché. Réessayez.");
       setEtat('');
     } else setEtat('ok');
   }
 
-  if (etat === 'ok') return <p style={{ fontWeight: 700 }}>C&apos;est noté. On te prévient par email.</p>;
+  if (etat === 'ok') return <p style={{ fontWeight: 700 }}>C&apos;est noté. On vous prévient par email.</p>;
   return (
     <form onSubmit={envoyer} className="stack">
       <div className="field">
-        <label htmlFor="lead-email">Ton email</label>
+        <label htmlFor="lead-email">Votre email</label>
         <input id="lead-email" className="input" name="email" type="email" autoComplete="email" />
       </div>
       <div className="field">
-        <label htmlFor="lead-besoin">Ton besoin</label>
+        <label htmlFor="lead-besoin">Votre besoin</label>
         <textarea id="lead-besoin" className="textarea" name="besoin" style={{ minHeight: 100 }} />
       </div>
       {erreur && <p className="erreur">{erreur}</p>}

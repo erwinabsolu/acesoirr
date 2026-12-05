@@ -29,18 +29,18 @@ export function PhotoUpload({ userId, url, prenom, onChange }: { userId: string;
     const blob = await preparer(file);
     if (blob.size > 5 * 1024 * 1024) {
       setEtat('');
-      return setErreur('Photo trop lourde. Essaie une autre photo.');
+      return setErreur('Photo trop lourde. Essayez une autre photo.');
     }
     const type = blob.type && blob.type !== 'application/octet-stream' ? blob.type : 'image/jpeg';
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(type)) {
       setEtat('');
-      return setErreur('Format non pris en charge. Utilise une photo JPG ou PNG.');
+      return setErreur('Format non pris en charge. Utilisez une photo JPG ou PNG.');
     }
     const chemin = `${userId}/photo-${Date.now()}.${type === 'image/png' ? 'png' : type === 'image/webp' ? 'webp' : 'jpg'}`;
     const supabase = createClient();
     const { error } = await supabase.storage.from('photos').upload(chemin, blob, { contentType: type });
     setEtat('');
-    if (error) return setErreur("La photo n'a pas pu être envoyée. Réessaie.");
+    if (error) return setErreur("La photo n'a pas pu être envoyée. Réessayez.");
     onChange(supabase.storage.from('photos').getPublicUrl(chemin).data.publicUrl);
   }
 
@@ -51,8 +51,8 @@ export function PhotoUpload({ userId, url, prenom, onChange }: { userId: string;
       </button>
       <div className="stack" style={{ flex: 1 }}>
         <div>
-          <div className="label">Ta photo</div>
-          <p className="aide">Une vraie photo de toi, visage visible. Les profils avec photo sont bien plus contactés.</p>
+          <div className="label">Votre photo</div>
+          <p className="aide">Une vraie photo de vous, visage visible. Les profils avec photo sont bien plus contactés.</p>
         </div>
         <button type="button" className="btn btn-ghost" onClick={() => input.current?.click()} disabled={etat === 'envoi'}>
           {etat === 'envoi' ? 'Envoi…' : url ? 'Changer ma photo' : 'Ajouter ma photo'}
