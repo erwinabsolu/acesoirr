@@ -31,7 +31,14 @@ export async function getOrCreateCustomer(
   stripe: Stripe,
   profile: { id: string; email: string | null; prenom: string | null; nom_entreprise: string | null; stripe_customer_id: string | null },
 ) {
-  if (profile.stripe_customer_id) return profile.stripe_customer_id;
+  if (profile.stripe_customer_id) {
+    // Un client cree en mode test n'existe pas en mode reel : on en recree un.
+    try {
+      const c = await stripe.customers.retrieve(profile.stripe_customer_id);
+      if (!('deleted' in c && c.deleted)) return profile.stripe_customer_id;
+    } catch {}
+    await createAdminClient().from('profiles').update({ stripe_customer_id: null, stripe_pm_id: null, pass_actif_jusqu: null }).eq('id', profile.id);
+  }
   const customer = await stripe.customers.create({
     email: profile.email ?? undefined,
     name: profile.nom_entreprise || profile.prenom || undefined,
@@ -54,7 +61,17 @@ function finDePeriode(sub: Stripe.Subscription): number | null {
 export async function synchroniserPass(userId: string, customerId: string | null) {
   if (!customerId) return null;
   const stripe = getStripe();
-  const subs = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 10 });
+  let subs;
+  try {
+    subs = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 10 });
+  } catch (e) {
+    // Client inconnu (ex. client de test apres passage en mode reel) : plus de Pass.
+    if ((e as { code?: string }).code === 'resource_missing') {
+      await createAdminClient().from('profiles').update({ stripe_customer_id: null, stripe_pm_id: null, pass_actif_jusqu: null }).eq('id', userId);
+      return null;
+    }
+    throw e;
+  }
   let fin: number | null = null;
   for (const sub of subs.data) {
     if (!['active', 'trialing', 'past_due'].includes(sub.status)) continue;
