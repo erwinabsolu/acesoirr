@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { IconeEtoile, IconeMessage, IconePartage } from '@/components/Icones';
 import { createClient } from '@/lib/supabase/client';
 
@@ -35,7 +36,11 @@ export function BoutonContacter({ slug, prenom, photo, note, connecte, className
       >
         <IconeMessage size={24} /> Contacter
       </button>
-      {ouvert && <FenetreInscription slug={slug} prenom={prenom} photo={photo} note={note} cible={cible} fermer={() => setOuvert(false)} />}
+      {ouvert &&
+        createPortal(
+          <FenetreInscription slug={slug} prenom={prenom} photo={photo} note={note} cible={cible} fermer={() => setOuvert(false)} />,
+          document.body,
+        )}
     </>
   );
 }
