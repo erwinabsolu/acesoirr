@@ -102,7 +102,16 @@ export default async function PageDemande({
         </div>
       )}
 
-      {d.statut !== 'refusee' && <Messages demandeId={id} userId={user.id} autre={autre} messages={messages ?? []} accepte={d.statut === 'acceptee'} />}
+      {!estCommunicant && d.statut === 'envoyee' && (
+        <div className="bloc" style={{ marginTop: 24 }}>
+          <h2>En attente de la réponse de {annonce.prenom}</h2>
+          <p className="muted">
+            Vous recevez un email dès qu&apos;il accepte ou refuse. S&apos;il accepte, ses coordonnées s&apos;affichent ici et vous pourrez échanger directement.
+          </p>
+        </div>
+      )}
+
+      {d.statut === 'acceptee' && <Messages demandeId={id} userId={user.id} autre={autre} messages={messages ?? []} accepte />}
 
       {!estCommunicant && d.statut === 'acceptee' && !avis && <AvisForm demandeId={id} annonceId={annonce.id} prenom={annonce.prenom} />}
     </main>
