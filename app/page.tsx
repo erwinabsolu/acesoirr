@@ -5,7 +5,7 @@ import { METIERS, metierLabel } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { BarreFlottante } from '@/components/BarreFlottante';
 import { createClient } from '@/lib/supabase/server';
-import { VILLES } from '@/lib/villes';
+import { VILLES_BELGIQUE, VILLES_FRANCE } from '@/lib/villes';
 
 export const dynamic = 'force-dynamic';
 
@@ -89,9 +89,16 @@ export default async function Accueil() {
             explorez votre ville
           </h2>
           <div className="villes">
-            {[0, 1, 2].map((col) => (
+            {[
+              { pays: 'France', villes: VILLES_FRANCE.slice(0, 5) },
+              { pays: '\u00a0', villes: VILLES_FRANCE.slice(5) },
+              { pays: 'Belgique', villes: VILLES_BELGIQUE },
+            ].map(({ pays, villes }, col) => (
               <div key={col} className="colonne">
-                {VILLES.filter((_, i) => i % 3 === col).map(([ville, metiers]) => (
+                <p className="pays-titre" aria-hidden={col === 1}>
+                  {pays}
+                </p>
+                {villes.map(([ville, metiers]) => (
                   <div key={ville}>
                     <h3>{ville}</h3>
                     {metiers.map((m) => (

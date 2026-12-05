@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { METIERS, metierLabel } from '@/lib/constantes';
 import { getSessionProfile } from '@/lib/supabase/server';
-import { VILLES } from '@/lib/villes';
+import { VILLES_BELGIQUE, VILLES_FRANCE } from '@/lib/villes';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
@@ -9,11 +9,36 @@ export const metadata = {
   description: 'Vidéaste, monteur, community manager : créez votre annonce gratuitement, sans commission. Des entreprises vous contactent directement.',
 };
 
-// Verbatims reels issus des entretiens avec des dirigeants (anonymises).
+// Verbatims reels issus des entretiens avec des dirigeants (anonymises), avec leur contexte.
 const VERBATIMS = [
-  { qui: 'Dirigeant', role: 'Covering automobile', texte: 'J’ai eu trois commandes derrière. Mais je ne prends pas le temps de faire les montages.' },
-  { qui: 'Dirigeant', role: 'Transport routier', texte: 'Ah ben j’en ai plein. Si, si, vraiment, j’en ai plein.' },
-  { qui: 'Coach', role: 'Sport et coaching', texte: 'C’est vraiment les montages qui me prennent le plus de temps.' },
+  {
+    qui: 'Dirigeant d’un atelier de covering automobile',
+    contexte:
+      'Il publie rarement, mais chaque vidéo lui fait du bouche-à-oreille. Un seul Reel tourné vite fait lui a apporté trois commandes. Pourtant, ses vidéos s’accumulent : entre ses semaines de 70 heures et sa famille, il ne trouve jamais le temps de les monter.',
+    texte: 'J’ai eu trois commandes derrière. Mais je ne prends pas le temps de faire les montages.',
+    besoin: 'Un monteur qui transforme ses vidéos de chantier en Reels chaque semaine.',
+  },
+  {
+    qui: 'Dirigeant d’une entreprise de transport',
+    contexte:
+      'Il veut montrer que son métier n’est pas celui qu’on imagine, et donner envie aux jeunes de devenir chauffeurs : il peine à recruter. Il a déjà filmé des dizaines de vidéos sur le terrain, mais ne sait pas les monter. Aucune n’a été publiée.',
+    texte: 'Ah ben j’en ai plein. Si, si, vraiment, j’en ai plein.',
+    besoin: 'Un monteur et un community manager pour sortir ces vidéos et attirer des candidats.',
+  },
+  {
+    qui: 'Coach sportif indépendant',
+    contexte:
+      'Il publie 4 à 5 Reels par semaine pour trouver des clients. Il les tourne lui-même, mais le montage lui prend 3 à 4 heures chaque semaine : autant d’heures de coaching qu’il ne facture pas.',
+    texte: 'C’est vraiment les montages qui me prennent le plus de temps.',
+    besoin: 'Un monteur pour récupérer ces heures et les passer avec ses clients.',
+  },
+  {
+    qui: 'Dirigeant d’une entreprise de débosselage',
+    contexte:
+      'Depuis sept ans, tous ses clients viennent du bouche-à-oreille. Il sait que ça ne suffira plus pour grandir, mais il n’a jamais publié une vidéo et ne se sent pas à l’aise face caméra.',
+    texte: 'Je sais qu’un jour ou l’autre, il faut que j’y passe.',
+    besoin: 'Un vidéaste qui vient le filmer sur ses interventions et le met à l’aise.',
+  },
 ];
 
 const FAQ = [
@@ -73,7 +98,7 @@ export default async function DevenirCommunicant() {
           </div>
           <div className="devenir-intro">
             <p>
-              Des artisans, des commerçants, des coachs et des transporteurs cherchent quelqu&apos;un pour filmer, monter et publier leurs vidéos.
+              En France et en Belgique, des artisans, des commerçants, des coachs et des transporteurs cherchent quelqu&apos;un pour filmer, monter et publier leurs vidéos.
               Ils savent que la vidéo leur ramène des clients, ils n&apos;ont pas le temps de s&apos;en occuper.
             </p>
             <p>Vidéo, montage, réseaux sociaux, photo, motion design, graphisme : {METIERS.length} métiers recherchés.</p>
@@ -95,14 +120,18 @@ export default async function DevenirCommunicant() {
       <section className="section">
         <div className="narrow">
           <h2 className="titre-centre">Ils ont des vidéos qui attendent</h2>
+          <p className="texte" style={{ textAlign: 'center', marginTop: 'calc(-1 * var(--s3))', marginBottom: 'var(--s4)' }}>
+            Ce que nous ont raconté des dirigeants que nous avons rencontrés. C&apos;est pour eux que vous travaillerez.
+          </p>
           <div className="pile">
             {VERBATIMS.map((v) => (
-              <figure key={v.role} className="temoignage">
-                <figcaption>
-                  <strong>{v.qui}</strong>
-                  <span>{v.role}</span>
-                </figcaption>
-                <blockquote>{v.texte}</blockquote>
+              <figure key={v.qui} className="temoignage">
+                <figcaption>{v.qui}</figcaption>
+                <p className="contexte">{v.contexte}</p>
+                <blockquote>« {v.texte} »</blockquote>
+                <p className="besoin">
+                  <strong>Ce qu’il cherche :</strong> {v.besoin}
+                </p>
               </figure>
             ))}
           </div>
@@ -196,13 +225,23 @@ export default async function DevenirCommunicant() {
           <div className="carte-liens rose">
             <h2>Des entreprises par ville</h2>
           </div>
-          <div className="deux-colonnes">
-            {VILLES.slice(0, 10).map(([v]) => (
-              <Link key={v} href={`/recherche?ville=${encodeURIComponent(v)}`}>
-                {v}
-              </Link>
-            ))}
-          </div>
+          {[
+            ['France', VILLES_FRANCE],
+            ['Belgique', VILLES_BELGIQUE],
+          ].map(([pays, villes]) => (
+            <div key={pays as string}>
+              <p className="pays-titre" style={{ marginTop: 'var(--s4)' }}>
+                {pays as string}
+              </p>
+              <div className="deux-colonnes">
+                {(villes as typeof VILLES_FRANCE).map(([v]) => (
+                  <Link key={v} href={`/recherche?ville=${encodeURIComponent(v)}`}>
+                    {v}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
           <div className="carte-liens gris">
             <h2>Tous nos métiers</h2>
           </div>

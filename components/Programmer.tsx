@@ -54,11 +54,11 @@ export function Programmer({ slug, messageInitial, ville: v0, telephone: t0 }: {
       <div className="deux-champs">
         <div className="field">
           <label htmlFor="ville">Ville</label>
-          <input id="ville" className="input" value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Paris, France" autoComplete="address-level2" />
+          <input id="ville" className="input" value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Paris, Bruxelles, Liège…" autoComplete="address-level2" />
         </div>
         <div className="field">
           <label htmlFor="tel">Numéro de téléphone</label>
-          <input id="tel" className="input" type="tel" value={telephone} onChange={(e) => setTelephone(e.target.value)} placeholder="06 12 34 56 78" autoComplete="tel" />
+          <input id="tel" className="input" type="tel" value={telephone} onChange={(e) => setTelephone(e.target.value)} placeholder="06 12 34 56 78 ou +32 470 12 34 56" autoComplete="tel" />
         </div>
       </div>
       {erreur && (
