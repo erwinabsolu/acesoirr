@@ -1,0 +1,71 @@
+export const SUPABASE_URL =
+  process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://jetyrzlyiamadlsckpxh.supabase.co';
+export const SUPABASE_ANON_KEY =
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable__sn0dtruExlb-Urr4sE55A_d6waUWy0';
+
+export const PASS = {
+  nom: 'Pass entreprise',
+  prixCentimes: 7900,
+  prixAffiche: '79 €',
+  lookupKey: 'acesoirr_pass_entreprise_mensuel_79',
+};
+
+export const METIERS = [
+  { id: 'videaste', label: 'Vidéaste' },
+  { id: 'monteur', label: 'Monteur vidéo' },
+  { id: 'community-manager', label: 'Community manager' },
+  { id: 'photographe', label: 'Photographe' },
+  { id: 'motion-designer', label: 'Motion designer' },
+  { id: 'graphiste', label: 'Graphiste' },
+] as const;
+
+export const SECTEURS = [
+  'Automobile',
+  'Artisanat et BTP',
+  'Transport et logistique',
+  'Sport et coaching',
+  'Restauration',
+  'Beauté et bien-être',
+  'Commerce',
+  'Services aux entreprises',
+  'Immobilier',
+  'Santé',
+] as const;
+
+export const TYPES_PROJET = [
+  'Monter des vidéos déjà tournées',
+  'Tourner et monter des vidéos',
+  'Gérer mes réseaux sociaux',
+  'Photos de mon activité',
+  'Autre',
+] as const;
+
+export const BUDGETS = [
+  'Moins de 200 €',
+  '200 à 500 €',
+  '500 à 1 000 €',
+  '1 000 à 2 000 €',
+  'Plus de 2 000 €',
+  'Je ne sais pas encore',
+] as const;
+
+export const DELAIS = [
+  'Cette semaine',
+  'Ce mois-ci',
+  'Dans les 3 mois',
+  'Pas de date précise',
+] as const;
+
+export function metierLabel(id: string) {
+  return METIERS.find((m) => m.id === id)?.label ?? id;
+}
+
+export function slugify(s: string) {
+  return s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}

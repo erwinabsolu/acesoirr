@@ -1,0 +1,44 @@
+'use client';
+
+import { useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
+
+export function LeadForm({ metier, ville }: { metier: string; ville: string }) {
+  const [etat, setEtat] = useState<'' | 'envoi' | 'ok'>('');
+  const [erreur, setErreur] = useState('');
+
+  async function envoyer(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const email = String(f.get('email') || '').trim();
+    const besoin = String(f.get('besoin') || '').trim();
+    if (!email.includes('@') || besoin.length < 5) {
+      setErreur('Indique ton email et ton besoin.');
+      return;
+    }
+    setEtat('envoi');
+    const { error } = await createClient().from('leads').insert({ email, besoin, metier: metier || null, ville: ville || null });
+    if (error) {
+      setErreur("L'envoi n'a pas marché. Réessaie.");
+      setEtat('');
+    } else setEtat('ok');
+  }
+
+  if (etat === 'ok') return <p style={{ fontWeight: 700 }}>C&apos;est noté. On te prévient par email.</p>;
+  return (
+    <form onSubmit={envoyer} className="stack">
+      <div className="field">
+        <label htmlFor="lead-email">Ton email</label>
+        <input id="lead-email" className="input" name="email" type="email" autoComplete="email" />
+      </div>
+      <div className="field">
+        <label htmlFor="lead-besoin">Ton besoin</label>
+        <textarea id="lead-besoin" className="textarea" name="besoin" style={{ minHeight: 100 }} />
+      </div>
+      {erreur && <p className="erreur">{erreur}</p>}
+      <button className="btn" disabled={etat === 'envoi'}>
+        Me prévenir
+      </button>
+    </form>
+  );
+}
