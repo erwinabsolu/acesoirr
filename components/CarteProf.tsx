@@ -54,6 +54,7 @@ export async function chargerCommunicant(supabase: any, slug: string) {
     .eq('slug', slug)
     .eq('statut', 'publiee')
     .not('tarif_min', 'is', null)
+    .overlaps('metiers', ['monteur', 'videaste'])
     .maybeSingle();
   if (!a) return null;
   const [{ data: avis }, { data: stats }] = await Promise.all([

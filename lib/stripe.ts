@@ -16,7 +16,7 @@ export async function getPassPriceId(stripe: Stripe) {
   if (existing.data[0]) return existing.data[0].id;
   const product = await stripe.products.create({
     name: `${PASS.nom} acesoirr`,
-    description: 'Contactez autant de monteurs, vidéastes et community managers que vous voulez. Sans engagement, résiliable à tout moment.',
+    description: 'Contactez autant de monteurs vidéo et de vidéastes que vous voulez. Sans engagement, résiliable à tout moment.',
   });
   const price = await stripe.prices.create({
     product: product.id,

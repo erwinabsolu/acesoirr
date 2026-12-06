@@ -27,6 +27,10 @@ export default async function PagePass({ params }: { params: Promise<{ slug: str
       <div className="tunnel-grille">
         <div>
           <CarteProf prenom={r.a.prenom} photo={r.a.photo_url} tarif={r.a.tarif_min} metiers={r.a.metiers} note={r.note} nbAvis={r.nbAvis} offert={false} prix={false} />
+          <figure className="citation-liste" style={{ marginTop: 20 }}>
+            <blockquote>« Ça partage un petit peu et ça me génère des fois du boulot. »</blockquote>
+            <figcaption>Artisan, à propos de ses rares réels publiés</figcaption>
+          </figure>
           {r.a.premier_echange_offert && (
             <p className="sous-carte">
               <IconeCoeur size={22} /> {texteMetier(r.a.metiers?.[0]).offre} par {r.a.prenom}

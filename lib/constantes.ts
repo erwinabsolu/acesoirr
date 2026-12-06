@@ -10,10 +10,10 @@ export const PASS = {
   lookupKey: 'acesoirr_pass_entreprise_mensuel_79',
 };
 
+// Community manager retire : aucun dirigeant interroge n'en a exprime le besoin.
 export const METIERS = [
   { id: 'monteur', label: 'Monteur vidéo' },
   { id: 'videaste', label: 'Vidéaste' },
-  { id: 'community-manager', label: 'Community manager' },
 ] as const;
 
 export const SECTEURS = [
@@ -148,3 +148,6 @@ export const TEXTES_METIER: Record<string, TexteMetier> = {
 export function texteMetier(m?: string) {
   return TEXTES_METIER[m ?? ''] ?? TEXTES_METIER.monteur;
 }
+
+// Seuls ces metiers sont visibles sur le site (les anciennes annonces CM restent en base mais masquees).
+export const METIERS_IDS = METIERS.map((m) => m.id as string);

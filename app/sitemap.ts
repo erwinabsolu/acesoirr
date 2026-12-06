@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .select('slug, updated_at')
       .eq('statut', 'publiee')
       .not('tarif_min', 'is', null)
+      .overlaps('metiers', ['monteur', 'videaste'])
       .limit(5000);
     return [...pages, ...(data ?? []).map((a) => ({ url: `${base}/c/${a.slug}`, lastModified: a.updated_at }))];
   } catch {

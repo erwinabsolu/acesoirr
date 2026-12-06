@@ -5,7 +5,7 @@ import { CarteCommunicant, CHAMPS_CARTE, type AnnonceCarte } from '@/components/
 import { IconeEtoile } from '@/components/Icones';
 import { LeadForm } from '@/components/LeadForm';
 import { BlocDevenir, EtapesEncarts } from '@/components/Sections';
-import { METIERS, SECTEURS, metierLabel, slugify, uniteTarif } from '@/lib/constantes';
+import { METIERS, METIERS_IDS, SECTEURS, metierLabel, slugify, uniteTarif } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
 
@@ -21,14 +21,12 @@ function metierDepuis(q: string) {
 
 const PROMESSE: Record<string, string> = {
   videaste: 'pour filmer votre activité',
-  monteur: 'pour enfin publier vos vidéos',
-  'community-manager': 'pour faire vivre vos réseaux',
+  monteur: 'pour monter les vidéos de votre téléphone',
 };
 
 const PLURIELS: Record<string, string> = {
   'Monteur vidéo': 'monteurs vidéo',
   Vidéaste: 'vidéastes',
-  'Community manager': 'community managers',
   Profil: 'profils',
 };
 
@@ -39,7 +37,7 @@ function pluriel(label: string, n: number) {
 export async function generateMetadata({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const m = sp.metier || (sp.q ? metierDepuis(sp.q) : undefined);
-  return { title: `${m ? metierLabel(m) : 'Monteurs, vidéastes, CM'}${sp.ville ? ` à ${sp.ville}` : ''} | acesoirr` };
+  return { title: `${m ? metierLabel(m) : 'Monteurs vidéo et vidéastes'}${sp.ville ? ` à ${sp.ville}` : ''} | acesoirr` };
 }
 
 export default async function Recherche({ searchParams }: { searchParams: SP }) {
@@ -49,7 +47,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
   const texteLibre = q && !metier ? q.replace(/[%,()]/g, '') : '';
   const supabase = await createClient();
 
-  let req = supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee').not('tarif_min', 'is', null);
+  let req = supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee').not('tarif_min', 'is', null).overlaps('metiers', METIERS_IDS);
   if (metier) req = req.contains('metiers', [metier]);
   if (texteLibre) req = req.or(`titre.ilike.%${texteLibre}%,bio.ilike.%${texteLibre}%`);
   if (sp.secteur) req = req.contains('secteurs', [sp.secteur]);
@@ -82,10 +80,14 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
       <section className="hero-liste">
         <div className="wrap">
           <h1>
-            {metier ? label : 'Monteurs, vidéastes, CM'}
+            {metier ? label : 'Monteurs vidéo et vidéastes'}
             {lieu}
             {n > 0 ? ` : ${n} ${pluriel(label, n)} ${metier ? PROMESSE[metier] ?? '' : 'pour vos vidéos'}` : ''}
           </h1>
+          <figure className="citation-liste">
+            <blockquote>« Pour les montages vidéo, je ne connais personne. »</blockquote>
+            <figcaption>Artisan, covering automobile</figcaption>
+          </figure>
           <ul>
             <li>
               <span aria-hidden="true">💶</span>

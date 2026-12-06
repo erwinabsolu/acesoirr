@@ -6,7 +6,7 @@ import { BoutonContacter, BoutonPartager } from '@/components/ContactModal';
 import { BoutonRetour, TexteVoirPlus } from '@/components/FicheClient';
 import { IconeCadeau, IconeChevronDroite, IconeEtoile, IconeInfo } from '@/components/Icones';
 import { ReponseAvis } from '@/components/ReponseAvis';
-import { ETAPE, METIERS, aCompleter, metierLabel, texteMetier, prixAffiche, uniteAuPluriel, uniteTarif, type Pack } from '@/lib/constantes';
+import { ETAPE, METIERS, METIERS_IDS, aCompleter, metierLabel, texteMetier, prixAffiche, uniteAuPluriel, uniteTarif, type Pack } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
 
@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 type P = Promise<{ slug: string }>;
 
-const PLURIELS: Record<string, string> = { monteur: 'Monteurs vidéo', videaste: 'Vidéastes', 'community-manager': 'Community managers' };
+const PLURIELS: Record<string, string> = { monteur: 'Monteurs vidéo', videaste: 'Vidéastes' };
 
 function formatHeures(h: number | null) {
   if (h == null) return '-';
@@ -70,6 +70,8 @@ export default async function Profil({ params }: { params: P }) {
   if (!r) notFound();
   // Pas de prix = pas de fiche publique. Seul le communicant voit la sienne pour la completer.
   if (r.a.tarif_min == null && !r.estProprio) notFound();
+  // Metier retire du site (ex : community manager) : fiche masquee, sauf pour son proprietaire.
+  if (!(r.a.metiers ?? []).some((m: string) => METIERS_IDS.includes(m)) && !r.estProprio) notFound();
   const { a, avis, reponseH, entreprises, connecte, estProprio, autres, notesAutres } = r;
   const metier: string = a.metiers?.[0] ?? '';
   const unite = uniteTarif(a.metiers);

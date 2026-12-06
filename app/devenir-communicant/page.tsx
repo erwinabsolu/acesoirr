@@ -5,8 +5,8 @@ import { VILLES_BELGIQUE, VILLES_FRANCE } from '@/lib/villes';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Monteur, vidéaste, CM : proposez vos services | acesoirr',
-  description: 'Monteur, vidéaste, community manager : annonce gratuite, zéro commission. Les entreprises vous écrivent directement.',
+  title: 'Monteur, vidéaste : proposez vos services | acesoirr',
+  description: 'Monteur vidéo, vidéaste : annonce gratuite, zéro commission. Les entreprises vous écrivent directement.',
 };
 
 // Verbatims reels issus des entretiens avec des dirigeants (anonymises), avec leur contexte.
@@ -23,7 +23,7 @@ const VERBATIMS = [
     contexte:
       'Il veut montrer que son métier n’est pas celui qu’on imagine, et donner envie aux jeunes de devenir chauffeurs : il peine à recruter. Il a déjà filmé des dizaines de vidéos sur le terrain, mais ne sait pas les monter. Aucune n’a été publiée.',
     texte: 'Ah ben j’en ai plein. Si, si, vraiment, j’en ai plein.',
-    besoin: 'Un monteur et un community manager pour sortir ces vidéos et attirer des candidats.',
+    besoin: 'Un monteur pour sortir ces vidéos et attirer des candidats.',
   },
   {
     qui: 'Coach sportif indépendant',
@@ -64,14 +64,14 @@ export default async function DevenirCommunicant() {
   const { supabase, user, profile } = await getSessionProfile();
   const dejaCommunicant = !!user && profile?.role === 'communicant';
   const hrefAnnonce = dejaCommunicant ? '/espace/annonce' : '/inscription?role=communicant&next=/espace/annonce';
-  const { count } = await supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee').not('tarif_min', 'is', null);
+  const { count } = await supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee').not('tarif_min', 'is', null).overlaps('metiers', ['monteur', 'videaste']);
   const nb = count ?? 0;
 
   return (
     <main className="page-devenir">
       <section className="devenir-hero">
         <div className="narrow">
-          <h1>Monteur, vidéaste ou CM ? Des entreprises ont besoin de vous</h1>
+          <h1>Monteur ou vidéaste ? Des entreprises ont besoin de vous</h1>
           <div className="carte-inscription">
             <h2>Créez votre annonce</h2>
             {dejaCommunicant ? (
@@ -101,7 +101,7 @@ export default async function DevenirCommunicant() {
               En France et en Belgique, des artisans, des coachs, des transporteurs ont des vidéos plein le téléphone. Ils savent que ça
               leur ramène des clients. Ils n&apos;ont juste pas le temps de les monter.
             </p>
-            <p>Monteur, vidéaste, community manager : ce sont les 3 métiers qu&apos;ils cherchent.</p>
+            <p>Monteur vidéo et vidéaste : ce sont les 2 métiers qu&apos;ils cherchent.</p>
             <ul>
               <li>
                 <span aria-hidden="true">🎬</span> Travaillez <strong>sur place ou à distance</strong>
@@ -209,7 +209,7 @@ export default async function DevenirCommunicant() {
             </div>
             <div>
               <strong>{METIERS.length}</strong>
-              <span>métiers : monteur, vidéaste, CM</span>
+              <span>métiers : monteur, vidéaste</span>
             </div>
             <div>
               <strong>0 %</strong>

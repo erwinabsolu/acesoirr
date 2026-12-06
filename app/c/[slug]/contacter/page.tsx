@@ -24,7 +24,7 @@ export default async function PageMessage({ params }: { params: Promise<{ slug: 
   const message = `Bonjour ${r.a.prenom},
 ${prenom ? `Je m'appelle ${prenom}${entreprise ? `, de ${entreprise}` : ''}, et je cherche` : `${entreprise ? `Pour ${entreprise}, je cherche` : 'Je cherche'}`} un ${metier}.
 J'ai des vidéos de mon activité sur mon téléphone que je n'ai jamais publiées, et je n'ai pas le temps de m'en occuper.
-J'aimerais qu'on en fasse des contenus pour mes réseaux, idéalement au plus tôt.
+J'aimerais qu'elles sortent enfin du téléphone, idéalement au plus tôt.
 Est-ce que cela vous irait ? Pouvez-vous me recontacter pour qu'on en parle ?
 Belle journée,
 ${prenom}`;

@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { CarteCommunicant, CHAMPS_CARTE, type AnnonceCarte } from '@/components/CarteCommunicant';
 import { ICONES_METIERS, IconeRecherche } from '@/components/Icones';
-import { METIERS, metierLabel } from '@/lib/constantes';
+import { METIERS, METIERS_IDS, metierLabel } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { BarreFlottante } from '@/components/BarreFlottante';
 import { SectionVerbatims } from '@/components/Verbatims';
+import { SectionReconnaissez } from '@/components/Sections';
 import { createClient } from '@/lib/supabase/server';
 import { VILLES_BELGIQUE, VILLES_FRANCE } from '@/lib/villes';
 
@@ -13,8 +14,8 @@ export const dynamic = 'force-dynamic';
 export default async function Accueil() {
   const supabase = await createClient();
   const [{ data }, { count }] = await Promise.all([
-    supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee').not('tarif_min', 'is', null).order('created_at', { ascending: false }).limit(6),
-    supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee').not('tarif_min', 'is', null),
+    supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee').not('tarif_min', 'is', null).overlaps('metiers', METIERS_IDS).order('created_at', { ascending: false }).limit(6),
+    supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee').not('tarif_min', 'is', null).overlaps('metiers', METIERS_IDS),
   ]);
   const annonces = (data ?? []) as AnnonceCarte[];
   const notes = await notesPour(supabase, annonces.map((a) => a.id));
@@ -25,8 +26,12 @@ export default async function Accueil() {
       <section className="hero-centre">
         <h1>Vos vidéos dorment dans votre téléphone ?</h1>
         <p className="hero-sous">
-          Trouvez la personne qui <strong>les monte et les publie pour vous</strong>. Près de chez vous, au prix affiché, sans devis.
+          Un <strong>monteur</strong> ou un <strong>vidéaste</strong> près de chez vous s&apos;en occupe. Prix affiché, sans devis.
         </p>
+        <figure className="citation-hero">
+          <blockquote>« Je manque de temps, je laisse tomber, je dis : on verra. »</blockquote>
+          <figcaption>Artisan, covering automobile</figcaption>
+        </figure>
         <div className="hero-boite">
         <div className="barre" id="barre-hero">
           <form action="/recherche" role="search">
@@ -53,6 +58,8 @@ export default async function Accueil() {
         </nav>
         </div>
       </section>
+
+      <SectionReconnaissez />
 
       {annonces.length > 0 && (
         <section className="section section-apres-hero">

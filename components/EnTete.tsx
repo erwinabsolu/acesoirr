@@ -23,7 +23,7 @@ export function EnTete({ connecte, role }: { connecte: boolean; role: string | n
         </Link>
         {!accueil && (
           <form action="/recherche" className="recherche-entete" role="search">
-            <input name="q" placeholder="Monteur, vidéaste, CM…" aria-label="Rechercher un profil" />
+            <input name="q" placeholder="Monteur, vidéaste…" aria-label="Rechercher un profil" />
             <button type="submit" aria-label="Rechercher">
               <IconeRecherche size={20} />
             </button>
