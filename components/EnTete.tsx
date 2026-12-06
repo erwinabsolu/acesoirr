@@ -22,7 +22,7 @@ export function EnTete({ connecte, role }: { connecte: boolean; role: string | n
         </Link>
         {!accueil && (
           <form action="/recherche" className="recherche-entete" role="search">
-            <input name="q" placeholder="Quel communicant ?" aria-label="Rechercher un communicant" />
+            <input name="q" placeholder="Monteur, vidéaste, CM…" aria-label="Rechercher un profil" />
             <button type="submit" aria-label="Rechercher">
               <IconeRecherche size={20} />
             </button>
@@ -31,7 +31,7 @@ export function EnTete({ connecte, role }: { connecte: boolean; role: string | n
         <div className="actions">
           {role !== 'entreprise' && (
             <Link href="/devenir-communicant" className="pill masque-mobile">
-              Devenir communicant
+              Proposer mes services
             </Link>
           )}
           <Link href={connecte ? '/espace' : '/connexion'} className="pill">
@@ -43,7 +43,7 @@ export function EnTete({ connecte, role }: { connecte: boolean; role: string | n
         </div>
       </div>
       <div className="menu-mobile">
-        <a href="/recherche">Trouver un communicant</a>
+        <a href="/recherche">Voir les profils</a>
         {role !== 'entreprise' && <a href="/devenir-communicant">Devenir communicant</a>}
         {connecte ? <a href="/espace">Mon espace</a> : <a href="/inscription">Créer un compte</a>}
       </div>
@@ -58,7 +58,7 @@ export function Pied() {
     <footer className="pied">
       <div className="wrap">
         <div>
-          <Link href="/recherche">Trouver un communicant</Link>
+          <Link href="/recherche">Voir les profils</Link>
           <Link href="/devenir-communicant">Devenir communicant</Link>
           <Link href="/cgu">Conditions générales</Link>
         </div>

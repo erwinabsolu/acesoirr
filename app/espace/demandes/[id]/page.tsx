@@ -95,9 +95,9 @@ export default async function PageDemande({
 
       {d.statut === 'refusee' && !estCommunicant && (
         <div className="bloc" style={{ marginTop: 24 }}>
-          <p>{annonce.prenom} n&apos;est pas disponible pour ce projet. Contactez un autre communicant : vous n&apos;êtes prélevé que lorsqu&apos;un communicant accepte.</p>
+          <p>{annonce.prenom} n&apos;est pas disponible pour ce projet. Essayez un autre profil : vous n&apos;êtes prélevé que quand quelqu&apos;un accepte.</p>
           <Link className="btn" href="/recherche">
-            Trouver un autre communicant
+            Voir d&apos;autres profils
           </Link>
         </div>
       )}

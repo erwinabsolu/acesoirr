@@ -9,21 +9,21 @@ export default function CGU() {
 
       <h2 style={{ fontSize: 22, marginTop: 28 }}>1. Le service</h2>
       <p>
-        acesoirr met en relation des entreprises qui veulent communiquer et des communicants indépendants (vidéastes, monteurs,
-        community managers, photographes, graphistes). acesoirr n&apos;est pas partie aux prestations conclues entre eux&nbsp;: le
-        commande, la réalisation et le paiement de la prestation se font directement entre l&apos;entreprise et le communicant.
+        acesoirr met en relation des entreprises qui veulent communiquer et des prestataires indépendants (monteurs, vidéastes,
+        community managers). acesoirr n&apos;est pas partie aux prestations conclues entre eux&nbsp;: le
+        commande, la réalisation et le paiement de la prestation se font directement entre l&apos;entreprise et le prestataire.
       </p>
 
-      <h2 style={{ fontSize: 22, marginTop: 28 }}>2. Communicants</h2>
+      <h2 style={{ fontSize: 22, marginTop: 28 }}>2. Prestataires</h2>
       <p>
-        L&apos;inscription et la publication d&apos;une annonce sont gratuites, sans commission. Le communicant fixe librement ses tarifs
+        L&apos;inscription et la publication d&apos;une annonce sont gratuites, sans commission. Le prestataire fixe librement ses tarifs
         et garantit l&apos;exactitude de son annonce. Une annonce trompeuse peut être retirée.
       </p>
 
       <h2 style={{ fontSize: 22, marginTop: 28 }}>3. {PASS.nom}</h2>
       <p>
-        Pour contacter des communicants, l&apos;entreprise souscrit le {PASS.nom}&nbsp;: un abonnement de {PASS.prixAffiche} par mois,
-        payé par carte via Stripe. Il permet de contacter autant de communicants que souhaité pendant sa durée. Il ne comprend pas
+        Pour contacter des prestataires, l&apos;entreprise souscrit le {PASS.nom}&nbsp;: un abonnement de {PASS.prixAffiche} par mois,
+        payé par carte via Stripe. Il permet de contacter autant de prestataires que souhaité pendant sa durée. Il ne comprend pas
         le prix des prestations.
       </p>
       <p>
@@ -34,12 +34,12 @@ export default function CGU() {
 
       <h2 style={{ fontSize: 22, marginTop: 28 }}>4. Coordonnées et messages</h2>
       <p>
-        Les coordonnées de chacun ne sont transmises qu&apos;une fois la demande acceptée par le communicant. Avant cela, les
+        Les coordonnées de chacun ne sont transmises qu&apos;une fois la demande acceptée par le prestataire. Avant cela, les
         messages ne peuvent pas contenir de téléphone, d&apos;email ni de lien.
       </p>
 
       <h2 style={{ fontSize: 22, marginTop: 28 }}>5. Avis</h2>
-      <p>Seule une entreprise dont la demande a été acceptée peut laisser un avis sur le communicant concerné.</p>
+      <p>Seule une entreprise dont la demande a été acceptée peut laisser un avis sur le prestataire concerné.</p>
 
       <h2 style={{ fontSize: 22, marginTop: 28 }}>6. Données personnelles</h2>
       <p>

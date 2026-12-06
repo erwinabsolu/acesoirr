@@ -5,7 +5,7 @@ import { getSessionProfile } from '@/lib/supabase/server';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'acesoirr : trouvez le communicant qui fait vos vidéos',
+  title: 'acesoirr : trouvez le monteur qui publie enfin vos vidéos',
   description:
     'Vos vidéos dorment dans votre téléphone ? acesoirr vous met en relation avec des vidéastes, monteurs et community managers qui les font pour vous.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.acesoirr.com'),

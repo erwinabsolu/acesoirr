@@ -28,7 +28,7 @@ export function Programmer({ slug, messageInitial, ville: v0, telephone: t0 }: {
     e.preventDefault();
     setErreur('');
     if (message.trim().length < 20) return setErreur('Votre message est trop court.');
-    if (contientCoordonnees(message)) return setErreur('Retirez téléphone, email et liens du message : ils sont transmis automatiquement quand le communicant accepte.');
+    if (contientCoordonnees(message)) return setErreur('Retirez téléphone, email et liens du message : ils sont transmis automatiquement quand la personne accepte.');
     if (telephone.replace(/\D/g, '').length < 6) return setErreur('Indiquez votre numéro de téléphone.');
     const brouillon = { message: message.trim(), ville: ville.trim(), telephone: telephone.trim() };
     localStorage.setItem(cle, JSON.stringify(brouillon));
@@ -52,7 +52,7 @@ export function Programmer({ slug, messageInitial, ville: v0, telephone: t0 }: {
       <h2>Votre message</h2>
       <textarea className="textarea" style={{ minHeight: 220 }} value={message} onChange={(e) => setMessage(e.target.value)} aria-label="Votre message" />
       <h2>Les coordonnées pour vous contacter</h2>
-      <p style={{ fontSize: 17 }}>Elles ne sont communiquées qu&apos;aux communicants que vous sélectionnez</p>
+      <p style={{ fontSize: 17 }}>Seule la personne que vous contactez les voit, et seulement si elle accepte</p>
       <div className="deux-champs">
         <div className="field">
           <label htmlFor="ville">Ville</label>

@@ -5,8 +5,8 @@ import { VILLES_BELGIQUE, VILLES_FRANCE } from '@/lib/villes';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Devenir communicant | acesoirr',
-  description: 'Vidéaste, monteur, community manager : créez votre annonce gratuitement, sans commission. Des entreprises vous contactent directement.',
+  title: 'Monteur, vidéaste, CM : proposez vos services | acesoirr',
+  description: 'Monteur, vidéaste, community manager : annonce gratuite, zéro commission. Les entreprises vous écrivent directement.',
 };
 
 // Verbatims reels issus des entretiens avec des dirigeants (anonymises), avec leur contexte.
@@ -42,22 +42,22 @@ const VERBATIMS = [
 ];
 
 const FAQ = [
-  { q: 'Combien coûte acesoirr pour un communicant ?', r: 'Rien. L’inscription et l’annonce sont gratuites, et nous ne prenons aucune commission sur vos prestations.' },
+  { q: 'C’est payant pour moi ?', r: 'Non. L’annonce est gratuite et on ne prend rien sur vos missions.' },
   {
-    q: 'Comment les entreprises me contactent-elles ?',
-    r: 'Elles trouvent votre annonce par métier et par ville, puis vous envoient un message qui décrit leur projet. Vous le recevez dans votre espace et par email.',
+    q: 'Comment les entreprises me trouvent ?',
+    r: 'Elles cherchent par métier et par ville, voient votre prix, puis vous écrivent. Vous recevez le message par email et dans votre espace.',
   },
-  { q: 'Quand est-ce que je reçois leurs coordonnées ?', r: 'Dès que vous acceptez la demande. Avant cela, personne ne voit votre téléphone ni votre email.' },
+  { q: 'Quand est-ce que j’ai leur numéro ?', r: 'Dès que vous acceptez. Avant, personne ne voit votre téléphone ni votre email.' },
   {
-    q: 'Comment suis-je payé ?',
-    r: 'Directement par l’entreprise, au tarif que vous fixez. Les entreprises paient de leur côté un Pass pour vous contacter : elles sont engagées quand elles vous écrivent.',
+    q: 'Qui me paie ?',
+    r: 'L’entreprise, directement, au prix de votre annonce. De son côté, elle paie un Pass pour vous écrire : quand elle vous contacte, c’est sérieux.',
   },
 ];
 
 const ETAPES = [
-  ['01', 'Créez votre annonce gratuitement', 'Votre métier, un titre clair, votre méthode, votre zone, votre tarif, une vraie photo et vos réalisations. Elle est en ligne tout de suite.'],
-  ['02', 'Fixez vos conditions', 'Vos tarifs, votre zone, sur place ou à distance, le premier échange offert ou non : c’est vous qui décidez.'],
-  ['03', 'Recevez des demandes et acceptez', 'Les entreprises vous décrivent leur projet. Si le projet vous plaît, acceptez : vous recevez leurs coordonnées et travaillez en direct.'],
+  ['01', 'Créez votre annonce', 'Votre métier, votre prix, une vraie photo et quelques réalisations. Dix minutes, et elle est en ligne.'],
+  ['02', 'Posez vos règles', 'Sur place ou à distance, votre prix, premier échange offert ou pas. C’est vous qui voyez.'],
+  ['03', 'Acceptez ou refusez', 'Une entreprise vous écrit avec son projet. Ça vous va, vous acceptez : vous avez son numéro et vous travaillez en direct.'],
 ];
 
 export default async function DevenirCommunicant() {
@@ -71,7 +71,7 @@ export default async function DevenirCommunicant() {
     <main className="page-devenir">
       <section className="devenir-hero">
         <div className="narrow">
-          <h1>Filmer, monter, publier : vivre de votre savoir-faire</h1>
+          <h1>Monteur, vidéaste ou CM ? Des entreprises ont besoin de vous</h1>
           <div className="carte-inscription">
             <h2>Créez votre annonce</h2>
             {dejaCommunicant ? (
@@ -98,19 +98,19 @@ export default async function DevenirCommunicant() {
           </div>
           <div className="devenir-intro">
             <p>
-              En France et en Belgique, des artisans, des commerçants, des coachs et des transporteurs cherchent quelqu&apos;un pour filmer, monter et publier leurs vidéos.
-              Ils savent que la vidéo leur ramène des clients, ils n&apos;ont pas le temps de s&apos;en occuper.
+              En France et en Belgique, des artisans, des coachs, des transporteurs ont des vidéos plein le téléphone. Ils savent que ça
+              leur ramène des clients. Ils n&apos;ont juste pas le temps de les monter.
             </p>
-            <p>Vidéo, montage, réseaux sociaux, photo, motion design, graphisme : {METIERS.length} métiers recherchés.</p>
+            <p>Monteur, vidéaste, community manager : ce sont les 3 métiers qu&apos;ils cherchent.</p>
             <ul>
               <li>
                 <span aria-hidden="true">🎬</span> Travaillez <strong>sur place ou à distance</strong>
               </li>
               <li>
-                <span aria-hidden="true">💶</span> <strong>Fixez vos tarifs</strong>, sans commission
+                <span aria-hidden="true">💶</span> <strong>Votre prix</strong>, sans commission
               </li>
               <li>
-                <span aria-hidden="true">🗓️</span> <strong>Choisissez</strong> les missions que vous acceptez
+                <span aria-hidden="true">🗓️</span> <strong>Vous choisissez</strong> vos missions
               </li>
             </ul>
           </div>
@@ -121,7 +121,7 @@ export default async function DevenirCommunicant() {
         <div className="narrow">
           <h2 className="titre-centre">Ils ont des vidéos qui attendent</h2>
           <p className="texte" style={{ textAlign: 'center', marginTop: 'calc(-1 * var(--s3))', marginBottom: 'var(--s4)' }}>
-            Ce que nous ont raconté des dirigeants que nous avons rencontrés. C&apos;est pour eux que vous travaillerez.
+            Ce que des dirigeants nous ont dit, en face. C&apos;est pour eux que vous allez travailler.
           </p>
           <div className="pile">
             {VERBATIMS.map((v) => (
@@ -135,15 +135,15 @@ export default async function DevenirCommunicant() {
               </figure>
             ))}
           </div>
-          <h2 className="titre-gauche">Mettez votre talent au service des entreprises</h2>
+          <h2 className="titre-gauche">Leur métier, vos vidéos</h2>
           <p className="texte">
-            Rejoindre acesoirr, c&apos;est rencontrer des dirigeants qui ont des choses à montrer : un savoir-faire, des chantiers, des clients
-            satisfaits. Vous transformez ce qu&apos;ils vivent chaque jour en contenus qui leur ramènent des clients.
+            Un carrossier, un coach, un transporteur : ils ont des chantiers, des clients contents, un vrai savoir-faire. Il leur manque
+            quelqu&apos;un pour le montrer.
           </p>
-          <h2 className="titre-gauche">Des collaborations qui durent</h2>
+          <h2 className="titre-gauche">Un client qui revient chaque mois</h2>
           <p className="texte">
-            Une entreprise qui publie régulièrement a besoin de vous chaque mois. Les avis laissés après chaque mission construisent votre
-            réputation, et votre réputation vous amène les demandes suivantes.
+            Une entreprise qui publie toutes les semaines a besoin de vous tous les mois. Chaque mission vous rapporte un avis, et les avis
+            ramènent les demandes suivantes.
           </p>
         </div>
       </section>
@@ -151,9 +151,9 @@ export default async function DevenirCommunicant() {
       <section className="section devenir-etapes">
         <div className="narrow">
           <h2 className="titre-centre">
-            Comment devenir
+            Comment ça marche ?
             <br />
-            <span className="rouge-gros">communicant acesoirr ?</span>
+            <span className="rouge-gros">3 étapes</span>
           </h2>
           {ETAPES.map(([n, t, d], i) => (
             <div key={n} className={`etape-alt${i % 2 ? ' gauche' : ''}`}>
@@ -167,16 +167,15 @@ export default async function DevenirCommunicant() {
 
       <section className="section devenir-confiance">
         <div className="narrow">
-          <h2 className="titre-gauche">Nous sommes là pour vous</h2>
+          <h2 className="titre-gauche">Vos infos restent à vous</h2>
           <p className="texte">
-            Quand on filme chez un client ou qu&apos;on travaille sur ses vidéos, la confiance compte. Vos coordonnées restent privées tant que
-            vous n&apos;avez pas accepté, et vous gardez le contrôle de chaque mission.
+            Personne ne voit votre numéro ni votre email tant que vous n&apos;avez pas dit oui.
           </p>
           <ul className="coches">
-            <li>Des coordonnées personnelles protégées</li>
-            <li>Des entreprises engagées : elles paient un Pass pour vous écrire</li>
-            <li>Une annonce en ligne sans attente de validation</li>
-            <li>Des avis laissés uniquement par vos vrais clients</li>
+            <li>Numéro et email cachés jusqu&apos;à votre oui</li>
+            <li>Des entreprises qui paient pour vous écrire : pas de curieux</li>
+            <li>Annonce en ligne tout de suite</li>
+            <li>Seuls vos vrais clients laissent un avis</li>
           </ul>
         </div>
       </section>
@@ -185,9 +184,9 @@ export default async function DevenirCommunicant() {
         <div className="narrow">
           <h2 className="titre-gauche rouge">Votre argent, en direct</h2>
           {[
-            ['💶', 'Fixez votre prix', 'Un prix fixe par vidéo, affiché sur votre annonce. L’entreprise sait ce qu’elle paie avant de vous contacter : pas de devis, pas de négociation.'],
-            ['🪙', 'Aucune commission', 'acesoirr ne prend rien sur vos prestations : ni sur le premier client, ni sur les suivants.'],
-            ['🤝', 'Paiement direct', 'L’entreprise vous règle directement, selon les conditions que vous convenez ensemble.'],
+            ['💶', 'Votre prix', 'Par vidéo ou par mois, affiché sur votre annonce. L’entreprise sait ce qu’elle paie avant de vous écrire : pas de devis, pas de négociation.'],
+            ['🪙', 'Zéro commission', 'On ne prend rien sur vos missions. Ni sur la première, ni sur les suivantes.'],
+            ['🤝', 'Payé en direct', 'L’entreprise vous paie directement. Vous vous arrangez entre vous.'],
           ].map(([i, t, d]) => (
             <div key={t} className="argent">
               <div className="argent-titre">
@@ -206,11 +205,11 @@ export default async function DevenirCommunicant() {
           <div className="chiffres">
             <div>
               <strong>{nb}</strong>
-              <span>communicant{nb > 1 ? 's' : ''} en ligne</span>
+              <span>profil{nb > 1 ? 's' : ''} en ligne</span>
             </div>
             <div>
               <strong>{METIERS.length}</strong>
-              <span>métiers de la vidéo et des réseaux</span>
+              <span>métiers : monteur, vidéaste, CM</span>
             </div>
             <div>
               <strong>0 %</strong>

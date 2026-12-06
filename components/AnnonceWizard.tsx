@@ -47,7 +47,7 @@ export function AnnonceWizard({
   const [a, setA] = useState<Annonce>({
     slug: existante?.slug,
     titre: existante?.titre ?? '',
-    metiers: existante?.metiers ?? [],
+    metiers: existante?.metiers?.slice(0, 1) ?? [],
     secteurs: existante?.secteurs ?? [],
     bio: existante?.bio ?? '',
     methode: existante?.methode ?? '',
@@ -63,7 +63,7 @@ export function AnnonceWizard({
   const bascule = (liste: string[], v: string) => (liste.includes(v) ? liste.filter((x) => x !== v) : [...liste, v]);
 
   function verifier(i: number): string {
-    if (i === 0 && !a.metiers.length) return 'Choisissez au moins un métier.';
+    if (i === 0 && !a.metiers.length) return 'Choisissez votre métier.';
     if (i === 1 && a.titre.trim().length < 40) return 'Votre titre doit faire au moins 40 caractères.';
     if (i === 2 && a.bio.trim().length < 80) return 'Présentez-vous en au moins 80 caractères.';
     if (i === 3 && !a.ville.trim() && !a.a_distance) return 'Indiquez votre ville ou cochez « à distance ».';
@@ -135,10 +135,10 @@ export function AnnonceWizard({
         {etape === 0 && (
           <>
             <div className="field">
-              <span className="label">Ce que vous proposez</span>
+              <span className="label">Votre métier (un seul)</span>
               <div className="chips">
                 {METIERS.map((m) => (
-                  <button key={m.id} type="button" className="chip" aria-pressed={a.metiers.includes(m.id)} onClick={() => maj({ metiers: bascule(a.metiers, m.id) })}>
+                  <button key={m.id} type="button" className="chip" aria-pressed={a.metiers[0] === m.id} onClick={() => maj({ metiers: [m.id] })}>
                     {m.label}
                   </button>
                 ))}

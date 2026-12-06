@@ -11,12 +11,9 @@ export const PASS = {
 };
 
 export const METIERS = [
-  { id: 'videaste', label: 'Vidéaste' },
   { id: 'monteur', label: 'Monteur vidéo' },
+  { id: 'videaste', label: 'Vidéaste' },
   { id: 'community-manager', label: 'Community manager' },
-  { id: 'photographe', label: 'Photographe' },
-  { id: 'motion-designer', label: 'Motion designer' },
-  { id: 'graphiste', label: 'Graphiste' },
 ] as const;
 
 export const SECTEURS = [

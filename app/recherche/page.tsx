@@ -22,24 +22,23 @@ const PROMESSE: Record<string, string> = {
   videaste: 'pour filmer votre activité',
   monteur: 'pour enfin publier vos vidéos',
   'community-manager': 'pour faire vivre vos réseaux',
-  photographe: 'pour montrer votre travail',
-  'motion-designer': 'pour animer vos contenus',
-  graphiste: 'pour des visuels à votre image',
+};
+
+const PLURIELS: Record<string, string> = {
+  'Monteur vidéo': 'monteurs vidéo',
+  Vidéaste: 'vidéastes',
+  'Community manager': 'community managers',
+  Profil: 'profils',
 };
 
 function pluriel(label: string, n: number) {
-  const l = label.toLowerCase();
-  if (n <= 1) return l;
-  return l
-    .split(' ')
-    .map((m, i) => (i === 0 ? `${m}s` : m))
-    .join(' ');
+  return n <= 1 ? label.toLowerCase() : PLURIELS[label] ?? `${label.toLowerCase()}s`;
 }
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const m = sp.metier || (sp.q ? metierDepuis(sp.q) : undefined);
-  return { title: `${m ? metierLabel(m) : 'Communicants'}${sp.ville ? ` à ${sp.ville}` : ''} | acesoirr` };
+  return { title: `${m ? metierLabel(m) : 'Monteurs, vidéastes, CM'}${sp.ville ? ` à ${sp.ville}` : ''} | acesoirr` };
 }
 
 export default async function Recherche({ searchParams }: { searchParams: SP }) {
@@ -73,7 +72,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
   });
   const noteGlobale = nbAvis ? Math.round((somme / nbAvis) * 10) / 10 : null;
 
-  const label = metier ? metierLabel(metier) : 'Communicant';
+  const label = metier ? metierLabel(metier) : 'Profil';
   const n = annonces.length;
   const lieu = ville ? ` à ${ville}` : '';
 
@@ -82,24 +81,23 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
       <section className="hero-liste">
         <div className="wrap">
           <h1>
-            {metier ? label : 'Communicants'}
-            {lieu} : {n} {pluriel(label, n)} {metier ? PROMESSE[metier] : 'pour faire vos vidéos'}
+            {metier ? label : 'Monteurs, vidéastes, CM'}
+            {lieu}
+            {n > 0 ? ` : ${n} ${pluriel(label, n)} ${metier ? PROMESSE[metier] ?? '' : 'pour vos vidéos'}` : ''}
           </h1>
           <ul>
             <li>
-              <span aria-hidden="true">🥇</span>
-              <span>Des communicants qui connaissent votre secteur</span>
+              <span aria-hidden="true">💶</span>
+              <span>Prix affiché, pas de devis</span>
             </li>
-            <li>
-              <span aria-hidden="true">🎬</span>
-              <span>
-                {n} {pluriel(label, n)}
-              </span>
-            </li>
-            <li>
-              <span aria-hidden="true">🔒</span>
-              <span>Paiement sécurisé</span>
-            </li>
+            {n > 0 && (
+              <li>
+                <span aria-hidden="true">🎬</span>
+                <span>
+                  {n} {pluriel(label, n)} disponible{n > 1 ? 's' : ''}
+                </span>
+              </li>
+            )}
             <li>
               <span aria-hidden="true">💸</span>
               <span>Aucune commission</span>
@@ -129,7 +127,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
           ) : (
             <>
               <div>
-                <strong>Prélevé seulement</strong> quand un communicant accepte
+                <strong>Prélevé seulement</strong> quand quelqu&apos;un accepte
               </div>
               <div className="muted" style={{ fontSize: 17 }}>
                 Pass entreprise sans engagement, résiliable à tout moment
@@ -155,8 +153,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
         <input type="checkbox" id="voir-filtres" className="filtres-case" aria-label="Afficher les filtres" />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 }}>
           <h2 className="titre-liste">
-            Les meilleurs {pluriel(label, 2)}
-            {lieu} : sur place, chez vous ou à distance
+            {n > 0 ? `Les ${pluriel(label, 2)}${lieu} : sur place, chez vous ou à distance` : `Les premiers ${pluriel(label, 2)}${lieu} arrivent`}
           </h2>
           <label htmlFor="voir-filtres" className="pill" style={{ cursor: 'pointer', flex: 'none' }}>
             Filtres
@@ -211,7 +208,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
         ) : (
           <div className="vide stack">
             <h2 style={{ fontSize: 26 }}>Personne ici pour l&apos;instant.</h2>
-            <p className="muted">Laissez votre besoin : on vous prévient dès qu&apos;un communicant correspond.</p>
+            <p className="muted">Pas encore de profil ici. Laissez votre besoin : on vous prévient dès qu&apos;il y en a un.</p>
             <LeadForm metier={metier || ''} ville={ville} />
           </div>
         )}

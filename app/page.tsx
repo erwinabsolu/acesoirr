@@ -23,12 +23,12 @@ export default async function Accueil() {
   return (
     <main>
       <section className="hero-centre">
-        <h1>Trouvez le communicant qui fait vos vidéos</h1>
+        <h1>Trouvez le monteur qui publie enfin vos vidéos</h1>
         <div className="barre" id="barre-hero">
           <form action="/recherche" role="search">
             <label className="champ">
               <ICONES_METIERS.monteur size={24} />
-              <input name="q" placeholder='Essayez "Monteur vidéo"' aria-label="Quel communicant cherchez-vous ?" />
+              <input name="q" placeholder='Essayez "Monteur vidéo"' aria-label="Qui cherchez-vous ?" />
             </label>
             <button className="btn" type="submit">
               Rechercher
@@ -53,9 +53,9 @@ export default async function Accueil() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap encarts-etapes">
           {[
-            ['01', 'Choisissez', 'Parcourez les profils sans créer de compte. Comparez le prix, les avis et les réalisations, sur place ou à distance.', '/etape-choisissez.webp'],
-            ['02', 'Échangez', 'Expliquez votre besoin : vos vidéos déjà tournées, votre métier, vos délais. Le communicant accepte et vous travaillez en direct.', '/etape-echangez.webp'],
-            ['03', 'Publiez', 'Vos vidéos sortent enfin du téléphone. Le Pass entreprise vous ouvre tous les communicants, dans tous les métiers, pendant 1 mois.', '/etape-publiez.webp'],
+            ['01', 'Choisissez', 'Regardez les profils, sans compte. Le prix est affiché, les avis aussi. Vous choisissez.', '/etape-choisissez.webp'],
+            ['02', 'Échangez', 'Dites-lui ce que vous avez : des vidéos dans le téléphone, votre métier, vos délais. S’il dit oui, vous avez son numéro.', '/etape-echangez.webp'],
+            ['03', 'Publiez', 'Vos vidéos sortent enfin du téléphone. Avec le Pass, vous écrivez à qui vous voulez pendant 1 mois.', '/etape-publiez.webp'],
           ].map(([n, t, d, img]) => (
             <div key={n} className="encart-etape">
               <span className="encart-etape-num">{n}</span>
@@ -71,7 +71,7 @@ export default async function Accueil() {
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <h2 className="section-titre">
-              {total} communicant{total > 1 ? 's' : ''} prêt{total > 1 ? 's' : ''} à faire vos vidéos
+              {total} profil{total > 1 ? 's' : ''} disponible{total > 1 ? 's' : ''}
               <span className="etoiles-rouges" aria-hidden="true">
                 ★★★★★
               </span>
@@ -90,8 +90,8 @@ export default async function Accueil() {
           <div className="bloc-devenir">
             <img src="/devenir-communicant.webp" alt="Communicant en tournage chez une entreprise" />
             <div className="carte-texte">
-              <h2>Vous aussi, devenez communicant acesoirr</h2>
-              <p>Vous filmez, montez ou gérez des réseaux ? Des entreprises ont des vidéos qui attendent quelqu&apos;un comme vous.</p>
+              <h2>Vous êtes monteur, vidéaste ou CM ?</h2>
+              <p>Des entreprises ont des vidéos plein le téléphone. Elles cherchent quelqu&apos;un comme vous.</p>
               <Link href="/devenir-communicant" className="btn btn-ink btn-big">
                 En savoir plus <IconeEtoile size={20} />
               </Link>

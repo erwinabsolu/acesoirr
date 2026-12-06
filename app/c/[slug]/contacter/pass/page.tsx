@@ -50,7 +50,7 @@ export default async function PagePass({ params }: { params: Promise<{ slug: str
             </div>
             <div>
               <span className="rond">✓</span>
-              <span>Accès illimité à tous les communicants, dans tous les métiers.</span>
+              <span>Écrivez à tous les profils que vous voulez pendant 1 mois.</span>
             </div>
           </div>
           <Encart v={VERBATIMS[0]} />

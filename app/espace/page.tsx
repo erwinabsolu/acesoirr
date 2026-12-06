@@ -120,11 +120,11 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
             </p>
           ) : profile.stripe_pm_id ? (
             <p className="muted">
-              Carte enregistrée. Vous serez prélevé de {PASS.prixAffiche} seulement quand un communicant acceptera votre demande.
+              Carte enregistrée. Vous serez prélevé de {PASS.prixAffiche} seulement quand quelqu&apos;un acceptera votre demande.
             </p>
           ) : (
             <p className="muted">
-              Pas de Pass actif. Vous enregistrez votre carte en contactant un communicant : {PASS.prixAffiche}/mois, prélevés seulement à la première
+              Pas de Pass actif. Vous enregistrez votre carte en contactant un profil : {PASS.prixAffiche}/mois, prélevés seulement à la première
               acceptation, sans engagement.
             </p>
           )}
@@ -135,7 +135,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
           )}
           {sp.portail === 'indisponible' && <p className="erreur">La gestion de l&apos;abonnement est indisponible. Réessayez plus tard.</p>}
           <Link className="btn" href="/recherche">
-            Trouver un communicant
+            Voir les profils
           </Link>
         </div>
         <div className="bloc">
@@ -152,7 +152,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
       <ListeDemandes
         demandes={(demandes ?? []).map((d) => {
           const a = (Array.isArray(d.annonces) ? d.annonces[0] : d.annonces) as { prenom: string } | null;
-          return { id: d.id, titre: a?.prenom ?? 'Communicant', sous: `Reçue le ${date(d.created_at)}`, statut: d.statut };
+          return { id: d.id, titre: a?.prenom ?? 'Profil', sous: `Reçue le ${date(d.created_at)}`, statut: d.statut };
         })}
         vide="Vous n'avez encore contacté personne."
       />

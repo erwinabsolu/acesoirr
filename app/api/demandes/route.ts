@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   if (message.length < 20 || message.length > 4000) return NextResponse.json({ erreur: 'Votre message est trop court.' }, { status: 400 });
   if (contientCoordonnees(message))
     return NextResponse.json(
-      { erreur: 'Retirez téléphone, email et liens du message : ils sont transmis automatiquement quand le communicant accepte.' },
+      { erreur: 'Retirez téléphone, email et liens du message : ils sont transmis automatiquement quand la personne accepte.' },
       { status: 400 },
     );
   if (telephone.replace(/\D/g, '').length < 6) return NextResponse.json({ erreur: 'Indiquez votre numéro de téléphone.' }, { status: 400 });

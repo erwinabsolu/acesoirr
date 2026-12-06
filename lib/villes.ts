@@ -2,23 +2,23 @@ type Ville = readonly [string, readonly string[]];
 
 export const VILLES_FRANCE: readonly Ville[] = [
   ['Paris', ['monteur', 'videaste', 'community-manager']],
-  ['Lyon', ['videaste', 'monteur', 'photographe']],
-  ['Marseille', ['community-manager', 'videaste', 'monteur']],
-  ['Lille', ['monteur', 'graphiste', 'videaste']],
-  ['Bordeaux', ['videaste', 'community-manager', 'photographe']],
-  ['Toulouse', ['monteur', 'videaste', 'motion-designer']],
-  ['Nantes', ['community-manager', 'monteur', 'photographe']],
-  ['Strasbourg', ['videaste', 'monteur', 'graphiste']],
-  ['Montpellier', ['community-manager', 'videaste', 'monteur']],
+  ['Lyon', ['monteur', 'videaste', 'community-manager']],
+  ['Marseille', ['monteur', 'videaste', 'community-manager']],
+  ['Lille', ['monteur', 'videaste', 'community-manager']],
+  ['Bordeaux', ['monteur', 'videaste', 'community-manager']],
+  ['Toulouse', ['monteur', 'videaste', 'community-manager']],
+  ['Nantes', ['monteur', 'videaste', 'community-manager']],
+  ['Strasbourg', ['monteur', 'videaste', 'community-manager']],
+  ['Montpellier', ['monteur', 'videaste', 'community-manager']],
 ];
 
 export const VILLES_BELGIQUE: readonly Ville[] = [
   ['Bruxelles', ['monteur', 'videaste', 'community-manager']],
-  ['Liège', ['videaste', 'monteur', 'photographe']],
-  ['Charleroi', ['monteur', 'community-manager', 'videaste']],
-  ['Namur', ['videaste', 'photographe', 'monteur']],
-  ['Mons', ['community-manager', 'monteur', 'graphiste']],
-  ['Wavre', ['monteur', 'videaste', 'motion-designer']],
+  ['Liège', ['monteur', 'videaste', 'community-manager']],
+  ['Charleroi', ['monteur', 'videaste', 'community-manager']],
+  ['Namur', ['monteur', 'videaste', 'community-manager']],
+  ['Mons', ['monteur', 'videaste', 'community-manager']],
+  ['Wavre', ['monteur', 'videaste', 'community-manager']],
 ];
 
 export const PAYS = [
