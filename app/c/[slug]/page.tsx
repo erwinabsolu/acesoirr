@@ -252,7 +252,7 @@ export default async function Profil({ params }: { params: P }) {
                     <IconeEtoile size={14} /> {v.note}
                   </span>
                 </div>
-                <p>{v.commentaire}</p>
+                {v.commentaire && <p>{v.commentaire}</p>}
                 {v.reponse ? (
                   <p className="reponse">
                     <strong>Réponse de {a.prenom} :</strong> {v.reponse}

@@ -93,7 +93,6 @@ export function AvisForm({ demandeId, annonceId, prenom }: { demandeId: string; 
   async function envoyer(e: React.FormEvent) {
     e.preventDefault();
     if (!note) return setErreur('Choisissez une note.');
-    if (commentaire.trim().length < 10) return setErreur('Écrivez au moins quelques mots.');
     const supabase = createClient();
     const {
       data: { user },
@@ -102,7 +101,7 @@ export function AvisForm({ demandeId, annonceId, prenom }: { demandeId: string; 
     const auteur = [p?.prenom, p?.nom_entreprise].filter(Boolean).join(', ');
     const { error } = await supabase
       .from('avis')
-      .insert({ demande_id: demandeId, annonce_id: annonceId, entreprise_id: user!.id, auteur: auteur || 'Entreprise', note, commentaire: commentaire.trim() });
+      .insert({ demande_id: demandeId, annonce_id: annonceId, entreprise_id: user!.id, auteur: auteur || 'Entreprise', note, commentaire: commentaire.trim() || null });
     if (error) return setErreur("L'avis n'a pas pu être publié.");
     router.refresh();
   }
@@ -116,7 +115,7 @@ export function AvisForm({ demandeId, annonceId, prenom }: { demandeId: string; 
           </button>
         ))}
       </div>
-      <textarea className="textarea" style={{ minHeight: 90 }} value={commentaire} onChange={(e) => setCommentaire(e.target.value)} aria-label="Ton avis" placeholder="Comment s'est passée la collaboration ?" />
+      <textarea className="textarea" style={{ minHeight: 90 }} value={commentaire} onChange={(e) => setCommentaire(e.target.value)} aria-label="Votre commentaire (facultatif)" placeholder="Un commentaire ? (facultatif)" />
       {erreur && <p className="erreur">{erreur}</p>}
       <button className="btn">Publier mon avis</button>
     </form>
