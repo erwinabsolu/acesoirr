@@ -84,10 +84,6 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
             {lieu}
             {n > 0 ? ` : ${n} ${pluriel(label, n)} ${metier ? PROMESSE[metier] ?? '' : 'pour vos vidéos'}` : ''}
           </h1>
-          <figure className="citation-liste">
-            <blockquote>« Pour les montages vidéo, je ne connais personne. »</blockquote>
-            <figcaption>Artisan, covering automobile</figcaption>
-          </figure>
           <ul>
             <li>
               <span aria-hidden="true">💶</span>

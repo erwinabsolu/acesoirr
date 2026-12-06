@@ -5,7 +5,6 @@ import { METIERS, METIERS_IDS, metierLabel } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { BarreFlottante } from '@/components/BarreFlottante';
 import { SectionVerbatims } from '@/components/Verbatims';
-import { SectionReconnaissez } from '@/components/Sections';
 import { createClient } from '@/lib/supabase/server';
 import { VILLES_BELGIQUE, VILLES_FRANCE } from '@/lib/villes';
 
@@ -28,10 +27,6 @@ export default async function Accueil() {
         <p className="hero-sous">
           Un <strong>monteur</strong> ou un <strong>vidéaste</strong> près de chez vous s&apos;en occupe. Prix affiché, sans devis.
         </p>
-        <figure className="citation-hero">
-          <blockquote>« Je manque de temps, je laisse tomber, je dis : on verra. »</blockquote>
-          <figcaption>Artisan, covering automobile</figcaption>
-        </figure>
         <div className="hero-boite">
         <div className="barre" id="barre-hero">
           <form action="/recherche" role="search">
@@ -59,13 +54,11 @@ export default async function Accueil() {
         </div>
       </section>
 
-      <SectionReconnaissez />
-
       {annonces.length > 0 && (
         <section className="section section-apres-hero">
           <div className="wrap">
             <h2 className="section-titre">
-              {total} profil{total > 1 ? 's' : ''} disponible{total > 1 ? 's' : ''}
+              {total} monteur{total > 1 ? 's' : ''} et vidéaste{total > 1 ? 's' : ''} disponible{total > 1 ? 's' : ''}
               <span className="etoiles-rouges" aria-hidden="true">
                 ★★★★★
               </span>

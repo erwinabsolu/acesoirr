@@ -735,18 +735,4 @@ h1, h2, h3 { line-height: 1.15; }
 @media (max-width: 720px) { .section-apres-hero { padding-top: 56px; } }
 
 /* Citations des dirigeants (mot pour mot, sans nom) */
-.citation-hero { margin: 24px auto 0; max-width: 40ch; }
-.citation-hero blockquote, .citation-liste blockquote { margin: 0; font-style: italic; font-weight: 600; font-size: 18px; line-height: 1.5; }
-.citation-hero figcaption, .citation-liste figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
-.citation-liste { margin: 16px 0 20px; max-width: 46ch; }
-@media (max-width: 720px) { .citation-hero { margin: 20px 0 0; } }
 
-/* Vous vous reconnaissez ? */
-.section-reconnaissez { padding-top: 64px; }
-.reconnaissez { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.reco-carte { display: flex; flex-direction: column; gap: 16px; background: var(--red-soft); border-radius: var(--encart-radius); padding: 32px 28px; text-decoration: none; color: var(--ink); }
-.reco-situation { font-size: 24px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
-.reco-carte blockquote { margin: 0; flex: 1; font-style: italic; font-size: 17px; line-height: 1.5; color: var(--body); }
-.reco-solution { align-self: flex-start; background: var(--white); color: var(--red-text); font-weight: 800; border-radius: 999px; padding: 12px 20px; }
-@media (max-width: 760px) { .reconnaissez { grid-template-columns: 1fr; } .section-reconnaissez { padding-top: 48px; } }
-.section-reconnaissez + .section-apres-hero { padding-top: 56px; }

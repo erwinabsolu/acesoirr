@@ -43,25 +43,3 @@ export function BlocDevenir() {
   );
 }
 
-// Le dirigeant doit se reconnaitre : sa situation, ses mots, et qui la regle.
-export function SectionReconnaissez() {
-  return (
-    <section className="section section-reconnaissez">
-      <div className="wrap">
-        <h2 className="section-titre">Vous vous reconnaissez ?</h2>
-        <div className="reconnaissez">
-          <Link href="/recherche?metier=monteur" className="reco-carte">
-            <p className="reco-situation">Vous avez les vidéos, mais vous n&apos;avez jamais le temps de les monter.</p>
-            <blockquote>« Ah ben j&apos;en ai plein. Si, si, vraiment, j&apos;en ai plein. »</blockquote>
-            <span className="reco-solution">Un monteur les monte pour vous →</span>
-          </Link>
-          <Link href="/recherche?metier=videaste" className="reco-carte">
-            <p className="reco-situation">Vous n&apos;arrivez pas à bien filmer votre travail.</p>
-            <blockquote>« Je n&apos;ai pas le bon angle, pas la bonne lumière. »</blockquote>
-            <span className="reco-solution">Un vidéaste vient filmer chez vous →</span>
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
