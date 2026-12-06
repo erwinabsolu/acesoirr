@@ -40,24 +40,38 @@ export function Encart({ v }: { v: Verbatim }) {
   );
 }
 
-// Format carte Superprof : carrousel, cartes jaune / vert en alternance, pastille en bas.
+// Format carte Superprof : en-tete (pastille + qui), texte, pastille blanche en bas. Jaune / vert en alternance.
 export function SectionVerbatims() {
   return (
     <section className="section section-temoins">
       <div className="wrap">
-        <h2 className="section-titre">Une vidéo qui dort dans le téléphone, c’est un client qui ne vient pas</h2>
-        <div className="temoins">
-          {VERBATIMS.map((v, i) => (
+        <h2 className="temoins-titre">Le manque à gagner</h2>
+        <p className="temoins-sous">
+          Une vidéo qui dort dans le téléphone, <strong>c’est un client qui ne vient pas</strong>
+        </p>
+      </div>
+      <div className="temoins">
+        {VERBATIMS.map((v, i) => {
+          const [role, secteur] = v.qui.split(', ');
+          return (
             <figure key={v.chiffre} className={`temoin ${i % 2 ? 'vert' : 'jaune'}`}>
-              <strong className="temoin-chiffre">{v.chiffre}</strong>
+              <figcaption className="temoin-tete">
+                <span className="temoin-rond" aria-hidden="true">
+                  {role.slice(0, 1)}
+                </span>
+                <span>
+                  <strong>{role}</strong>
+                  {secteur && <span>{secteur.charAt(0).toUpperCase() + secteur.slice(1)}</span>}
+                </span>
+              </figcaption>
               <p className="temoin-texte">
                 {v.contexte}
                 {v.citation && <> « {v.citation} »</>}
               </p>
-              <figcaption className="temoin-pastille">{v.qui}</figcaption>
+              <span className="temoin-pastille">{v.chiffre}</span>
             </figure>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

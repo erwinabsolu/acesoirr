@@ -695,13 +695,38 @@ h1, h2, h3 { line-height: 1.15; }
 .a-completer a { color: var(--red-text); font-weight: 700; text-decoration: none; }
 
 /* Temoignages format Superprof : jaune / vert en alternance */
-.section-temoins { padding: 56px 0; }
-.temoins { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
-.temoins::-webkit-scrollbar { display: none; }
-.temoin { margin: 0; flex: 0 0 min(85%, 380px); scroll-snap-align: start; border-radius: var(--encart-radius); padding: 32px 28px 28px; display: flex; flex-direction: column; gap: 16px; min-height: 340px; }
+.section-temoins { padding: 64px 0; }
+.temoins-titre { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; }
+.temoins-sous { font-size: 20px; line-height: 1.5; margin: 16px 0 32px; max-width: 36ch; }
+.temoins { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; padding: 0 24px 12px; scrollbar-width: thin; max-width: var(--max); margin: 0 auto; }
+.temoin { margin: 0; flex: 0 0 min(86%, 420px); scroll-snap-align: start; border-radius: 40px; padding: 32px 28px 28px; display: flex; flex-direction: column; gap: 24px; min-height: 360px; }
 .temoin.jaune { background: #f9e09b; }
 .temoin.vert { background: #dcefe1; }
-.temoin-chiffre { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-.temoin-texte { flex: 1; font-size: 19px; font-weight: 600; line-height: 1.5; color: var(--ink); }
-.temoin-pastille { align-self: flex-start; background: var(--white); border-radius: 999px; padding: 12px 20px; font-weight: 700; font-size: 15px; }
-@media (max-width: 560px) { .temoins { margin: 0 calc(-1 * var(--s3)); padding: 0 var(--s3) 8px; } }
+.temoin-tete { display: flex; align-items: center; gap: 16px; }
+.temoin-tete > span:last-child { display: grid; gap: 2px; }
+.temoin-tete strong { font-size: 20px; font-weight: 800; }
+.temoin-tete span span { font-size: 16px; font-weight: 500; }
+.temoin-rond { width: 64px; height: 64px; flex: none; border-radius: 50%; background: var(--white); display: grid; place-items: center; font-size: 26px; font-weight: 800; color: var(--red); }
+.temoin-texte { flex: 1; font-size: 19px; font-weight: 500; line-height: 1.55; color: var(--ink); }
+.temoin-pastille { align-self: flex-start; white-space: nowrap; background: var(--white); border-radius: 999px; padding: 14px 24px; font-weight: 800; font-size: 17px; color: var(--red-text); }
+
+/* Hero format Superprof : titre a gauche en mobile, recherche et metiers dans un meme bloc */
+.hero-sous { font-size: 20px; line-height: 1.5; max-width: 40ch; margin: 24px auto 0; }
+.hero-boite { max-width: 900px; margin: 40px auto 0; background: rgba(255, 255, 255, 0.55); border-radius: 40px; padding: 12px; }
+.hero-boite .barre { margin: 0; max-width: none; background: none; padding: 0; }
+.hero-boite .bande-metiers { margin: 8px 0 0; background: none; padding: 8px 4px 4px; justify-content: flex-start; }
+.barre .btn-texte { display: inline; }
+.barre .btn svg { display: none; }
+@media (max-width: 720px) {
+  .hero-centre { text-align: left; }
+  .hero-centre h1 { margin: 0; max-width: none; }
+  .hero-sous { margin: 20px 0 0; font-size: 18px; }
+  .hero-boite { border-radius: 32px; padding: 10px; }
+  .hero-boite .barre { border-radius: 999px; }
+  .hero-boite .barre form { flex-direction: row; align-items: center; border-radius: 999px; padding: 6px 6px 6px 20px; }
+  .hero-boite .barre .champ { padding: 0; }
+  .hero-boite .barre .champ svg { display: none; }
+  .hero-boite .barre .btn { width: 56px; height: 56px; min-height: 0; padding: 0; border-radius: 50%; flex: none; display: grid; place-items: center; }
+  .barre .btn svg { display: block; }
+  .barre .btn-texte { display: none; }
+}

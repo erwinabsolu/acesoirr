@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { CarteCommunicant, CHAMPS_CARTE, type AnnonceCarte } from '@/components/CarteCommunicant';
-import { ICONES_METIERS } from '@/components/Icones';
+import { ICONES_METIERS, IconeRecherche } from '@/components/Icones';
 import { METIERS, metierLabel } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { BarreFlottante } from '@/components/BarreFlottante';
@@ -24,14 +24,19 @@ export default async function Accueil() {
     <main>
       <section className="hero-centre">
         <h1>Trouvez la personne qui fait et publie vos vidéos</h1>
+        <p className="hero-sous">
+          Sur place ou à distance, choisissez parmi <strong>des monteurs, vidéastes et community managers</strong> au prix affiché
+        </p>
+        <div className="hero-boite">
         <div className="barre" id="barre-hero">
           <form action="/recherche" role="search">
             <label className="champ">
               <ICONES_METIERS.monteur size={24} />
               <input name="q" placeholder='Essayez "Monteur vidéo"' aria-label="Qui cherchez-vous ?" />
             </label>
-            <button className="btn" type="submit">
-              Rechercher
+            <button className="btn" type="submit" aria-label="Rechercher">
+              <IconeRecherche size={24} />
+              <span className="btn-texte">Rechercher</span>
             </button>
           </form>
         </div>
@@ -46,6 +51,7 @@ export default async function Accueil() {
             );
           })}
         </nav>
+        </div>
       </section>
 
       {annonces.length > 0 && (
