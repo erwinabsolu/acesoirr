@@ -23,7 +23,7 @@ export default async function Accueil() {
   return (
     <main>
       <section className="hero-centre">
-        <h1>Trouvez le monteur qui publie enfin vos vidéos</h1>
+        <h1>Trouvez la personne qui fait et publie vos vidéos</h1>
         <div className="barre" id="barre-hero">
           <form action="/recherche" role="search">
             <label className="champ">
