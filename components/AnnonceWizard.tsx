@@ -54,7 +54,7 @@ export function AnnonceWizard({
     ville: existante?.ville ?? '',
     a_distance: existante?.a_distance ?? false,
     se_deplace: existante?.se_deplace ?? true,
-    tarif_min: existante?.tarif_min != null ? String(existante.tarif_min) : '',
+    tarif_min: existante?.tarif_min != null ? String(existante.tarif_min) : '30',
     premier_echange_offert: existante?.premier_echange_offert ?? false,
     photo_url: existante?.photo_url ?? '',
     portfolio: existante?.portfolio?.length ? existante.portfolio : [''],
@@ -67,7 +67,7 @@ export function AnnonceWizard({
     if (i === 1 && a.titre.trim().length < 40) return 'Votre titre doit faire au moins 40 caractères.';
     if (i === 2 && a.bio.trim().length < 80) return 'Présentez-vous en au moins 80 caractères.';
     if (i === 3 && !a.ville.trim() && !a.a_distance) return 'Indiquez votre ville ou cochez « à distance ».';
-    if (i === 3 && !(Number(a.tarif_min) > 0)) return `Indiquez votre prix par ${uniteTarif(a.metiers)}. Les entreprises choisissent d'abord sur le prix.`;
+    if (i === 3 && !(Number(a.tarif_min) > 0)) return `Indiquez un prix par ${uniteTarif(a.metiers)} supérieur à 0 €.`;
     if (i === 4 && !a.photo_url) return 'Ajoutez votre photo : les entreprises veulent voir à qui elles parlent.';
     if (i === 4 && !prenom.trim()) return 'Indiquez votre prénom.';
     if (i === 4 && telephone.replace(/\D/g, '').length < 6) return 'Indiquez votre téléphone (partagé seulement après acceptation).';
