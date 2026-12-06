@@ -100,8 +100,8 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
               </li>
             )}
             <li>
-              <span aria-hidden="true">💸</span>
-              <span>Aucune commission</span>
+              <span aria-hidden="true">📱</span>
+              <span>Vos vidéos prêtes à publier</span>
             </li>
           </ul>
         </div>

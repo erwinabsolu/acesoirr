@@ -7,9 +7,9 @@ export function EtapesEncarts() {
     <section className="section" style={{ paddingTop: 0 }}>
       <div className="wrap encarts-etapes">
         {[
-          ['01', 'Choisissez', 'Regardez les profils, sans compte. Le prix est affiché, les avis aussi. Vous choisissez.', '/etape-choisissez.webp'],
-          ['02', 'Échangez', 'Dites-lui ce que vous avez : des vidéos dans le téléphone, votre métier, vos délais. S’il dit oui, vous avez son numéro.', '/etape-echangez.webp'],
-          ['03', 'Publiez', 'Vos vidéos sortent enfin du téléphone. Avec le Pass, vous écrivez à qui vous voulez pendant 1 mois.', '/etape-publiez.webp'],
+          ['01', 'Choisissez', 'Un monteur ou un vidéaste près de chez vous. Prix affiché par vidéo, avis visibles, pas de devis.', '/etape-choisissez.webp'],
+          ['02', 'Envoyez vos vidéos', 'Celles qui dorment dans votre téléphone, sans trier. S’il accepte, vous avez son numéro et vous en parlez directement.', '/etape-echangez.webp'],
+          ['03', 'Publiez', 'Vous recevez des vidéos prêtes à publier : une accroche, des sous-titres et une fin qui dit où vous trouver.', '/etape-publiez.webp'],
         ].map(([n, t, d, img]) => (
           <div key={n} className="encart-etape">
             <span className="encart-etape-num">{n}</span>

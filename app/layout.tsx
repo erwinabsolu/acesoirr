@@ -5,9 +5,9 @@ import { getSessionProfile } from '@/lib/supabase/server';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'acesoirr : trouvez le monteur qui publie enfin vos vidéos',
+  title: 'acesoirr : vos vidéos dorment dans votre téléphone ? Trouvez qui les publie',
   description:
-    'Vos vidéos dorment dans votre téléphone ? acesoirr vous met en relation avec des vidéastes, monteurs et community managers qui les font pour vous.',
+    'Vos vidéos dorment dans votre téléphone ? Trouvez près de chez vous un monteur ou un vidéaste qui les monte et les publie, au prix affiché, sans devis.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.acesoirr.com'),
   icons: { icon: '/logo.webp' },
 };

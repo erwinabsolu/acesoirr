@@ -23,9 +23,9 @@ export default async function Accueil() {
   return (
     <main>
       <section className="hero-centre">
-        <h1>Trouvez la personne qui fait et publie vos vidéos</h1>
+        <h1>Vos vidéos dorment dans votre téléphone ?</h1>
         <p className="hero-sous">
-          Sur place ou à distance, choisissez parmi <strong>des monteurs, vidéastes et community managers</strong> au prix affiché
+          Trouvez la personne qui <strong>les monte et les publie pour vous</strong>. Près de chez vous, au prix affiché, sans devis.
         </p>
         <div className="hero-boite">
         <div className="barre" id="barre-hero">
