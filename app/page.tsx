@@ -25,7 +25,7 @@ export default async function Accueil() {
       <section className="hero-centre">
         <h1>Vos vidéos dorment dans votre téléphone ?</h1>
         <p className="hero-sous">
-          Un <strong>monteur</strong> ou un <strong>vidéaste</strong> près de chez vous s&apos;en occupe. Prix affiché, sans devis.
+          Un <strong>monteur</strong> ou un <strong>vidéaste</strong> près de chez vous s&apos;en occupe.
         </p>
         <div className="hero-boite">
         <div className="barre" id="barre-hero">
