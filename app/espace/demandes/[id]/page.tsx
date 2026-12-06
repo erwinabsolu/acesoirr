@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { AvisForm, Messages, Reponse } from '@/components/Demande';
 import { getSessionProfile } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Demande | acesoirr' };
@@ -41,6 +42,12 @@ export default async function PageDemande({
     supabase.from('avis').select('id').eq('demande_id', id).maybeSingle(),
   ]);
   const contact = Array.isArray(contacts.data) ? contacts.data[0] : null;
+  // Liens du communicant (reseaux, site) : jamais publics, transmis a l'entreprise apres acceptation seulement.
+  let liens: string[] = [];
+  if (!estCommunicant && d.statut === 'acceptee') {
+    const { data: l } = await createAdminClient().from('annonces_liens').select('liens').eq('communicant_id', d.communicant_id).maybeSingle();
+    liens = (l?.liens ?? []).filter((u: string) => /^https:\/\//.test(u));
+  }
   const autre = estCommunicant ? `${d.prenom_contact} (${d.nom_entreprise})` : annonce.prenom;
 
   return (
@@ -90,6 +97,15 @@ export default async function PageDemande({
               <span className="muted">Pas de téléphone renseigné</span>
             )}
           </p>
+          {liens.length > 0 && (
+            <div className="portfolio" style={{ marginTop: 12 }}>
+              {liens.map((u) => (
+                <a key={u} href={u} target="_blank" rel="noopener noreferrer nofollow">
+                  {u.replace(/^https:\/\/(www\.)?/, '')}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

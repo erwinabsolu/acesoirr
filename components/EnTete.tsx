@@ -13,8 +13,9 @@ export function EnTete({ connecte, role }: { connecte: boolean; role: string | n
   const p = usePathname() || '/';
   if (dansTunnel(p)) return null;
   const accueil = p === '/';
+  const fiche = /^\/c\/[^/]+$/.test(p);
   return (
-    <header className="header">
+    <header className={fiche ? 'header header-fiche' : 'header'}>
       <input type="checkbox" id="menu" className="menu-case" aria-label="Ouvrir le menu" />
       <div className="wrap">
         <Link href="/" className="logo" aria-label="acesoirr, accueil">

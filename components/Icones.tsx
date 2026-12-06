@@ -30,3 +30,7 @@ export const ICONES_METIERS: Record<string, (p: P) => React.ReactElement> = {
   'motion-designer': IconeMotion,
   graphiste: IconeGraphisme,
 };
+export const IconeCadeau = ({ size }: P) => (<svg {...base(size)}><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 000 4h4zM12 8s1.5-4 4-4a2 2 0 010 4h-4z" /></svg>);
+export const IconeInfo = ({ size }: P) => (<svg {...base(size)}><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></svg>);
+export const IconeChevron = ({ size }: P) => (<svg {...base(size)}><path d="M6 9l6 6 6-6" /></svg>);
+export const IconeChevronDroite = ({ size }: P) => (<svg {...base(size)}><path d="M9 6l6 6-6 6" /></svg>);

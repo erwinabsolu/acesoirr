@@ -49,7 +49,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
                 {annonce.tarif_min == null && (
                   <p className="erreur">
                     Votre annonce est invisible : ajoutez votre prix. Les entreprises choisissent d&apos;abord sur le prix.{' '}
-                    <Link href="/espace/annonce?etape=4">Ajouter mon prix</Link>
+                    <Link href="/espace/annonce?etape=6">Ajouter mon prix</Link>
                   </p>
                 )}
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

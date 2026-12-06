@@ -2,10 +2,25 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { METIERS, SECTEURS, metierLabel, slugify, uniteTarif } from '@/lib/constantes';
+import {
+  DELAIS_LIVRAISON,
+  DUREES_ECHANGE,
+  LANGUES,
+  METIERS,
+  SECTEURS,
+  metierLabel,
+  slugify,
+  uniteAuPluriel,
+  uniteTarif,
+  type Pack,
+} from '@/lib/constantes';
+import { contientCoordonnees } from '@/lib/coordonnees';
 import { suivre } from '@/components/Analytics';
 import { createClient } from '@/lib/supabase/client';
 import { PhotoUpload } from '@/components/PhotoUpload';
+import { VideoUpload } from '@/components/VideoUpload';
+
+type PackSaisi = { quantite: string; prix: string };
 
 type Annonce = {
   slug?: string;
@@ -14,32 +29,54 @@ type Annonce = {
   secteurs: string[];
   bio: string;
   methode: string;
+  langues: string[];
+  delai_livraison: string;
   ville: string;
   a_distance: boolean;
   se_deplace: boolean;
   tarif_min: string;
+  tarif_distance: string;
+  packs: PackSaisi[];
   premier_echange_offert: boolean;
+  premier_echange_duree: string;
+  precisions: string;
   photo_url: string;
-  portfolio: string[];
+  videos: string[];
+  liens: string[];
 };
 
-const TITRES = ['Votre métier', 'Votre titre', 'Vous et votre méthode', 'Votre zone et votre tarif', 'Votre photo et vos réalisations'];
+// Memes blocs que la fiche publique, dans le meme ordre.
+const TITRES = [
+  'Votre métier',
+  'Le titre de votre annonce',
+  'À propos de vous',
+  'À propos de votre prestation',
+  'Où travaillez-vous ?',
+  'Vos prix',
+  'Votre photo',
+  'Vos vidéos',
+];
+
+const MESSAGE_COORDONNEES =
+  'Retirez téléphone, email, liens et @compte : ils sont transmis automatiquement quand vous acceptez une demande.';
 
 export function AnnonceWizard({
   userId,
   prenom: prenomInitial,
   telephone: telInitial,
   existante,
+  liensInitiaux,
   etapeInitiale = 0,
 }: {
   userId: string;
   prenom: string;
   telephone: string;
   existante: Record<string, any> | null;
+  liensInitiaux: string[];
   etapeInitiale?: number;
 }) {
   const router = useRouter();
-  const [etape, setEtape] = useState(Math.min(Math.max(etapeInitiale, 0), 4));
+  const [etape, setEtape] = useState(Math.min(Math.max(etapeInitiale, 0), TITRES.length - 1));
   const [prenom, setPrenom] = useState(prenomInitial);
   const [telephone, setTelephone] = useState(telInitial);
   const [erreur, setErreur] = useState('');
@@ -51,33 +88,56 @@ export function AnnonceWizard({
     secteurs: existante?.secteurs ?? [],
     bio: existante?.bio ?? '',
     methode: existante?.methode ?? '',
+    langues: existante?.langues?.length ? existante.langues : ['Français'],
+    delai_livraison: existante?.delai_livraison ?? '',
     ville: existante?.ville ?? '',
     a_distance: existante?.a_distance ?? false,
     se_deplace: existante?.se_deplace ?? true,
     tarif_min: existante?.tarif_min != null ? String(existante.tarif_min) : '30',
+    tarif_distance: existante?.tarif_distance != null ? String(existante.tarif_distance) : '',
+    packs: ((existante?.packs ?? []) as Pack[]).map((p) => ({ quantite: String(p.quantite), prix: String(p.prix) })),
     premier_echange_offert: existante?.premier_echange_offert ?? false,
+    premier_echange_duree: existante?.premier_echange_duree ?? '30 min',
+    precisions: existante?.precisions ?? '',
     photo_url: existante?.photo_url ?? '',
-    portfolio: existante?.portfolio?.length ? existante.portfolio : [''],
+    videos: existante?.videos ?? [],
+    liens: liensInitiaux.length ? liensInitiaux : [''],
   });
   const maj = (p: Partial<Annonce>) => setA((x) => ({ ...x, ...p }));
   const bascule = (liste: string[], v: string) => (liste.includes(v) ? liste.filter((x) => x !== v) : [...liste, v]);
+  const unite = uniteTarif(a.metiers);
+  const chiffres = (v: string) => v.replace(/[^\d]/g, '');
 
   function verifier(i: number): string {
     if (i === 0 && !a.metiers.length) return 'Choisissez votre métier.';
     if (i === 1 && a.titre.trim().length < 40) return 'Votre titre doit faire au moins 40 caractères.';
+    if (i === 1 && contientCoordonnees(a.titre)) return MESSAGE_COORDONNEES;
     if (i === 2 && a.bio.trim().length < 80) return 'Présentez-vous en au moins 80 caractères.';
-    if (i === 3 && !a.ville.trim() && !a.a_distance) return 'Indiquez votre ville ou cochez « à distance ».';
-    if (i === 3 && !(Number(a.tarif_min) > 0)) return `Indiquez un prix par ${uniteTarif(a.metiers)} supérieur à 0 €.`;
-    if (i === 4 && !a.photo_url) return 'Ajoutez votre photo : les entreprises veulent voir à qui elles parlent.';
-    if (i === 4 && !prenom.trim()) return 'Indiquez votre prénom.';
-    if (i === 4 && telephone.replace(/\D/g, '').length < 6) return 'Indiquez votre téléphone (partagé seulement après acceptation).';
+    if (i === 2 && contientCoordonnees(a.bio)) return MESSAGE_COORDONNEES;
+    if (i === 3 && a.methode.trim().length < 80) return 'Décrivez votre prestation en au moins 80 caractères.';
+    if (i === 3 && contientCoordonnees(a.methode)) return MESSAGE_COORDONNEES;
+    if (i === 3 && !a.langues.length) return 'Choisissez au moins une langue.';
+    if (i === 3 && !a.delai_livraison) return 'Indiquez votre délai de livraison.';
+    if (i === 4 && !a.ville.trim()) return 'Indiquez votre ville.';
+    if (i === 4 && !a.se_deplace && !a.a_distance) return 'Cochez au moins une option : chez l’entreprise ou à distance.';
+    if (i === 5 && !(Number(a.tarif_min) > 0)) return `Indiquez un prix par ${unite} supérieur à 0 €.`;
+    if (i === 5 && a.tarif_distance && !(Number(a.tarif_distance) > 0)) return 'Le prix à distance doit être supérieur à 0 €.';
+    if (i === 5 && a.packs.some((p) => (p.quantite || p.prix) && !(Number(p.quantite) > 1 && Number(p.prix) > 0)))
+      return 'Chaque pack doit avoir une quantité (2 ou plus) et un prix.';
+    if (i === 5 && contientCoordonnees(a.precisions)) return MESSAGE_COORDONNEES;
+    if (i === 6 && !a.photo_url) return 'Ajoutez votre photo : les entreprises veulent voir à qui elles parlent.';
+    if (i === 6 && !prenom.trim()) return 'Indiquez votre prénom.';
+    if (i === 6 && telephone.replace(/\D/g, '').length < 6) return 'Indiquez votre téléphone (partagé seulement après acceptation).';
     return '';
   }
 
   function suivant() {
     const e = verifier(etape);
     setErreur(e);
-    if (!e) setEtape(etape + 1);
+    if (!e) {
+      setEtape(etape + 1);
+      window.scrollTo(0, 0);
+    }
   }
 
   async function publier() {
@@ -101,19 +161,35 @@ export function AnnonceWizard({
       metiers: a.metiers,
       secteurs: a.secteurs,
       bio: a.bio.trim(),
-      methode: a.methode.trim() || null,
-      ville: a.ville.trim() || null,
+      methode: a.methode.trim(),
+      langues: a.langues,
+      delai_livraison: a.delai_livraison,
+      ville: a.ville.trim(),
       a_distance: a.a_distance,
       se_deplace: a.se_deplace,
-      tarif_min: a.tarif_min ? Math.round(Number(a.tarif_min)) : null,
+      tarif_min: Math.round(Number(a.tarif_min)),
+      tarif_distance: a.a_distance && a.tarif_distance ? Math.round(Number(a.tarif_distance)) : null,
+      packs: a.packs
+        .filter((p) => Number(p.quantite) > 1 && Number(p.prix) > 0)
+        .map((p) => ({ quantite: Math.round(Number(p.quantite)), prix: Math.round(Number(p.prix)) })),
       premier_echange_offert: a.premier_echange_offert,
-      photo_url: a.photo_url || null,
-      portfolio: a.portfolio.map((u) => u.trim()).filter(Boolean).map((u) => (/^https?:\/\//i.test(u) ? u.replace(/^https?:\/\//i, 'https://') : `https://${u}`)),
+      premier_echange_duree: a.premier_echange_offert ? a.premier_echange_duree : null,
+      precisions: a.precisions.trim() || null,
+      photo_url: a.photo_url,
+      videos: a.videos,
       statut: 'publiee',
     };
     const { error } = await supabase.from('annonces').upsert(ligne, { onConflict: 'communicant_id' });
+    if (error) {
+      setOccupe(false);
+      return setErreur(error.message.includes('COORDONNEES') ? MESSAGE_COORDONNEES : "La publication n'a pas marché. Réessayez.");
+    }
+    const liens = a.liens
+      .map((u) => u.trim())
+      .filter(Boolean)
+      .map((u) => (/^https?:\/\//i.test(u) ? u.replace(/^https?:\/\//i, 'https://') : `https://${u}`));
+    await supabase.from('annonces_liens').upsert({ communicant_id: userId, liens, updated_at: new Date().toISOString() });
     setOccupe(false);
-    if (error) return setErreur("La publication n'a pas marché. Réessayez.");
     suivre(existante ? 'annonce_modifiee' : 'annonce_publiee', { metiers: a.metiers, ville: a.ville || null, a_distance: a.a_distance });
     router.push(`/c/${slug}`);
     router.refresh();
@@ -163,70 +239,154 @@ export function AnnonceWizard({
             <label htmlFor="titre">Le titre de votre annonce</label>
             <textarea id="titre" className="textarea" style={{ minHeight: 100 }} value={a.titre} maxLength={160} onChange={(e) => maj({ titre: e.target.value })} />
             <span className="aide">
-              {a.titre.trim().length}/40 caractères minimum. Exemple : « Monteur vidéo pour artisans : je transforme les vidéos de votre téléphone en Reels prêts à publier ».
+              {a.titre.trim().length}/40 caractères minimum. Exemple : « Je monte les vidéos de votre téléphone en Reels prêts à publier ».
             </span>
           </div>
         )}
 
         {etape === 2 && (
-          <>
-            <div className="field">
-              <label htmlFor="bio">À propos de vous</label>
-              <textarea id="bio" className="textarea" value={a.bio} onChange={(e) => maj({ bio: e.target.value })} />
-              <span className="aide">{a.bio.trim().length}/80 caractères minimum. Votre parcours, avec qui vous avez travaillé, ce que vous aimez faire.</span>
-            </div>
-            <div className="field">
-              <label htmlFor="methode">Votre méthode</label>
-              <textarea id="methode" className="textarea" value={a.methode} onChange={(e) => maj({ methode: e.target.value })} />
-              <span className="aide">Comment se passe une collaboration avec vous, du premier échange à la publication.</span>
-            </div>
-          </>
+          <div className="field">
+            <label htmlFor="bio">À propos de vous</label>
+            <textarea id="bio" className="textarea" style={{ minHeight: 200 }} value={a.bio} onChange={(e) => maj({ bio: e.target.value })} />
+            <span className="aide">
+              {a.bio.trim().length}/80 caractères minimum. Votre parcours, avec qui vous avez travaillé, ce que vous aimez faire. Pas de téléphone,
+              d&apos;email, de lien ni de @compte.
+            </span>
+          </div>
         )}
 
         {etape === 3 && (
           <>
             <div className="field">
-              <label htmlFor="ville">Votre ville</label>
-              <input id="ville" className="input" value={a.ville} onChange={(e) => maj({ ville: e.target.value })} />
+              <label htmlFor="methode">À propos de votre prestation</label>
+              <textarea id="methode" className="textarea" style={{ minHeight: 200 }} value={a.methode} onChange={(e) => maj({ methode: e.target.value })} />
+              <span className="aide">
+                {a.methode.trim().length}/80 caractères minimum. Comment ça se passe, du premier échange à la vidéo publiée : ce que l&apos;entreprise
+                vous envoie, ce que vous livrez, combien de retouches.
+              </span>
             </div>
-            <label className="check">
-              <input type="checkbox" checked={a.se_deplace} onChange={(e) => maj({ se_deplace: e.target.checked })} /> Je me déplace chez l&apos;entreprise
-            </label>
-            <label className="check">
-              <input type="checkbox" checked={a.a_distance} onChange={(e) => maj({ a_distance: e.target.checked })} /> Je travaille aussi à distance
-            </label>
             <div className="field">
-              <label htmlFor="tarif">Votre prix par {uniteTarif(a.metiers)} (€)</label>
-              <input id="tarif" className="input" inputMode="numeric" value={a.tarif_min} onChange={(e) => maj({ tarif_min: e.target.value.replace(/[^\d]/g, '') })} />
-              <span className="aide">Un prix fixe, affiché tel quel sur votre annonce. C&apos;est ce qui fait choisir les entreprises.</span>
+              <span className="label">Délai de livraison</span>
+              <div className="chips">
+                {DELAIS_LIVRAISON.map((d) => (
+                  <button key={d} type="button" className="chip" aria-pressed={a.delai_livraison === d} onClick={() => maj({ delai_livraison: d })}>
+                    {d}
+                  </button>
+                ))}
+              </div>
             </div>
-            <label className="check">
-              <input type="checkbox" checked={a.premier_echange_offert} onChange={(e) => maj({ premier_echange_offert: e.target.checked })} /> J&apos;offre le premier échange
-            </label>
+            <div className="field">
+              <span className="label">Langues parlées</span>
+              <div className="chips">
+                {LANGUES.map((l) => (
+                  <button key={l} type="button" className="chip" aria-pressed={a.langues.includes(l)} onClick={() => maj({ langues: bascule(a.langues, l) })}>
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </div>
           </>
         )}
 
         {etape === 4 && (
           <>
-            <PhotoUpload userId={userId} url={a.photo_url} prenom={prenom} onChange={(u) => maj({ photo_url: u })} />
             <div className="field">
-              <span className="label">Vos réalisations</span>
-              <span className="aide">Liens Instagram, TikTok, YouTube, Drive…</span>
-              {a.portfolio.map((u, i) => (
+              <label htmlFor="ville">Votre ville</label>
+              <input id="ville" className="input" value={a.ville} onChange={(e) => maj({ ville: e.target.value })} placeholder="Paris, Lyon, Bruxelles…" />
+            </div>
+            <label className="check">
+              <input type="checkbox" checked={a.se_deplace} onChange={(e) => maj({ se_deplace: e.target.checked })} /> Je me déplace chez
+              l&apos;entreprise
+            </label>
+            <label className="check">
+              <input type="checkbox" checked={a.a_distance} onChange={(e) => maj({ a_distance: e.target.checked })} /> Je travaille à distance
+            </label>
+          </>
+        )}
+
+        {etape === 5 && (
+          <>
+            <div className="field">
+              <label htmlFor="tarif">Votre prix par {unite} (€)</label>
+              <input id="tarif" className="input" inputMode="numeric" value={a.tarif_min} onChange={(e) => maj({ tarif_min: chiffres(e.target.value) })} />
+              <span className="aide">Un prix fixe, affiché tel quel. C&apos;est ce qui fait choisir les entreprises.</span>
+            </div>
+            {a.a_distance && (
+              <div className="field">
+                <label htmlFor="tarif-distance">Prix par {unite} à distance (€, facultatif)</label>
                 <input
-                  key={i}
+                  id="tarif-distance"
                   className="input"
-                  value={u}
-                  placeholder="https://"
-                  onChange={(e) => maj({ portfolio: a.portfolio.map((x, j) => (j === i ? e.target.value : x)) })}
+                  inputMode="numeric"
+                  value={a.tarif_distance}
+                  placeholder={a.tarif_min}
+                  onChange={(e) => maj({ tarif_distance: chiffres(e.target.value) })}
                 />
+                <span className="aide">Laissez vide si c&apos;est le même prix.</span>
+              </div>
+            )}
+            <div className="field">
+              <span className="label">Vos packs (facultatif)</span>
+              <span className="aide">Un prix pour plusieurs {uniteAuPluriel(unite, 2)} d&apos;un coup. Exemple : 5 {uniteAuPluriel(unite, 5)} pour 135 €.</span>
+              {a.packs.map((p, i) => (
+                <div key={i} className="pack-ligne">
+                  <input
+                    className="input"
+                    inputMode="numeric"
+                    placeholder="Quantité"
+                    aria-label="Quantité"
+                    value={p.quantite}
+                    onChange={(e) => maj({ packs: a.packs.map((x, j) => (j === i ? { ...x, quantite: chiffres(e.target.value) } : x)) })}
+                  />
+                  <span>{uniteAuPluriel(unite, 2)} pour</span>
+                  <input
+                    className="input"
+                    inputMode="numeric"
+                    placeholder="Prix €"
+                    aria-label="Prix du pack"
+                    value={p.prix}
+                    onChange={(e) => maj({ packs: a.packs.map((x, j) => (j === i ? { ...x, prix: chiffres(e.target.value) } : x)) })}
+                  />
+                  <button type="button" className="btn btn-ghost" onClick={() => maj({ packs: a.packs.filter((_, j) => j !== i) })} aria-label="Retirer ce pack">
+                    ✕
+                  </button>
+                </div>
               ))}
-              {a.portfolio.length < 6 && (
-                <button type="button" className="btn btn-ghost" onClick={() => maj({ portfolio: [...a.portfolio, ''] })}>
-                  Ajouter un lien
+              {a.packs.length < 3 && (
+                <button type="button" className="btn btn-ghost" onClick={() => maj({ packs: [...a.packs, { quantite: '', prix: '' }] })}>
+                  Ajouter un pack
                 </button>
               )}
             </div>
+            <label className="check">
+              <input type="checkbox" checked={a.premier_echange_offert} onChange={(e) => maj({ premier_echange_offert: e.target.checked })} />{' '}
+              J&apos;offre le premier échange
+            </label>
+            {a.premier_echange_offert && (
+              <div className="chips">
+                {DUREES_ECHANGE.map((d) => (
+                  <button key={d} type="button" className="chip" aria-pressed={a.premier_echange_duree === d} onClick={() => maj({ premier_echange_duree: d })}>
+                    {d}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="field">
+              <label htmlFor="precisions">Précisions (facultatif)</label>
+              <textarea
+                id="precisions"
+                className="textarea"
+                value={a.precisions}
+                onChange={(e) => maj({ precisions: e.target.value })}
+                placeholder="Ce qui est compris dans le prix, nombre de retouches, annulation, frais de déplacement…"
+              />
+            </div>
+          </>
+        )}
+
+        {etape === 6 && (
+          <>
+            <PhotoUpload userId={userId} url={a.photo_url} prenom={prenom} onChange={(u) => maj({ photo_url: u })} />
             <div className="field">
               <label htmlFor="prenom">Votre prénom</label>
               <input id="prenom" className="input" value={prenom} onChange={(e) => setPrenom(e.target.value)} />
@@ -235,6 +395,36 @@ export function AnnonceWizard({
               <label htmlFor="tel">Votre téléphone</label>
               <input id="tel" className="input" type="tel" value={telephone} onChange={(e) => setTelephone(e.target.value)} />
               <span className="aide">Jamais affiché : partagé uniquement avec les entreprises dont vous acceptez la demande.</span>
+            </div>
+          </>
+        )}
+
+        {etape === 7 && (
+          <>
+            <div className="field">
+              <span className="label">Vos vidéos (3 maximum)</span>
+              <span className="aide">Montrez votre travail directement ici. Les entreprises regardent vos vidéos sur votre fiche, sans voir vos comptes.</span>
+              <VideoUpload userId={userId} videos={a.videos} onChange={(v) => maj({ videos: v })} />
+            </div>
+            <div className="field">
+              <span className="label">Vos liens (facultatif)</span>
+              <span className="aide">
+                Instagram, TikTok, YouTube, site… Jamais affichés sur votre fiche : seule l&apos;entreprise dont vous acceptez la demande les voit.
+              </span>
+              {a.liens.map((u, i) => (
+                <input
+                  key={i}
+                  className="input"
+                  value={u}
+                  placeholder="https://"
+                  onChange={(e) => maj({ liens: a.liens.map((x, j) => (j === i ? e.target.value : x)) })}
+                />
+              ))}
+              {a.liens.length < 6 && (
+                <button type="button" className="btn btn-ghost" onClick={() => maj({ liens: [...a.liens, ''] })}>
+                  Ajouter un lien
+                </button>
+              )}
             </div>
           </>
         )}

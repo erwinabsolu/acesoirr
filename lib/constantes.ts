@@ -71,6 +71,17 @@ export function prixAffiche(tarif: number | null | undefined, metiers: readonly 
   return tarif == null ? null : `${tarif} €/${uniteTarif(metiers)}`;
 }
 
+export const LANGUES = ['Français', 'Anglais', 'Néerlandais', 'Arabe', 'Espagnol', 'Portugais', 'Allemand', 'Italien'] as const;
+export const DELAIS_LIVRAISON = ['24 h', '48 h', '3 jours', '1 semaine'] as const;
+export const DUREES_ECHANGE = ['15 min', '30 min', '1 h'] as const;
+
+export type Pack = { quantite: number; prix: number };
+
+export function uniteAuPluriel(unite: string, n: number) {
+  if (n <= 1) return unite;
+  return unite === 'mois' ? 'mois' : `${unite}s`;
+}
+
 export function metierLabel(id: string) {
   return METIERS.find((m) => m.id === id)?.label ?? id;
 }
