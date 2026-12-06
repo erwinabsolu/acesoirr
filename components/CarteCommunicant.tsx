@@ -20,9 +20,8 @@ export type AnnonceCarte = {
 export type Note = { moyenne: number; nombre: number } | undefined;
 
 export function lieuAnnonce(a: { ville: string | null; a_distance: boolean; se_deplace?: boolean }) {
-  const modes = [a.se_deplace !== false ? 'sur place' : null, a.a_distance ? 'à distance' : null].filter(Boolean).join(' & ');
-  if (a.ville && modes) return `${a.ville} (${modes})`;
-  return a.ville || (a.a_distance ? 'À distance' : '');
+  // Le montage se fait a distance : on affiche seulement d'ou travaille le monteur.
+  return a.ville ? `${a.ville} · à distance` : 'À distance';
 }
 
 export function CarteCommunicant({ a, note, href }: { a: AnnonceCarte; note?: Note; href?: string }) {

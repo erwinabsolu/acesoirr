@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     .eq('slug', String(b.slug || ''))
     .eq('statut', 'publiee')
     .not('tarif_min', 'is', null)
-    .overlaps('metiers', ['monteur', 'videaste'])
+    .overlaps('metiers', ['monteur'])
     .maybeSingle();
   if (!annonce) return NextResponse.json({ erreur: "Ce profil n'existe plus." }, { status: 404 });
 

@@ -7,7 +7,7 @@ export function EtapesEncarts() {
     <section className="section" style={{ paddingTop: 0 }}>
       <div className="wrap encarts-etapes">
         {[
-          ['01', 'Choisissez', 'Un monteur ou un vidéaste près de chez vous. Son prix et ses avis sont sur son profil.', '/etape-choisissez.webp'],
+          ['01', 'Choisissez', 'Un monteur qui connaît les vidéos de patrons. Son prix et ses avis sont sur son profil.', '/etape-choisissez.webp'],
           ['02', 'Écrivez-lui', 'Dites-lui ce que vous avez dans le téléphone et ce qui vous bloque. S’il accepte, vous avez son numéro et vous en parlez directement.', '/etape-echangez.webp'],
           ['03', 'Publiez', 'Vos vidéos sortent enfin du téléphone. Le format, le rythme, le prix : vous voyez tout directement avec lui.', '/etape-publiez.webp'],
         ].map(([n, t, d, img]) => (
@@ -23,7 +23,7 @@ export function EtapesEncarts() {
   );
 }
 
-// Encart pour recruter des monteurs et videastes.
+// Encart pour recruter des monteurs.
 export function BlocDevenir() {
   return (
     <section className="section" style={{ paddingTop: 0 }}>
@@ -31,7 +31,7 @@ export function BlocDevenir() {
         <div className="bloc-devenir">
           <img src="/devenir-communicant.webp" alt="Tournage chez une entreprise" />
           <div className="carte-texte">
-            <h2>Vous êtes monteur ou vidéaste ?</h2>
+            <h2>Vous êtes monteur vidéo ?</h2>
             <p>Des entreprises ont des vidéos plein le téléphone. Elles cherchent quelqu&apos;un comme vous.</p>
             <Link href="/devenir-communicant" className="btn btn-ink btn-big">
               En savoir plus <IconeEtoile size={20} />

@@ -7,7 +7,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'acesoirr : vos vidéos dorment dans votre téléphone ? Trouvez qui les publie',
   description:
-    'Vos vidéos dorment dans votre téléphone ? Trouvez près de chez vous un monteur ou un vidéaste qui les monte et les publie.',
+    'Vos vidéos dorment dans votre téléphone ? Des monteurs qui comprennent les vidéos de patrons les montent pour vous : réels verticaux, sous-titres et accroche en français.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.acesoirr.com'),
   icons: { icon: '/logo.webp' },
 };

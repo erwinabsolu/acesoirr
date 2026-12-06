@@ -5,8 +5,8 @@ import { VILLES_BELGIQUE, VILLES_FRANCE } from '@/lib/villes';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Monteur, vidéaste : proposez vos services | acesoirr',
-  description: 'Monteur vidéo, vidéaste : annonce gratuite, zéro commission. Les entreprises vous écrivent directement.',
+  title: 'Monteur vidéo : proposez vos services | acesoirr',
+  description: 'Monteur vidéo : annonce gratuite, zéro commission. Des patrons vous envoient leurs vidéos à monter.',
 };
 
 // Verbatims reels issus des entretiens avec des dirigeants (anonymises), avec leur contexte.
@@ -32,20 +32,13 @@ const VERBATIMS = [
     texte: 'C’est vraiment les montages qui me prennent le plus de temps.',
     besoin: 'Un monteur pour récupérer ces heures et les passer avec ses clients.',
   },
-  {
-    qui: 'Dirigeant d’une entreprise de débosselage',
-    contexte:
-      'Depuis sept ans, tous ses clients viennent du bouche-à-oreille. Il sait que ça ne suffira plus pour grandir, mais il n’a jamais publié une vidéo et ne se sent pas à l’aise face caméra.',
-    texte: 'Je sais qu’un jour ou l’autre, il faut que j’y passe.',
-    besoin: 'Un vidéaste qui vient le filmer sur ses interventions et le met à l’aise.',
-  },
 ];
 
 const FAQ = [
   { q: 'C’est payant pour moi ?', r: 'Non. L’annonce est gratuite et on ne prend rien sur vos missions.' },
   {
     q: 'Comment les entreprises me trouvent ?',
-    r: 'Elles cherchent par métier et par ville, voient votre prix, puis vous écrivent. Vous recevez le message par email et dans votre espace.',
+    r: 'Elles cherchent un monteur qui connaît leur secteur, voient votre prix, puis vous écrivent. Vous recevez le message par email et dans votre espace.',
   },
   { q: 'Quand est-ce que j’ai leur numéro ?', r: 'Dès que vous acceptez. Avant, personne ne voit votre téléphone ni votre email.' },
   {
@@ -71,7 +64,7 @@ export default async function DevenirCommunicant() {
     <main className="page-devenir">
       <section className="devenir-hero">
         <div className="narrow">
-          <h1>Monteur ou vidéaste ? Des entreprises ont besoin de vous</h1>
+          <h1>Monteur vidéo ? Des patrons ont besoin de vous</h1>
           <div className="carte-inscription">
             <h2>Créez votre annonce</h2>
             {dejaCommunicant ? (
@@ -101,10 +94,10 @@ export default async function DevenirCommunicant() {
               En France et en Belgique, des artisans, des coachs, des transporteurs ont des vidéos plein le téléphone. Ils savent que ça
               leur ramène des clients. Ils n&apos;ont juste pas le temps de les monter.
             </p>
-            <p>Monteur vidéo et vidéaste : ce sont les 2 métiers qu&apos;ils cherchent.</p>
+            <p>Ils cherchent un monteur qui comprend leurs vidéos : tournées au téléphone, sur le terrain, pour des réels.</p>
             <ul>
               <li>
-                <span aria-hidden="true">🎬</span> Travaillez <strong>sur place ou à distance</strong>
+                <span aria-hidden="true">🎬</span> Travaillez <strong>à distance</strong>, d&apos;où vous voulez
               </li>
               <li>
                 <span aria-hidden="true">💶</span> <strong>Votre prix</strong>, sans commission
@@ -209,7 +202,7 @@ export default async function DevenirCommunicant() {
             </div>
             <div>
               <strong>{METIERS.length}</strong>
-              <span>métiers : monteur, vidéaste</span>
+              <span>métier : le montage vidéo</span>
             </div>
             <div>
               <strong>0 %</strong>

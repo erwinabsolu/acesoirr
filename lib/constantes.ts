@@ -10,11 +10,9 @@ export const PASS = {
   lookupKey: 'acesoirr_pass_entreprise_mensuel_79',
 };
 
-// Community manager retire : aucun dirigeant interroge n'en a exprime le besoin.
-export const METIERS = [
-  { id: 'monteur', label: 'Monteur vidéo' },
-  { id: 'videaste', label: 'Vidéaste' },
-] as const;
+// Un seul metier : le monteur. Le blocage le plus frequent chez les dirigeants interroges
+// est le montage des videos deja tournees. Le montage se fait a distance.
+export const METIERS = [{ id: 'monteur', label: 'Monteur vidéo' }] as const;
 
 export const SECTEURS = [
   'Automobile',

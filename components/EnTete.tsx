@@ -23,7 +23,7 @@ export function EnTete({ connecte, role }: { connecte: boolean; role: string | n
         </Link>
         {!accueil && (
           <form action="/recherche" className="recherche-entete" role="search">
-            <input name="q" placeholder="Monteur, vidéaste…" aria-label="Rechercher un profil" />
+            <input name="q" placeholder="Votre secteur, ex : Automobile" aria-label="Rechercher un profil" />
             <button type="submit" aria-label="Rechercher">
               <IconeRecherche size={20} />
             </button>
@@ -45,7 +45,7 @@ export function EnTete({ connecte, role }: { connecte: boolean; role: string | n
       </div>
       <div className="menu-mobile">
         <a href="/recherche">Voir les profils</a>
-        {role !== 'entreprise' && <a href="/devenir-communicant">Devenir communicant</a>}
+        {role !== 'entreprise' && <a href="/devenir-communicant">Devenir monteur</a>}
         {connecte ? <a href="/espace">Mon espace</a> : <a href="/inscription">Créer un compte</a>}
       </div>
     </header>
@@ -60,7 +60,7 @@ export function Pied() {
       <div className="wrap">
         <div>
           <Link href="/recherche">Voir les profils</Link>
-          <Link href="/devenir-communicant">Devenir communicant</Link>
+          <Link href="/devenir-communicant">Devenir monteur</Link>
           <Link href="/cgu">Conditions générales</Link>
         </div>
         <div>acesoirr</div>

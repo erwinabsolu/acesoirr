@@ -37,7 +37,7 @@ function pluriel(label: string, n: number) {
 export async function generateMetadata({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const m = sp.metier || (sp.q ? metierDepuis(sp.q) : undefined);
-  return { title: `${m ? metierLabel(m) : 'Monteurs vidéo et vidéastes'}${sp.ville ? ` à ${sp.ville}` : ''} | acesoirr` };
+  return { title: `${m ? metierLabel(m) : 'Monteurs vidéo'}${sp.secteur ? ` : ${sp.secteur}` : ''} | acesoirr` };
 }
 
 export default async function Recherche({ searchParams }: { searchParams: SP }) {
@@ -71,7 +71,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
   });
   const noteGlobale = nbAvis ? Math.round((somme / nbAvis) * 10) / 10 : null;
 
-  const label = metier ? metierLabel(metier) : 'Profil';
+  const label = metierLabel(metier || 'monteur');
   const n = annonces.length;
   const lieu = ville ? ` à ${ville}` : '';
 
@@ -80,7 +80,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
       <section className="hero-liste">
         <div className="wrap">
           <h1>
-            {metier ? label : 'Monteurs vidéo et vidéastes'}
+            {metier ? label : 'Monteurs vidéo'}
             {lieu}
             {n > 0 ? ` : ${n} ${pluriel(label, n)} ${metier ? PROMESSE[metier] ?? '' : 'pour vos vidéos'}` : ''}
           </h1>
@@ -148,7 +148,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
         <input type="checkbox" id="voir-filtres" className="filtres-case" aria-label="Afficher les filtres" />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 }}>
           <h2 className="titre-liste">
-            {n > 0 ? `Les ${pluriel(label, 2)}${lieu} : sur place, chez vous ou à distance` : `Les premiers ${pluriel(label, 2)}${lieu} arrivent`}
+            {n > 0 ? `Les ${pluriel(label, 2)}${sp.secteur ? ` qui connaissent ${sp.secteur.toLowerCase()}` : ''} : ils montent à distance` : `Les premiers ${pluriel(label, 2)}${sp.secteur ? ` pour ${sp.secteur.toLowerCase()}` : ''} arrivent`}
           </h2>
           <label htmlFor="voir-filtres" className="pill" style={{ cursor: 'pointer', flex: 'none' }}>
             Filtres
@@ -186,9 +186,6 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
               <option value="prix">Prix croissant</option>
             </select>
           </div>
-          <label className="check" style={{ paddingBottom: 16 }}>
-            <input type="checkbox" name="distance" value="1" defaultChecked={sp.distance === '1'} /> À distance
-          </label>
           <button className="btn" type="submit">
             Appliquer
           </button>

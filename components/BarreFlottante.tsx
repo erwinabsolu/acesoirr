@@ -35,7 +35,7 @@ export function BarreFlottante({ cible = 'barre-hero', metier, toujours = false 
   return (
     <div className={`barre-flottante${visible ? ' visible' : ''}`} aria-hidden={!visible}>
       <form action="/recherche" role="search">
-        <input name="q" placeholder="Monteur, vidéaste…" aria-label="Qui cherchez-vous ?" tabIndex={visible ? 0 : -1} />
+        <input name="q" placeholder="Votre secteur, ex : Automobile" aria-label="Qui cherchez-vous ?" tabIndex={visible ? 0 : -1} />
         <button type="submit" aria-label="Rechercher" tabIndex={visible ? 0 : -1}>
           <IconeRecherche size={26} />
         </button>

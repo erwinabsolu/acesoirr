@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 type P = Promise<{ slug: string }>;
 
-const PLURIELS: Record<string, string> = { monteur: 'Monteurs vidéo', videaste: 'Vidéastes' };
+const PLURIELS: Record<string, string> = { monteur: 'Monteurs vidéo' };
 
 function formatHeures(h: number | null) {
   if (h == null) return '-';
@@ -80,7 +80,6 @@ export default async function Profil({ params }: { params: P }) {
   const moyenne = avis.length ? Math.round((avis.reduce((s, x) => s + x.note, 0) / avis.length) * 10) / 10 : null;
   const date = (d: string) => new Date(d).toLocaleDateString('fr-FR');
   const prix = prixAffiche(a.tarif_min, a.metiers);
-  const villeRecherche = a.ville ? `&ville=${encodeURIComponent(a.ville)}` : '';
 
   const noteLigne = moyenne ? (
     <>
@@ -179,25 +178,18 @@ export default async function Profil({ params }: { params: P }) {
         </div>
 
         {/* 6. Lieux */}
-        <h2 className="fiche-h2">Lieux de la prestation</h2>
+        <h2 className="fiche-h2">Lieu</h2>
         <div className="fiche-boite">
-          {a.se_deplace && (
-            <div>
-              <strong>Chez vous :</strong>
-              <p>{a.ville ? `${a.ville} et alentours` : 'Se déplace'}</p>
-            </div>
-          )}
-          {!a.se_deplace && a.ville && (
+          {a.ville && (
             <div>
               <strong>Basé à :</strong>
               <p>{a.ville}</p>
             </div>
           )}
-          {a.a_distance && (
-            <div>
-              <strong>À distance</strong>
-            </div>
-          )}
+          <div>
+            <strong>Monte à distance</strong>
+            <p>Vous lui envoyez vos vidéos, il vous les renvoie montées.</p>
+          </div>
         </div>
 
         {/* 7. A propos de la personne */}
@@ -292,14 +284,6 @@ export default async function Profil({ params }: { params: P }) {
               {texteMetier(metier).offreDuree && a.premier_echange_duree && <p>{a.premier_echange_duree}</p>}
             </div>
           )}
-          {a.a_distance && (
-            <div>
-              <strong>À distance</strong>
-              <p>
-                {a.tarif_distance ?? a.tarif_min}€/{unite}
-              </p>
-            </div>
-          )}
         </div>
 
         {/* 11. Precisions */}
@@ -326,8 +310,7 @@ export default async function Profil({ params }: { params: P }) {
                       <div className="legende">
                         <strong>{x.prenom}</strong>
                         <span>
-                          {x.ville ?? ''}
-                          {x.a_distance ? (x.ville ? ' & à distance' : 'À distance') : ''}
+                          {x.ville ? `${x.ville} · à distance` : 'À distance'}
                         </span>
                       </div>
                     </div>
@@ -362,10 +345,12 @@ export default async function Profil({ params }: { params: P }) {
           <Link href="/">
             acesoirr <IconeChevronDroite size={20} />
           </Link>
-          {METIERS.map((m) => (
-            <Link key={m.id} href={`/recherche?metier=${m.id}${villeRecherche}`}>
-              {PLURIELS[m.id]}
-              {a.ville ? ` à ${a.ville}` : ''} <IconeChevronDroite size={20} />
+          <Link href="/recherche?metier=monteur">
+            Monteurs vidéo <IconeChevronDroite size={20} />
+          </Link>
+          {(a.secteurs ?? []).map((sct: string) => (
+            <Link key={sct} href={`/recherche?metier=monteur&secteur=${encodeURIComponent(sct)}`}>
+              Monteurs vidéo : {sct.toLowerCase()} <IconeChevronDroite size={20} />
             </Link>
           ))}
         </nav>

@@ -736,3 +736,6 @@ h1, h2, h3 { line-height: 1.15; }
 
 /* Citations des dirigeants (mot pour mot, sans nom) */
 
+/* Bande des secteurs (un seul metier : on choisit son secteur) */
+.bande-secteurs { justify-content: flex-start; }
+.bande-secteurs a { padding: 12px 18px; border-radius: 999px; background: var(--white); font-weight: 600; font-size: 15px; }

@@ -5,7 +5,6 @@ import { useState } from "react";
 import {
   DUREES_ECHANGE,
   LANGUES,
-  METIERS,
   SECTEURS,
   metierLabel,
   slugify,
@@ -47,14 +46,14 @@ type Annonce = {
 // Memes blocs que la fiche publique, dans le meme ordre.
 // Inscription : les 5 premieres seulement (clair, rassurant, prix visible). Le reste se complete depuis l'espace.
 const TITRES = [
-  "Votre métier",
-  "Où travaillez-vous ?",
+  "Vos clients",
+  "Où êtes-vous basé ?",
   "Votre prix",
   "Le titre de votre annonce",
   "Votre photo",
   "À propos de vous",
   "À propos de votre prestation",
-  "Vos vidéos",
+  "Vos liens",
 ];
 const ESSENTIELLES = 5;
 
@@ -89,15 +88,15 @@ export function AnnonceWizard({
   const [a, setA] = useState<Annonce>({
     slug: existante?.slug,
     titre: existante?.titre ?? "",
-    metiers: existante?.metiers?.slice(0, 1) ?? [],
+    metiers: ["monteur"],
     secteurs: existante?.secteurs ?? [],
     bio: existante?.bio ?? "",
     methode: existante?.methode ?? "",
     langues: existante?.langues?.length ? existante.langues : ["Français"],
     delai_livraison: existante?.delai_livraison ?? "",
     ville: existante?.ville ?? "",
-    a_distance: existante?.a_distance ?? false,
-    se_deplace: existante?.se_deplace ?? true,
+    a_distance: true,
+    se_deplace: false,
     tarif_min:
       existante?.tarif_min != null ? String(existante.tarif_min) : "30",
     tarif_distance:
@@ -123,10 +122,9 @@ export function AnnonceWizard({
   const chiffres = (v: string) => v.replace(/[^\d]/g, "");
 
   function verifier(i: number): string {
-    if (i === 0 && !a.metiers.length) return "Choisissez votre métier.";
+    if (i === 0 && !a.secteurs.length)
+      return "Choisissez au moins un type d’entreprise pour qui vous avez déjà monté des vidéos.";
     if (i === 1 && !a.ville.trim()) return "Indiquez votre ville.";
-    if (i === 1 && !a.se_deplace && !a.a_distance)
-      return "Cochez au moins une option : chez l’entreprise ou à distance.";
     if (i === 2 && !(Number(a.tarif_min) > 0))
       return `Indiquez un prix par ${unite} supérieur à 0 €.`;
     if (i === 2 && a.tarif_distance && !(Number(a.tarif_distance) > 0))
@@ -196,10 +194,7 @@ export function AnnonceWizard({
       a_distance: a.a_distance,
       se_deplace: a.se_deplace,
       tarif_min: Math.round(Number(a.tarif_min)),
-      tarif_distance:
-        a.a_distance && a.tarif_distance
-          ? Math.round(Number(a.tarif_distance))
-          : null,
+      tarif_distance: null,
       packs: (parVideo ? a.packs : [])
         .filter((p) => Number(p.quantite) > 1 && Number(p.prix) > 0)
         .map((p) => ({
@@ -207,9 +202,10 @@ export function AnnonceWizard({
           prix: Math.round(Number(p.prix)),
         })),
       premier_echange_offert: a.premier_echange_offert,
-      premier_echange_duree: a.premier_echange_offert && tm.offreDuree
-        ? a.premier_echange_duree
-        : null,
+      premier_echange_duree:
+        a.premier_echange_offert && tm.offreDuree
+          ? a.premier_echange_duree
+          : null,
       precisions: a.precisions.trim() || null,
       photo_url: a.photo_url,
       videos: a.videos,
@@ -263,129 +259,28 @@ export function AnnonceWizard({
 
       <div className="stack">
         {etape === 0 && (
-          <>
-            <div className="field">
-              <span className="label">Votre métier (un seul)</span>
-              <div className="chips">
-                {METIERS.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    className="chip"
-                    aria-pressed={a.metiers[0] === m.id}
-                    onClick={() => maj({ metiers: [m.id] })}
-                  >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            {complet && (
-              <div className="field">
-                <span className="label">Les secteurs que vous connaissez</span>
-                <span className="aide">
-                  Les entreprises cherchent quelqu&apos;un qui comprend déjà
-                  leur métier.
-                </span>
-                <div className="chips">
-                  {SECTEURS.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      className="chip"
-                      aria-pressed={a.secteurs.includes(s)}
-                      onClick={() => maj({ secteurs: bascule(a.secteurs, s) })}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </>
-        )}
-
-        {etape === 3 && (
           <div className="field">
-            <textarea
-              id="titre"
-              aria-label="Le titre de votre annonce"
-              className="textarea"
-              style={{ minHeight: 100 }}
-              value={a.titre}
-              maxLength={160}
-              onChange={(e) => maj({ titre: e.target.value })}
-            />
-            <span className="aide">
-              {a.titre.trim().length}/40 caractères minimum. Exemple :{" "}
-              {tm.titre}
+            <span className="label">
+              Pour quels types d&apos;entreprises avez-vous déjà monté des
+              vidéos ?
             </span>
-          </div>
-        )}
-
-        {etape === 5 && (
-          <div className="field">
-            <textarea
-              id="bio"
-              aria-label="À propos de vous"
-              className="textarea"
-              style={{ minHeight: 200 }}
-              value={a.bio}
-              onChange={(e) => maj({ bio: e.target.value })}
-            />
             <span className="aide">
-              Votre parcours, avec qui vous avez travaillé, ce que vous aimez
-              faire. Pas de téléphone, d&apos;email, de lien ni de @compte.
+              Les patrons cherchent un monteur qui connaît déjà leur métier.
             </span>
+            <div className="chips">
+              {SECTEURS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className="chip"
+                  aria-pressed={a.secteurs.includes(s)}
+                  onClick={() => maj({ secteurs: bascule(a.secteurs, s) })}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
           </div>
-        )}
-
-        {etape === 6 && (
-          <>
-            <div className="field">
-              <textarea
-                id="methode"
-                aria-label="À propos de votre prestation"
-                className="textarea"
-                style={{ minHeight: 200 }}
-                value={a.methode}
-                onChange={(e) => maj({ methode: e.target.value })}
-              />
-              <span className="aide">{tm.prestation}</span>
-            </div>
-            <div className="field">
-              <span className="label">{tm.rythmeLabel}</span>
-              <div className="chips">
-                {tm.rythmes.map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    className="chip"
-                    aria-pressed={a.delai_livraison === d}
-                    onClick={() => maj({ delai_livraison: d })}
-                  >
-                    {d}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="field">
-              <span className="label">Langues parlées</span>
-              <div className="chips">
-                {LANGUES.map((l) => (
-                  <button
-                    key={l}
-                    type="button"
-                    className="chip"
-                    aria-pressed={a.langues.includes(l)}
-                    onClick={() => maj({ langues: bascule(a.langues, l) })}
-                  >
-                    {l}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </>
         )}
 
         {etape === 1 && (
@@ -400,22 +295,10 @@ export function AnnonceWizard({
                 placeholder="Paris, Lyon, Bruxelles…"
               />
             </div>
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={a.se_deplace}
-                onChange={(e) => maj({ se_deplace: e.target.checked })}
-              />{" "}
-              Je me déplace chez l&apos;entreprise
-            </label>
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={a.a_distance}
-                onChange={(e) => maj({ a_distance: e.target.checked })}
-              />{" "}
-              Je travaille à distance
-            </label>
+            <p className="aide">
+              Le montage se fait à distance : les entreprises voient seulement
+              d&apos;où vous travaillez.
+            </p>
           </>
         )}
 
@@ -437,26 +320,6 @@ export function AnnonceWizard({
             </div>
             {complet && (
               <>
-                {a.a_distance && (
-                  <div className="field">
-                    <label htmlFor="tarif-distance">
-                      Prix par {unite} à distance (€, facultatif)
-                    </label>
-                    <input
-                      id="tarif-distance"
-                      className="input"
-                      inputMode="numeric"
-                      value={a.tarif_distance}
-                      placeholder={a.tarif_min}
-                      onChange={(e) =>
-                        maj({ tarif_distance: chiffres(e.target.value) })
-                      }
-                    />
-                    <span className="aide">
-                      Laissez vide si c&apos;est le même prix.
-                    </span>
-                  </div>
-                )}
                 {parVideo && (
                   <div className="field">
                     <span className="label">Vos packs (facultatif)</span>

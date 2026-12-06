@@ -77,7 +77,7 @@ export function Inscription() {
           Je cherche un pro
         </button>
         <button type="button" className="chip" aria-pressed={role === 'communicant'} onClick={() => setRole('communicant')}>
-          Je suis monteur ou vidéaste
+          Je suis monteur vidéo
         </button>
       </div>
       <div className="field">
