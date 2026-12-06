@@ -85,10 +85,6 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
             {n > 0 ? ` : ${n} ${pluriel(label, n)} ${metier ? PROMESSE[metier] ?? '' : 'pour vos vidéos'}` : ''}
           </h1>
           <ul>
-            <li>
-              <span aria-hidden="true">💶</span>
-              <span>Prix affiché, pas de devis</span>
-            </li>
             {n > 0 && (
               <li>
                 <span aria-hidden="true">🎬</span>

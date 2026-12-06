@@ -7,7 +7,7 @@ export function EtapesEncarts() {
     <section className="section" style={{ paddingTop: 0 }}>
       <div className="wrap encarts-etapes">
         {[
-          ['01', 'Choisissez', 'Un monteur ou un vidéaste près de chez vous. Prix affiché par vidéo, avis visibles, pas de devis.', '/etape-choisissez.webp'],
+          ['01', 'Choisissez', 'Un monteur ou un vidéaste près de chez vous. Son prix et ses avis sont sur son profil.', '/etape-choisissez.webp'],
           ['02', 'Écrivez-lui', 'Dites-lui ce que vous avez dans le téléphone et ce qui vous bloque. S’il accepte, vous avez son numéro et vous en parlez directement.', '/etape-echangez.webp'],
           ['03', 'Publiez', 'Vos vidéos sortent enfin du téléphone. Le format, le rythme, le prix : vous voyez tout directement avec lui.', '/etape-publiez.webp'],
         ].map(([n, t, d, img]) => (
