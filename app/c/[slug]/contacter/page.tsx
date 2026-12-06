@@ -1,3 +1,4 @@
+import { sansCoordonnees } from '@/lib/coordonnees';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { CarteProf, chargerCommunicant } from '@/components/CarteProf';
@@ -17,13 +18,16 @@ export default async function PageMessage({ params }: { params: Promise<{ slug: 
   if (!r) notFound();
   if (r.a.communicant_id === user.id) redirect(`/c/${slug}`);
   const metier = metierLabel(r.a.metiers[0] ?? 'monteur').toLowerCase();
+  // Un email tape par erreur dans le prenom ou l'entreprise ne doit pas finir dans le message.
+  const prenom = sansCoordonnees(profile.prenom);
+  const entreprise = sansCoordonnees(profile.nom_entreprise);
   const message = `Bonjour ${r.a.prenom},
-Je m'appelle ${profile.prenom || ''}${profile.nom_entreprise ? `, de ${profile.nom_entreprise}` : ''}, et je cherche un ${metier}.
+${prenom ? `Je m'appelle ${prenom}${entreprise ? `, de ${entreprise}` : ''}, et je cherche` : `${entreprise ? `Pour ${entreprise}, je cherche` : 'Je cherche'}`} un ${metier}.
 J'ai des vidéos de mon activité sur mon téléphone que je n'ai jamais publiées, et je n'ai pas le temps de m'en occuper.
 J'aimerais qu'on en fasse des contenus pour mes réseaux, idéalement au plus tôt.
 Est-ce que cela vous irait ? Pouvez-vous me recontacter pour qu'on en parle ?
 Belle journée,
-${profile.prenom || ''}`;
+${prenom}`;
 
   return (
     <main className="tunnel-page">

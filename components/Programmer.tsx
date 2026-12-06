@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { IconeFleche } from '@/components/Icones';
 import { suivre } from '@/components/Analytics';
-import { contientCoordonnees } from '@/lib/coordonnees';
+import { messageCoordonnee } from '@/lib/coordonnees';
 
 export function Programmer({ slug, messageInitial, ville: v0, telephone: t0 }: { slug: string; messageInitial: string; ville: string; telephone: string }) {
   const router = useRouter();
@@ -28,7 +28,8 @@ export function Programmer({ slug, messageInitial, ville: v0, telephone: t0 }: {
     e.preventDefault();
     setErreur('');
     if (message.trim().length < 20) return setErreur('Votre message est trop court.');
-    if (contientCoordonnees(message)) return setErreur('Retirez téléphone, email et liens du message : ils sont transmis automatiquement quand la personne accepte.');
+    const interdit = messageCoordonnee(message);
+    if (interdit) return setErreur(interdit);
     if (telephone.replace(/\D/g, '').length < 6) return setErreur('Indiquez votre numéro de téléphone.');
     const brouillon = { message: message.trim(), ville: ville.trim(), telephone: telephone.trim() };
     localStorage.setItem(cle, JSON.stringify(brouillon));

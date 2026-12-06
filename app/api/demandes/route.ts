@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { contientCoordonnees } from '@/lib/coordonnees';
+import { messageCoordonnee } from '@/lib/coordonnees';
 import { envoyerEmail } from '@/lib/email';
 import { suivreServeur } from '@/lib/posthog-server';
 import { siteUrl } from '@/lib/site';
@@ -15,11 +15,8 @@ export async function POST(req: Request) {
   const ville = String(b.ville || '').trim().slice(0, 120);
   const telephone = String(b.telephone || '').trim().slice(0, 30);
   if (message.length < 20 || message.length > 4000) return NextResponse.json({ erreur: 'Votre message est trop court.' }, { status: 400 });
-  if (contientCoordonnees(message))
-    return NextResponse.json(
-      { erreur: 'Retirez téléphone, email et liens du message : ils sont transmis automatiquement quand la personne accepte.' },
-      { status: 400 },
-    );
+  const interdit = messageCoordonnee(message);
+  if (interdit) return NextResponse.json({ erreur: interdit }, { status: 400 });
   if (telephone.replace(/\D/g, '').length < 6) return NextResponse.json({ erreur: 'Indiquez votre numéro de téléphone.' }, { status: 400 });
 
   await supabase.from('profiles').update({ ville: ville || null, telephone }).eq('id', user.id);

@@ -1,5 +1,6 @@
 'use client';
 
+import { contientCoordonnees } from '@/lib/coordonnees';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
@@ -31,6 +32,8 @@ export function Inscription() {
     const password = String(f.get('password') || '');
     if (!prenom || !email || password.length < 8 || (role === 'entreprise' && !nom_entreprise))
       return setErreur('Remplissez tous les champs. Mot de passe : 8 caractères minimum.');
+    if (contientCoordonnees(prenom)) return setErreur('Le champ Prénom contient un email ou un numéro : mettez seulement votre prénom.');
+    if (contientCoordonnees(nom_entreprise)) return setErreur('Le nom de l’entreprise contient un email ou un lien : mettez seulement le nom.');
     setOccupe(true);
     const { data, error } = await createClient().auth.signUp({
       email,
