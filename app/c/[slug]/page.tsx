@@ -6,7 +6,7 @@ import { BoutonContacter, BoutonPartager } from '@/components/ContactModal';
 import { BoutonRetour, TexteVoirPlus } from '@/components/FicheClient';
 import { IconeCadeau, IconeChevronDroite, IconeEtoile, IconeInfo } from '@/components/Icones';
 import { ReponseAvis } from '@/components/ReponseAvis';
-import { METIERS, metierLabel, prixAffiche, uniteAuPluriel, uniteTarif, type Pack } from '@/lib/constantes';
+import { ETAPE, METIERS, aCompleter, metierLabel, prixAffiche, uniteAuPluriel, uniteTarif, type Pack } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
 
@@ -99,7 +99,7 @@ export default async function Profil({ params }: { params: P }) {
         {a.photo_url ? (
           <img src={a.photo_url} alt={`Photo de ${a.prenom}`} />
         ) : estProprio ? (
-          <Link href="/espace/annonce?etape=7" className="photo-vide-lien">
+          <Link href={`/espace/annonce?etape=${ETAPE.photo}`} className="photo-vide-lien">
             + Ajouter ma photo
           </Link>
         ) : (
@@ -127,6 +127,16 @@ export default async function Profil({ params }: { params: P }) {
             </Link>
           </div>
         )}
+        {estProprio && aCompleter(a).length > 0 && (
+          <div className="a-completer">
+            <strong>Complétez votre fiche pour être choisi plus souvent</strong>
+            {aCompleter(a).map((x) => (
+              <Link key={x.label} href={`/espace/annonce?etape=${x.etape}`}>
+                + {x.label}
+              </Link>
+            ))}
+          </div>
+        )}
 
         {/* 2. Prenom, note */}
         <h1 className="fiche-nom">{a.prenom}</h1>
@@ -137,7 +147,7 @@ export default async function Profil({ params }: { params: P }) {
         {/* 3. Prix, reponse, entreprises */}
         <div className="fiche-stats">
           <div>
-            <strong>{a.tarif_min != null ? `${a.tarif_min}€` : <Link href="/espace/annonce?etape=6">À renseigner</Link>}</strong>
+            <strong>{a.tarif_min != null ? `${a.tarif_min}€` : <Link href={`/espace/annonce?etape=${ETAPE.prix}`}>À renseigner</Link>}</strong>
             <span>Par {unite}</span>
           </div>
           <div>
@@ -190,8 +200,12 @@ export default async function Profil({ params }: { params: P }) {
         </div>
 
         {/* 7. A propos de la personne */}
-        <h2 className="fiche-h2">À propos de {a.prenom}</h2>
-        <TexteVoirPlus titre={`À propos de ${a.prenom}`} texte={a.bio ?? ''} />
+        {a.bio?.trim() && (
+          <>
+            <h2 className="fiche-h2">À propos de {a.prenom}</h2>
+            <TexteVoirPlus titre={`À propos de ${a.prenom}`} texte={a.bio} />
+          </>
+        )}
 
         {/* 8. A propos de la prestation */}
         {(a.methode || a.delai_livraison || langues.length > 0) && (

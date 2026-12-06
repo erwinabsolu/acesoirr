@@ -691,3 +691,5 @@ h1, h2, h3 { line-height: 1.15; }
   .carrousel { margin: 0; padding: 0 0 8px; }
   .carrousel > * { flex-basis: 300px; }
 }
+.a-completer { display: grid; gap: 8px; background: var(--red-softer); border-radius: 20px; padding: 16px 18px; margin: 0 0 20px; }
+.a-completer a { color: var(--red-text); font-weight: 700; text-decoration: none; }

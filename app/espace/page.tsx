@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { PASS } from '@/lib/constantes';
+import { ETAPE, PASS, aCompleter } from '@/lib/constantes';
 import { synchroniserPass } from '@/lib/stripe';
 import { getSessionProfile } from '@/lib/supabase/server';
 
@@ -26,7 +26,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
 
   if (profile.role === 'communicant') {
     const [{ data: annonce }, { data: demandes }] = await Promise.all([
-      supabase.from('annonces').select('slug, titre, statut, tarif_min').eq('communicant_id', user.id).maybeSingle(),
+      supabase.from('annonces').select('slug, titre, statut, tarif_min, bio, methode, delai_livraison, videos, secteurs, packs, premier_echange_offert').eq('communicant_id', user.id).maybeSingle(),
       supabase
         .from('demandes')
         .select('id, nom_entreprise, prenom_contact, type_projet, statut, created_at')
@@ -49,8 +49,18 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
                 {annonce.tarif_min == null && (
                   <p className="erreur">
                     Votre annonce est invisible : ajoutez votre prix. Les entreprises choisissent d&apos;abord sur le prix.{' '}
-                    <Link href="/espace/annonce?etape=6">Ajouter mon prix</Link>
+                    <Link href={`/espace/annonce?etape=${ETAPE.prix}`}>Ajouter mon prix</Link>
                   </p>
+                )}
+                {aCompleter(annonce).length > 0 && (
+                  <div className="a-completer">
+                    <strong>À compléter</strong>
+                    {aCompleter(annonce).map((x) => (
+                      <Link key={x.label} href={`/espace/annonce?etape=${x.etape}`}>
+                        + {x.label}
+                      </Link>
+                    ))}
+                  </div>
                 )}
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <Link className="btn" href={`/c/${annonce.slug}`}>

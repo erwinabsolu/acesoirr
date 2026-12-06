@@ -99,3 +99,15 @@ export function slugify(s: string) {
 // PostHog (cle de projet publique, sans risque cote navigateur). Projet partage : chaque evenement porte site=acesoirr.
 export const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || 'phc_nMUPNneGqwbXCj32nVmxKdCgnq6ipmEEXeeHhhntkg9j';
 export const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com';
+
+// Ce qui reste a remplir apres l'inscription. etape = numero dans /espace/annonce?etape=N.
+export const ETAPE = { metier: 1, lieu: 2, prix: 3, titre: 4, photo: 5, bio: 6, prestation: 7, videos: 8 } as const;
+export function aCompleter(a: Record<string, any>) {
+  const l: { label: string; etape: number }[] = [];
+  if (!a.bio?.trim()) l.push({ label: 'À propos de vous', etape: ETAPE.bio });
+  if (!a.methode?.trim() || !a.delai_livraison) l.push({ label: 'Votre prestation et votre délai', etape: ETAPE.prestation });
+  if (!a.videos?.length) l.push({ label: 'Vos vidéos', etape: ETAPE.videos });
+  if (!a.secteurs?.length) l.push({ label: 'Vos secteurs', etape: ETAPE.metier });
+  if (!a.premier_echange_offert && !a.packs?.length) l.push({ label: 'Packs et 1er échange offert', etape: ETAPE.prix });
+  return l;
+}
