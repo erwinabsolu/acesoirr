@@ -131,7 +131,7 @@ button { font-family: inherit; }
 
 /* Bloc devenir communicant */
 .bloc-devenir { position: relative; border-radius: 40px; overflow: hidden; min-height: 620px; background: linear-gradient(135deg, var(--red-soft), #ffd6dc); }
-.bloc-devenir img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bloc-devenir img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .bloc-devenir .carte-texte { position: absolute; right: 48px; bottom: 48px; max-width: 500px; background: #ffd9de; border-radius: 40px; padding: 40px; display: grid; gap: 20px; }
 .bloc-devenir .carte-texte h2 { font-size: clamp(32px, 4vw, 52px); }
 .bloc-devenir .carte-texte p { font-size: 19px; font-weight: 600; }
@@ -576,4 +576,23 @@ h1, h2, h3 { line-height: 1.15; }
 @media (max-width: 560px) {
   .encarts { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--s3)); padding: 0 var(--s3) 8px; }
   .encart { flex: 0 0 80%; scroll-snap-align: start; }
+}
+
+/* Comment ca marche : encarts 01 02 03 */
+.encarts-etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); align-items: stretch; }
+.encart-etape { background: var(--red-soft); border-radius: 40px; padding: var(--s6) var(--s5) var(--s5); display: grid; gap: var(--s2); }
+.encart-etape-num { color: var(--red); opacity: 0.55; font-size: clamp(64px, 9vw, 96px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.encart-etape h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.1; }
+.encart-etape p { font-size: 18px; line-height: 1.7; }
+.encart-etape img { width: 100%; height: auto; border-radius: 28px; margin-top: var(--s3); }
+@media (max-width: 960px) { .encarts-etapes { grid-template-columns: 1fr; } }
+
+/* Bloc devenir communicant, format mobile : photo en haut, carte dessous */
+@media (max-width: 760px) {
+  .bloc-devenir { border-radius: 40px; background: none; }
+  .bloc-devenir img { height: 420px; object-position: center 30%; border-radius: 40px 40px 0 0; }
+  .bloc-devenir .carte-texte { border-radius: 40px; margin-top: -48px; position: relative; right: auto; bottom: auto; padding: var(--s5) var(--s4); }
+  .bloc-devenir .carte-texte h2 { font-size: 34px; line-height: 1.15; }
+  .bloc-devenir .carte-texte p { font-size: 19px; }
+  .bloc-devenir .carte-texte .btn { width: 100%; justify-content: center; }
 }

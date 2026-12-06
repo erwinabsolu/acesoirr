@@ -18,7 +18,6 @@ export default async function Accueil() {
   ]);
   const annonces = (data ?? []) as AnnonceCarte[];
   const notes = await notesPour(supabase, annonces.map((a) => a.id));
-  const photoDevenir = annonces.find((a) => a.photo_url)?.photo_url;
   const total = count ?? annonces.length;
 
   return (
@@ -51,6 +50,23 @@ export default async function Accueil() {
 
       <SectionVerbatims />
 
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap encarts-etapes">
+          {[
+            ['01', 'Choisissez', 'Parcourez les profils sans créer de compte. Comparez le prix, les avis et les réalisations, sur place ou à distance.', '/etape-choisissez.webp'],
+            ['02', 'Échangez', 'Expliquez votre besoin : vos vidéos déjà tournées, votre métier, vos délais. Le communicant accepte et vous travaillez en direct.', '/etape-echangez.webp'],
+            ['03', 'Publiez', 'Vos vidéos sortent enfin du téléphone. Le Pass entreprise vous ouvre tous les communicants, dans tous les métiers, pendant 1 mois.', null],
+          ].map(([n, t, d, img]) => (
+            <div key={n} className="encart-etape">
+              <span className="encart-etape-num">{n}</span>
+              <h2>{t}</h2>
+              <p>{d}</p>
+              {img && <img src={img} alt="" loading="lazy" />}
+            </div>
+          ))}
+        </div>
+      </section>
+
       {annonces.length > 0 && (
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
@@ -72,7 +88,7 @@ export default async function Accueil() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="bloc-devenir">
-            {photoDevenir && <img src={photoDevenir} alt="" />}
+            <img src="/devenir-communicant.webp" alt="Communicant en tournage chez une entreprise" />
             <div className="carte-texte">
               <h2>Vous aussi, devenez communicant acesoirr</h2>
               <p>Vous filmez, montez ou gérez des réseaux ? Des entreprises ont des vidéos qui attendent quelqu&apos;un comme vous.</p>
