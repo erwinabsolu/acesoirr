@@ -730,3 +730,6 @@ h1, h2, h3 { line-height: 1.15; }
   .barre .btn svg { display: block; }
   .barre .btn-texte { display: none; }
 }
+/* Espace entre le hero et le premier bloc, comme Superprof */
+.section-apres-hero { padding-top: 72px; }
+@media (max-width: 720px) { .section-apres-hero { padding-top: 56px; } }

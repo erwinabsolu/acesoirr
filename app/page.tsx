@@ -55,7 +55,7 @@ export default async function Accueil() {
       </section>
 
       {annonces.length > 0 && (
-        <section className="section" style={{ paddingTop: 0 }}>
+        <section className="section section-apres-hero">
           <div className="wrap">
             <h2 className="section-titre">
               {total} profil{total > 1 ? 's' : ''} disponible{total > 1 ? 's' : ''}
