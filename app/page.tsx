@@ -4,6 +4,7 @@ import { ICONES_METIERS, IconeEtoile } from '@/components/Icones';
 import { METIERS, metierLabel } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { BarreFlottante } from '@/components/BarreFlottante';
+import { SectionVerbatims } from '@/components/Verbatims';
 import { createClient } from '@/lib/supabase/server';
 import { VILLES_BELGIQUE, VILLES_FRANCE } from '@/lib/villes';
 
@@ -48,8 +49,10 @@ export default async function Accueil() {
         </nav>
       </section>
 
+      <SectionVerbatims />
+
       {annonces.length > 0 && (
-        <section className="section">
+        <section className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <h2 className="section-titre">
               {total} communicant{total > 1 ? 's' : ''} prêt{total > 1 ? 's' : ''} à faire vos vidéos
@@ -66,7 +69,7 @@ export default async function Accueil() {
         </section>
       )}
 
-      <section className="section" style={{ paddingTop: annonces.length ? 0 : 72 }}>
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="bloc-devenir">
             {photoDevenir && <img src={photoDevenir} alt="" />}

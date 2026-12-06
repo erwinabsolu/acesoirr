@@ -5,6 +5,7 @@ import { CarteProf, chargerCommunicant } from '@/components/CarteProf';
 import { IconeCoeur, IconeRetour } from '@/components/Icones';
 import { PassPaiement } from '@/components/PassPaiement';
 import { PASS } from '@/lib/constantes';
+import { Encart, VERBATIMS } from '@/components/Verbatims';
 import { getSessionProfile } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -52,6 +53,7 @@ export default async function PagePass({ params }: { params: Promise<{ slug: str
               <span>Accès illimité à tous les communicants, dans tous les métiers.</span>
             </div>
           </div>
+          <Encart v={VERBATIMS[0]} />
           <Suspense>
             <PassPaiement slug={slug} prenom={r.a.prenom} />
           </Suspense>

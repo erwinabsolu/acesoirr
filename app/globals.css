@@ -562,3 +562,18 @@ h1, h2, h3 { line-height: 1.15; }
 .temoignage blockquote { font-size: 22px; font-weight: 700; font-style: italic; border-left: 4px solid var(--red); padding-left: var(--s2); }
 .temoignage .besoin { background: rgba(255, 255, 255, 0.08); border-radius: var(--s2); padding: 12px var(--s2); font-size: var(--t-legende); }
 @media (max-width: 900px) { .villes .pays-titre[aria-hidden="true"] { display: none; } }
+
+/* Encarts verbatims (manque à gagner) */
+.section-verbatims { padding: 56px 0; }
+.encarts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.encart { margin: 0; background: var(--red-soft); border-radius: 24px; padding: 24px; display: grid; gap: 8px; align-content: start; }
+.encart-chiffre { color: var(--red); font-size: clamp(28px, 2.3vw, 34px); white-space: nowrap; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.encart-contexte { font-weight: 700; font-size: 16px; }
+.encart blockquote { margin: 0; font-size: 15px; line-height: 1.5; font-style: italic; }
+.encart figcaption { font-size: 13px; color: var(--muted, #6b625d); margin-top: 4px; }
+.tunnel-droite .encart { margin: 8px 0 16px; }
+@media (max-width: 960px) { .encarts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .encarts { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--s3)); padding: 0 var(--s3) 8px; }
+  .encart { flex: 0 0 80%; scroll-snap-align: start; }
+}
