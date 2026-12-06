@@ -58,7 +58,7 @@ export function CarteCommunicant({ a, note, href }: { a: AnnonceCarte; note?: No
       </div>
       <div className="prix">
         {prixAffiche(a.tarif_min, a.metiers)}
-        {a.premier_echange_offert && <span className="offert"> · 1er échange offert</span>}
+        {a.premier_echange_offert && <span className="offert"> · 1er appel offert</span>}
       </div>
     </Link>
   );
