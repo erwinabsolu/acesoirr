@@ -55,13 +55,13 @@ export default async function Accueil() {
           {[
             ['01', 'Choisissez', 'Parcourez les profils sans créer de compte. Comparez le prix, les avis et les réalisations, sur place ou à distance.', '/etape-choisissez.webp'],
             ['02', 'Échangez', 'Expliquez votre besoin : vos vidéos déjà tournées, votre métier, vos délais. Le communicant accepte et vous travaillez en direct.', '/etape-echangez.webp'],
-            ['03', 'Publiez', 'Vos vidéos sortent enfin du téléphone. Le Pass entreprise vous ouvre tous les communicants, dans tous les métiers, pendant 1 mois.', null],
+            ['03', 'Publiez', 'Vos vidéos sortent enfin du téléphone. Le Pass entreprise vous ouvre tous les communicants, dans tous les métiers, pendant 1 mois.', '/etape-publiez.webp'],
           ].map(([n, t, d, img]) => (
             <div key={n} className="encart-etape">
               <span className="encart-etape-num">{n}</span>
               <h2>{t}</h2>
               <p>{d}</p>
-              {img && <img src={img} alt="" loading="lazy" />}
+              <img src={img} alt="" loading="lazy" />
             </div>
           ))}
         </div>
