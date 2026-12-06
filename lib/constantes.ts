@@ -108,7 +108,9 @@ export function aCompleter(a: Record<string, any>) {
   if (!a.methode?.trim() || !a.delai_livraison) l.push({ label: 'Votre prestation', etape: ETAPE.prestation });
   if (!a.videos?.length) l.push({ label: 'Vos vidéos', etape: ETAPE.videos });
   if (!a.secteurs?.length) l.push({ label: 'Vos secteurs', etape: ETAPE.metier });
-  if (!a.premier_echange_offert && !a.packs?.length) l.push({ label: 'Packs et 1er échange offert', etape: ETAPE.prix });
+  const cm = a.metiers?.[0] === 'community-manager';
+  if (!a.premier_echange_offert && (cm || !a.packs?.length))
+    l.push({ label: cm ? '1er échange offert' : 'Packs et 1er échange offert', etape: ETAPE.prix });
   return l;
 }
 

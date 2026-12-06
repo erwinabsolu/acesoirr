@@ -119,6 +119,8 @@ export function AnnonceWizard({
     liste.includes(v) ? liste.filter((x) => x !== v) : [...liste, v];
   const unite = uniteTarif(a.metiers);
   const tm = texteMetier(a.metiers[0]);
+  // Packs de videos pour monteur et videaste ; un CM est au mois.
+  const parVideo = a.metiers[0] !== "community-manager";
   const chiffres = (v: string) => v.replace(/[^\d]/g, "");
 
   function verifier(i: number): string {
@@ -199,7 +201,7 @@ export function AnnonceWizard({
         a.a_distance && a.tarif_distance
           ? Math.round(Number(a.tarif_distance))
           : null,
-      packs: a.packs
+      packs: (parVideo ? a.packs : [])
         .filter((p) => Number(p.quantite) > 1 && Number(p.prix) > 0)
         .map((p) => ({
           quantite: Math.round(Number(p.quantite)),
@@ -233,13 +235,11 @@ export function AnnonceWizard({
           ? u.replace(/^https?:\/\//i, "https://")
           : `https://${u}`,
       );
-    await supabase
-      .from("annonces_liens")
-      .upsert({
-        communicant_id: userId,
-        liens,
-        updated_at: new Date().toISOString(),
-      });
+    await supabase.from("annonces_liens").upsert({
+      communicant_id: userId,
+      liens,
+      updated_at: new Date().toISOString(),
+    });
     setOccupe(false);
     suivre(existante ? "annonce_modifiee" : "annonce_publiee", {
       metiers: a.metiers,
@@ -352,9 +352,7 @@ export function AnnonceWizard({
                 value={a.methode}
                 onChange={(e) => maj({ methode: e.target.value })}
               />
-              <span className="aide">
-                {tm.prestation}
-              </span>
+              <span className="aide">{tm.prestation}</span>
             </div>
             <div className="field">
               <span className="label">{tm.rythmeLabel}</span>
@@ -460,71 +458,76 @@ export function AnnonceWizard({
                     </span>
                   </div>
                 )}
-                <div className="field">
-                  <span className="label">Vos packs (facultatif)</span>
-                  <span className="aide">
-                    Un prix pour plusieurs {uniteAuPluriel(unite, 2)} d&apos;un
-                    coup. Exemple : 5 {uniteAuPluriel(unite, 5)} pour 135 €.
-                  </span>
-                  {a.packs.map((p, i) => (
-                    <div key={i} className="pack-ligne">
-                      <input
-                        className="input"
-                        inputMode="numeric"
-                        placeholder="Quantité"
-                        aria-label="Quantité"
-                        value={p.quantite}
-                        onChange={(e) =>
-                          maj({
-                            packs: a.packs.map((x, j) =>
-                              j === i
-                                ? { ...x, quantite: chiffres(e.target.value) }
-                                : x,
-                            ),
-                          })
-                        }
-                      />
-                      <span>{uniteAuPluriel(unite, 2)} pour</span>
-                      <input
-                        className="input"
-                        inputMode="numeric"
-                        placeholder="Prix €"
-                        aria-label="Prix du pack"
-                        value={p.prix}
-                        onChange={(e) =>
-                          maj({
-                            packs: a.packs.map((x, j) =>
-                              j === i
-                                ? { ...x, prix: chiffres(e.target.value) }
-                                : x,
-                            ),
-                          })
-                        }
-                      />
+                {parVideo && (
+                  <div className="field">
+                    <span className="label">Vos packs (facultatif)</span>
+                    <span className="aide">
+                      Un prix pour plusieurs {uniteAuPluriel(unite, 2)}{" "}
+                      d&apos;un coup. Exemple : 5 {uniteAuPluriel(unite, 5)}{" "}
+                      pour 135 €.
+                    </span>
+                    {a.packs.map((p, i) => (
+                      <div key={i} className="pack-ligne">
+                        <input
+                          className="input"
+                          inputMode="numeric"
+                          placeholder="Quantité"
+                          aria-label="Quantité"
+                          value={p.quantite}
+                          onChange={(e) =>
+                            maj({
+                              packs: a.packs.map((x, j) =>
+                                j === i
+                                  ? { ...x, quantite: chiffres(e.target.value) }
+                                  : x,
+                              ),
+                            })
+                          }
+                        />
+                        <span>{uniteAuPluriel(unite, 2)} pour</span>
+                        <input
+                          className="input"
+                          inputMode="numeric"
+                          placeholder="Prix €"
+                          aria-label="Prix du pack"
+                          value={p.prix}
+                          onChange={(e) =>
+                            maj({
+                              packs: a.packs.map((x, j) =>
+                                j === i
+                                  ? { ...x, prix: chiffres(e.target.value) }
+                                  : x,
+                              ),
+                            })
+                          }
+                        />
+                        <button
+                          type="button"
+                          className="btn btn-ghost"
+                          onClick={() =>
+                            maj({ packs: a.packs.filter((_, j) => j !== i) })
+                          }
+                          aria-label="Retirer ce pack"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                    {a.packs.length < 3 && (
                       <button
                         type="button"
                         className="btn btn-ghost"
                         onClick={() =>
-                          maj({ packs: a.packs.filter((_, j) => j !== i) })
+                          maj({
+                            packs: [...a.packs, { quantite: "", prix: "" }],
+                          })
                         }
-                        aria-label="Retirer ce pack"
                       >
-                        ✕
+                        Ajouter un pack
                       </button>
-                    </div>
-                  ))}
-                  {a.packs.length < 3 && (
-                    <button
-                      type="button"
-                      className="btn btn-ghost"
-                      onClick={() =>
-                        maj({ packs: [...a.packs, { quantite: "", prix: "" }] })
-                      }
-                    >
-                      Ajouter un pack
-                    </button>
-                  )}
-                </div>
+                    )}
+                  </div>
+                )}
                 <label className="check">
                   <input
                     type="checkbox"

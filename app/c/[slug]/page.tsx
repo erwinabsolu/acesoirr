@@ -73,7 +73,7 @@ export default async function Profil({ params }: { params: P }) {
   const { a, avis, reponseH, entreprises, connecte, estProprio, autres, notesAutres } = r;
   const metier: string = a.metiers?.[0] ?? '';
   const unite = uniteTarif(a.metiers);
-  const packs = (a.packs ?? []) as Pack[];
+  const packs = metier === 'community-manager' ? [] : ((a.packs ?? []) as Pack[]);
   const videos = (a.videos ?? []) as string[];
   const langues = (a.langues ?? []) as string[];
   const moyenne = avis.length ? Math.round((avis.reduce((s, x) => s + x.note, 0) / avis.length) * 10) / 10 : null;
