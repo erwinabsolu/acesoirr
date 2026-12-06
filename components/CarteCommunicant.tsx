@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { texteMetier } from '@/lib/constantes';
 import { IconeEtoile } from '@/components/Icones';
 import { metierLabel, prixAffiche } from '@/lib/constantes';
 
@@ -58,7 +59,7 @@ export function CarteCommunicant({ a, note, href }: { a: AnnonceCarte; note?: No
       </div>
       <div className="prix">
         {prixAffiche(a.tarif_min, a.metiers)}
-        {a.premier_echange_offert && <span className="offert"> · 1er appel offert</span>}
+        {a.premier_echange_offert && <span className="offert"> · {texteMetier(a.metiers?.[0]).offre}</span>}
       </div>
     </Link>
   );

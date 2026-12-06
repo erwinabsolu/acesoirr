@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { texteMetier } from '@/lib/constantes';
 import { notFound, redirect } from 'next/navigation';
 import { Suspense } from 'react';
 import { CarteProf, chargerCommunicant } from '@/components/CarteProf';
@@ -28,7 +29,7 @@ export default async function PagePass({ params }: { params: Promise<{ slug: str
           <CarteProf prenom={r.a.prenom} photo={r.a.photo_url} tarif={r.a.tarif_min} metiers={r.a.metiers} note={r.note} nbAvis={r.nbAvis} offert={false} prix={false} />
           {r.a.premier_echange_offert && (
             <p className="sous-carte">
-              <IconeCoeur size={22} /> {r.a.prenom} offre le 1er appel pour comprendre votre besoin
+              <IconeCoeur size={22} /> {texteMetier(r.a.metiers?.[0]).offre} par {r.a.prenom}
             </p>
           )}
         </div>

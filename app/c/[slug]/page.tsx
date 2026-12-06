@@ -112,7 +112,7 @@ export default async function Profil({ params }: { params: P }) {
         </div>
         {a.premier_echange_offert && (
           <span className="badge-offert">
-            <IconeCadeau size={22} /> 1<sup>er</sup> appel offert
+            <IconeCadeau size={22} /> {texteMetier(metier).offre}
           </span>
         )}
       </div>
@@ -286,8 +286,8 @@ export default async function Profil({ params }: { params: P }) {
           )}
           {a.premier_echange_offert && (
             <div>
-              <strong>1er appel offert</strong>
-              <p>{a.premier_echange_duree ?? 'Oui'}</p>
+              <strong>{texteMetier(metier).offre}</strong>
+              {texteMetier(metier).offreDuree && a.premier_echange_duree && <p>{a.premier_echange_duree}</p>}
             </div>
           )}
           {a.a_distance && (
@@ -344,7 +344,7 @@ export default async function Profil({ params }: { params: P }) {
                       {x.premier_echange_offert && (
                         <span className="rouge">
                           {' '}
-                          • 1<sup>er</sup> appel offert
+                          • {texteMetier(x.metiers?.[0]).offre}
                         </span>
                       )}
                     </p>
@@ -380,7 +380,7 @@ export default async function Profil({ params }: { params: P }) {
               {a.premier_echange_offert && (
                 <span className="rouge">
                   {' '}
-                  1<sup>er</sup> appel offert
+                  {texteMetier(metier).offre}
                 </span>
               )}
             </div>

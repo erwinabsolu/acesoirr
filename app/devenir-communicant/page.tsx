@@ -56,7 +56,7 @@ const FAQ = [
 
 const ETAPES = [
   ['01', 'Créez votre annonce', 'Votre métier, votre prix, une vraie photo et quelques réalisations. Dix minutes, et elle est en ligne.'],
-  ['02', 'Posez vos règles', 'Sur place ou à distance, votre prix, premier appel offert ou pas. C’est vous qui voyez.'],
+  ['02', 'Posez vos règles', 'Sur place ou à distance, votre prix, premier montage, première vidéo ou premier échange offert ou pas. C’est vous qui voyez.'],
   ['03', 'Acceptez ou refusez', 'Une entreprise vous écrit avec son projet. Ça vous va, vous acceptez : vous avez son numéro et vous travaillez en direct.'],
 ];
 

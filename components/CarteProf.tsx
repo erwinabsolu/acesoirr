@@ -1,3 +1,4 @@
+import { texteMetier } from '@/lib/constantes';
 import { IconeEtoile } from '@/components/Icones';
 import { prixAffiche } from '@/lib/constantes';
 
@@ -41,7 +42,7 @@ export function CarteProf({
       ) : (
         <span className="muted">Nouveau sur acesoirr</span>
       )}
-      {offert && <span className="offert">1er appel offert</span>}
+      {offert && <span className="offert">{texteMetier(metiers?.[0]).offre}</span>}
     </div>
   );
 }

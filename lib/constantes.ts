@@ -109,25 +109,34 @@ export function aCompleter(a: Record<string, any>) {
   if (!a.secteurs?.length) l.push({ label: 'Vos secteurs', etape: ETAPE.metier });
   const cm = a.metiers?.[0] === 'community-manager';
   if (!a.premier_echange_offert && (cm || !a.packs?.length))
-    l.push({ label: cm ? '1er appel offert' : 'Packs et 1er appel offert', etape: ETAPE.prix });
+    l.push({ label: cm ? texteMetier(a.metiers?.[0]).offre : `Packs et ${texteMetier(a.metiers?.[0]).offre}`, etape: ETAPE.prix });
   return l;
 }
 
 // Textes qui changent selon le metier (un CM ne "livre" pas une video, il fait vivre un compte).
-type TexteMetier = { titre: string; prestation: string; rythmeLabel: string; rythmes: string[]; pill: (v: string) => string };
+type TexteMetier = { offre: string; caseOffre: string; offreDuree: boolean; titre: string; prestation: string; rythmeLabel: string; rythmes: string[]; pill: (v: string) => string };
 const VIDEO = { rythmeLabel: 'Délai de livraison', rythmes: ['24 h', '48 h', '3 jours', '1 semaine'], pill: (v: string) => `Livré en ${v}` };
 export const TEXTES_METIER: Record<string, TexteMetier> = {
   monteur: {
     ...VIDEO,
+    offre: '1er montage offert',
+    caseOffre: "J'offre le premier montage",
+    offreDuree: false,
     titre: '« Je monte les vidéos de votre téléphone en Reels prêts à publier »',
     prestation: "Comment ça se passe : ce que l'entreprise vous envoie (vidéos brutes, logo), ce que vous livrez, combien de retouches.",
   },
   videaste: {
     ...VIDEO,
+    offre: '1re vidéo offerte',
+    caseOffre: "J'offre la première vidéo",
+    offreDuree: false,
     titre: '« Je viens filmer votre activité et je vous livre des vidéos prêtes à publier »',
     prestation: 'Comment ça se passe : le tournage sur place, sa durée, ce que vous livrez, combien de retouches.',
   },
   'community-manager': {
+    offre: '1er échange offert',
+    caseOffre: "J'offre le premier échange",
+    offreDuree: true,
     titre: '« Je fais vivre votre compte Instagram pendant que vous travaillez »',
     prestation:
       "Comment vous gérez le compte : ce que l'entreprise vous envoie, ce que vous publiez, qui valide avant publication, si vous répondez aux commentaires, le bilan chaque mois.",
@@ -136,4 +145,6 @@ export const TEXTES_METIER: Record<string, TexteMetier> = {
     pill: (v: string) => v,
   },
 };
-export const texteMetier = (m?: string) => TEXTES_METIER[m ?? ''] ?? TEXTES_METIER.monteur;
+export function texteMetier(m?: string) {
+  return TEXTES_METIER[m ?? ''] ?? TEXTES_METIER.monteur;
+}

@@ -207,7 +207,7 @@ export function AnnonceWizard({
           prix: Math.round(Number(p.prix)),
         })),
       premier_echange_offert: a.premier_echange_offert,
-      premier_echange_duree: a.premier_echange_offert
+      premier_echange_duree: a.premier_echange_offert && tm.offreDuree
         ? a.premier_echange_duree
         : null,
       precisions: a.precisions.trim() || null,
@@ -535,9 +535,9 @@ export function AnnonceWizard({
                       maj({ premier_echange_offert: e.target.checked })
                     }
                   />{" "}
-                  J&apos;offre un premier appel pour comprendre le besoin de l&apos;entreprise
+                  {tm.caseOffre}
                 </label>
-                {a.premier_echange_offert && (
+                {a.premier_echange_offert && tm.offreDuree && (
                   <div className="chips">
                     {DUREES_ECHANGE.map((d) => (
                       <button
