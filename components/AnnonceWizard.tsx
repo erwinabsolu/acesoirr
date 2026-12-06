@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { METIERS, SECTEURS, metierLabel, slugify } from '@/lib/constantes';
+import { suivre } from '@/components/Analytics';
 import { createClient } from '@/lib/supabase/client';
 import { PhotoUpload } from '@/components/PhotoUpload';
 
@@ -113,6 +114,7 @@ export function AnnonceWizard({
     const { error } = await supabase.from('annonces').upsert(ligne, { onConflict: 'communicant_id' });
     setOccupe(false);
     if (error) return setErreur("La publication n'a pas marché. Réessayez.");
+    suivre(existante ? 'annonce_modifiee' : 'annonce_publiee', { metiers: a.metiers, ville: a.ville || null, a_distance: a.a_distance });
     router.push(`/c/${slug}`);
     router.refresh();
   }

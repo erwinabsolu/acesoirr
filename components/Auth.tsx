@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
+import { suivre } from '@/components/Analytics';
 import { createClient } from '@/lib/supabase/client';
 
 function suivant(sp: URLSearchParams, defaut: string) {
@@ -48,6 +49,7 @@ export function Inscription() {
       if (error.code === 'weak_password') return setErreur('Mot de passe trop faible : 8 caractères minimum, avec des lettres et des chiffres.');
       return setErreur("L'inscription n'a pas marché. Réessayez.");
     }
+    suivre('inscription', { role, origine: 'page_inscription' });
     if (data.session) {
       router.push(next);
       router.refresh();

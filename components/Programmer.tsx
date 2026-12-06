@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { IconeFleche } from '@/components/Icones';
+import { suivre } from '@/components/Analytics';
 import { contientCoordonnees } from '@/lib/coordonnees';
 
 export function Programmer({ slug, messageInitial, ville: v0, telephone: t0 }: { slug: string; messageInitial: string; ville: string; telephone: string }) {
@@ -32,6 +33,7 @@ export function Programmer({ slug, messageInitial, ville: v0, telephone: t0 }: {
     const brouillon = { message: message.trim(), ville: ville.trim(), telephone: telephone.trim() };
     localStorage.setItem(cle, JSON.stringify(brouillon));
     setOccupe(true);
+    suivre('message_valide', { communicant: slug });
     const r = await fetch('/api/demandes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, ...brouillon }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.id) {

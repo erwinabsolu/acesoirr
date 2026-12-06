@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { IconeCadenas } from '@/components/Icones';
+import { suivre } from '@/components/Analytics';
 import { PASS } from '@/lib/constantes';
 
 export function PassPaiement({ slug, prenom }: { slug: string; prenom: string }) {
@@ -50,6 +51,7 @@ export function PassPaiement({ slug, prenom }: { slug: string; prenom: string })
   }, [sp]);
 
   async function payer() {
+    suivre('paiement_lance', { communicant: slug });
     setErreur('');
     setEtat('redirection');
     const r = await fetch('/api/stripe/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ next: chemin }) });

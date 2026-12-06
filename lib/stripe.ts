@@ -1,6 +1,7 @@
 import 'server-only';
 import Stripe from 'stripe';
 import { PASS } from '@/lib/constantes';
+import { suivreServeur } from '@/lib/posthog-server';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 export function getStripe() {
@@ -126,9 +127,11 @@ export async function demarrerPassSiBesoin(entrepriseId: string): Promise<{ ok: 
     );
     if (!['active', 'trialing'].includes(sub.status)) return { ok: false, raison: 'paiement' };
     await synchroniserPass(p.id, p.stripe_customer_id);
+    await suivreServeur(p.id, 'pass_preleve', { montant: 79, devise: 'EUR', $set: { pass: 'actif' } });
     return { ok: true };
   } catch (e) {
     console.error('pass', e);
+    await suivreServeur(p.id, 'prelevement_echoue', { montant: 79 });
     return { ok: false, raison: 'paiement' };
   }
 }

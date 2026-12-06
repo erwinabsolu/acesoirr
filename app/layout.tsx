@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@/components/Analytics';
 import { EnTete, Pied } from '@/components/EnTete';
 import { getSessionProfile } from '@/lib/supabase/server';
 import './globals.css';
@@ -21,6 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body>
+        <Analytics userId={user?.id ?? null} role={profile?.role ?? null} />
         <EnTete connecte={!!user} role={profile?.role ?? null} />
         {children}
         <Pied />

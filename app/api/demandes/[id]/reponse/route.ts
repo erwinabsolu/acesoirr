@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { envoyerEmail } from '@/lib/email';
+import { suivreServeur } from '@/lib/posthog-server';
 import { siteUrl } from '@/lib/site';
 import { demarrerPassSiBesoin } from '@/lib/stripe';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -47,6 +48,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const { error } = await supabase.from('demandes').update({ statut }).eq('id', id).eq('communicant_id', user.id).eq('statut', 'envoyee');
   if (error) return NextResponse.json({ erreur: 'Impossible de répondre à cette demande.' }, { status: 400 });
 
+  await suivreServeur(user.id, statut === 'acceptee' ? 'demande_acceptee' : 'demande_refusee', { demande: id, entreprise: avant.entreprise_id });
   await envoyerEmail(
     ent?.email,
     statut === 'acceptee' ? `${annonce?.prenom} a accepté votre demande` : `${annonce?.prenom} n'est pas disponible`,

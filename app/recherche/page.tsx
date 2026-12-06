@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SuivreAffichage } from '@/components/Analytics';
 import { BarreFlottante } from '@/components/BarreFlottante';
 import { CarteCommunicant, CHAMPS_CARTE, type AnnonceCarte } from '@/components/CarteCommunicant';
 import { IconeEtoile } from '@/components/Icones';
@@ -208,6 +209,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
           </div>
         )}
       </div>
+      <SuivreAffichage evenement="recherche" proprietes={{ metier: metier || null, ville: ville || null, texte: q || null, resultats: n }} />
       <BarreFlottante metier={metier || ''} toujours />
     </main>
   );

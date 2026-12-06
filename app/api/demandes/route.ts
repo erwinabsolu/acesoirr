@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { contientCoordonnees } from '@/lib/coordonnees';
 import { envoyerEmail } from '@/lib/email';
+import { suivreServeur } from '@/lib/posthog-server';
 import { siteUrl } from '@/lib/site';
 import { synchroniserPass } from '@/lib/stripe';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -66,5 +67,6 @@ export async function POST(req: Request) {
     );
   } catch {}
 
+  await suivreServeur(user.id, 'demande_envoyee', { communicant: String(b.slug || ''), pass_actif: passActif });
   return NextResponse.json({ id: d.id });
 }

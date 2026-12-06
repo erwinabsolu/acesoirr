@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { IconeEtoile, IconeMessage, IconePartage } from '@/components/Icones';
+import { suivre } from '@/components/Analytics';
 import { createClient } from '@/lib/supabase/client';
 
 type Props = {
@@ -32,7 +33,11 @@ export function BoutonContacter({ slug, prenom, photo, note, connecte, className
       <button
         type="button"
         className={className ?? 'btn btn-big btn-block'}
-        onClick={() => (connecte ? router.push(cible) : setOuvert(true))}
+        onClick={() => {
+          suivre('contact_clique', { communicant: slug, connecte });
+          if (connecte) router.push(cible);
+          else setOuvert(true);
+        }}
       >
         <IconeMessage size={24} /> Contacter
       </button>
@@ -112,6 +117,7 @@ function FenetreInscription({
       setEtape('connexion');
       return setErreur('Un compte existe déjà avec cet email : connectez-vous.');
     }
+    suivre('inscription', { role: 'entreprise', origine: 'fenetre_contact' });
     if (data.session) {
       router.push(cible);
       router.refresh();

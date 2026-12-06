@@ -69,3 +69,7 @@ export function slugify(s: string) {
     .replace(/^-+|-+$/g, '')
     .slice(0, 60);
 }
+
+// PostHog (cle de projet publique, sans risque cote navigateur). Projet partage : chaque evenement porte site=acesoirr.
+export const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || 'phc_nMUPNneGqwbXCj32nVmxKdCgnq6ipmEEXeeHhhntkg9j';
+export const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com';
