@@ -3,13 +3,13 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-  DELAIS_LIVRAISON,
   DUREES_ECHANGE,
   LANGUES,
   METIERS,
   SECTEURS,
   metierLabel,
   slugify,
+  texteMetier,
   uniteAuPluriel,
   uniteTarif,
   type Pack,
@@ -118,6 +118,7 @@ export function AnnonceWizard({
   const bascule = (liste: string[], v: string) =>
     liste.includes(v) ? liste.filter((x) => x !== v) : [...liste, v];
   const unite = uniteTarif(a.metiers);
+  const tm = texteMetier(a.metiers[0]);
   const chiffres = (v: string) => v.replace(/[^\d]/g, "");
 
   function verifier(i: number): string {
@@ -307,9 +308,9 @@ export function AnnonceWizard({
 
         {etape === 3 && (
           <div className="field">
-            <label htmlFor="titre">Le titre de votre annonce</label>
             <textarea
               id="titre"
+              aria-label="Le titre de votre annonce"
               className="textarea"
               style={{ minHeight: 100 }}
               value={a.titre}
@@ -317,17 +318,17 @@ export function AnnonceWizard({
               onChange={(e) => maj({ titre: e.target.value })}
             />
             <span className="aide">
-              {a.titre.trim().length}/40 caractères minimum. Exemple : « Je
-              monte les vidéos de votre téléphone en Reels prêts à publier ».
+              {a.titre.trim().length}/40 caractères minimum. Exemple :{" "}
+              {tm.titre}
             </span>
           </div>
         )}
 
         {etape === 5 && (
           <div className="field">
-            <label htmlFor="bio">À propos de vous</label>
             <textarea
               id="bio"
+              aria-label="À propos de vous"
               className="textarea"
               style={{ minHeight: 200 }}
               value={a.bio}
@@ -343,24 +344,22 @@ export function AnnonceWizard({
         {etape === 6 && (
           <>
             <div className="field">
-              <label htmlFor="methode">À propos de votre prestation</label>
               <textarea
                 id="methode"
+                aria-label="À propos de votre prestation"
                 className="textarea"
                 style={{ minHeight: 200 }}
                 value={a.methode}
                 onChange={(e) => maj({ methode: e.target.value })}
               />
               <span className="aide">
-                Comment ça se passe, du premier échange à la vidéo publiée : ce
-                que l&apos;entreprise vous envoie, ce que vous livrez, combien
-                de retouches.
+                {tm.prestation}
               </span>
             </div>
             <div className="field">
-              <span className="label">Délai de livraison</span>
+              <span className="label">{tm.rythmeLabel}</span>
               <div className="chips">
-                {DELAIS_LIVRAISON.map((d) => (
+                {tm.rythmes.map((d) => (
                   <button
                     key={d}
                     type="button"
@@ -650,42 +649,59 @@ export function AnnonceWizard({
         )}
 
         {erreur && <p className="erreur">{erreur}</p>}
-        <div style={{ display: "flex", gap: 10 }}>
-          {etape > 0 && (
+        {complet ? (
+          <div className="stack" style={{ gap: 10 }}>
+            <div style={{ display: "flex", gap: 10 }}>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                style={{ flex: 1 }}
+                onClick={() => setEtape(etape - 1)}
+                disabled={etape === 0}
+              >
+                Retour
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                style={{ flex: 1 }}
+                onClick={suivant}
+                disabled={etape === nb - 1}
+              >
+                Suivant
+              </button>
+            </div>
             <button
               type="button"
-              className="btn btn-ghost"
-              onClick={() => setEtape(etape - 1)}
-            >
-              Retour
-            </button>
-          )}
-          {complet && etape < nb - 1 && (
-            <button type="button" className="btn btn-ghost" onClick={suivant}>
-              Suivant
-            </button>
-          )}
-          {complet || etape === nb - 1 ? (
-            <button
-              type="button"
-              className="btn btn-big"
-              style={{ flex: 1 }}
+              className="btn btn-big btn-block"
               onClick={publier}
               disabled={occupe}
             >
-              {complet ? "Enregistrer" : "Publier mon annonce"}
+              Enregistrer
             </button>
-          ) : (
+          </div>
+        ) : (
+          <div style={{ display: "flex", gap: 10 }}>
+            {etape > 0 && (
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => setEtape(etape - 1)}
+              >
+                Retour
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-big"
               style={{ flex: 1 }}
-              onClick={suivant}
+              onClick={etape === nb - 1 ? publier : suivant}
+              disabled={occupe}
             >
-              Continuer
+              {etape === nb - 1 ? "Publier mon annonce" : "Continuer"}
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

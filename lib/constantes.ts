@@ -105,9 +105,34 @@ export const ETAPE = { metier: 1, lieu: 2, prix: 3, titre: 4, photo: 5, bio: 6, 
 export function aCompleter(a: Record<string, any>) {
   const l: { label: string; etape: number }[] = [];
   if (!a.bio?.trim()) l.push({ label: 'À propos de vous', etape: ETAPE.bio });
-  if (!a.methode?.trim() || !a.delai_livraison) l.push({ label: 'Votre prestation et votre délai', etape: ETAPE.prestation });
+  if (!a.methode?.trim() || !a.delai_livraison) l.push({ label: 'Votre prestation', etape: ETAPE.prestation });
   if (!a.videos?.length) l.push({ label: 'Vos vidéos', etape: ETAPE.videos });
   if (!a.secteurs?.length) l.push({ label: 'Vos secteurs', etape: ETAPE.metier });
   if (!a.premier_echange_offert && !a.packs?.length) l.push({ label: 'Packs et 1er échange offert', etape: ETAPE.prix });
   return l;
 }
+
+// Textes qui changent selon le metier (un CM ne "livre" pas une video, il fait vivre un compte).
+type TexteMetier = { titre: string; prestation: string; rythmeLabel: string; rythmes: string[]; pill: (v: string) => string };
+const VIDEO = { rythmeLabel: 'Délai de livraison', rythmes: ['24 h', '48 h', '3 jours', '1 semaine'], pill: (v: string) => `Livré en ${v}` };
+export const TEXTES_METIER: Record<string, TexteMetier> = {
+  monteur: {
+    ...VIDEO,
+    titre: '« Je monte les vidéos de votre téléphone en Reels prêts à publier »',
+    prestation: "Comment ça se passe : ce que l'entreprise vous envoie (vidéos brutes, logo), ce que vous livrez, combien de retouches.",
+  },
+  videaste: {
+    ...VIDEO,
+    titre: '« Je viens filmer votre activité et je vous livre des vidéos prêtes à publier »',
+    prestation: 'Comment ça se passe : le tournage sur place, sa durée, ce que vous livrez, combien de retouches.',
+  },
+  'community-manager': {
+    titre: '« Je fais vivre votre compte Instagram pendant que vous travaillez »',
+    prestation:
+      "Comment vous gérez le compte : ce que l'entreprise vous envoie, ce que vous publiez, qui valide avant publication, si vous répondez aux commentaires, le bilan chaque mois.",
+    rythmeLabel: 'Rythme de publication',
+    rythmes: ['2 posts par semaine', '3 posts par semaine', '5 posts par semaine', '1 post par jour'],
+    pill: (v: string) => v,
+  },
+};
+export const texteMetier = (m?: string) => TEXTES_METIER[m ?? ''] ?? TEXTES_METIER.monteur;

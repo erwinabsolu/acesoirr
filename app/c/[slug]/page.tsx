@@ -6,7 +6,7 @@ import { BoutonContacter, BoutonPartager } from '@/components/ContactModal';
 import { BoutonRetour, TexteVoirPlus } from '@/components/FicheClient';
 import { IconeCadeau, IconeChevronDroite, IconeEtoile, IconeInfo } from '@/components/Icones';
 import { ReponseAvis } from '@/components/ReponseAvis';
-import { ETAPE, METIERS, aCompleter, metierLabel, prixAffiche, uniteAuPluriel, uniteTarif, type Pack } from '@/lib/constantes';
+import { ETAPE, METIERS, aCompleter, metierLabel, texteMetier, prixAffiche, uniteAuPluriel, uniteTarif, type Pack } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
 
@@ -212,7 +212,7 @@ export default async function Profil({ params }: { params: P }) {
           <>
             <h2 className="fiche-h2">À propos de la prestation</h2>
             <div className="fiche-pills">
-              {a.delai_livraison && <span className="pill-contour">Livré en {a.delai_livraison}</span>}
+              {a.delai_livraison && <span className="pill-contour">{texteMetier(metier).pill(a.delai_livraison)}</span>}
               {langues.length > 0 && (
                 <span className="pill-contour">
                   {langues.slice(0, 3).join(' · ')}
