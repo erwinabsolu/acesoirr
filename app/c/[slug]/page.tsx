@@ -74,7 +74,6 @@ export default async function Profil({ params }: { params: P }) {
   const metier: string = a.metiers?.[0] ?? '';
   const unite = uniteTarif(a.metiers);
   const packs = metier === 'community-manager' ? [] : ((a.packs ?? []) as Pack[]);
-  const videos = (a.videos ?? []) as string[];
   const langues = (a.langues ?? []) as string[];
   const moyenne = avis.length ? Math.round((avis.reduce((s, x) => s + x.note, 0) / avis.length) * 10) / 10 : null;
   const date = (d: string) => new Date(d).toLocaleDateString('fr-FR');
@@ -309,18 +308,6 @@ export default async function Profil({ params }: { params: P }) {
               <p className="fiche-texte">{a.precisions}</p>
             </div>
           </div>
-        )}
-
-        {/* 12. Videos */}
-        {videos.length > 0 && (
-          <>
-            <h2 className="fiche-h2">Vidéos de {a.prenom}</h2>
-            <div className="fiche-videos">
-              {videos.map((v) => (
-                <video key={v} src={v} controls playsInline preload="metadata" />
-              ))}
-            </div>
-          </>
         )}
 
         {/* 13. Profils similaires */}

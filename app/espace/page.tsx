@@ -26,7 +26,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
 
   if (profile.role === 'communicant') {
     const [{ data: annonce }, { data: demandes }] = await Promise.all([
-      supabase.from('annonces').select('slug, titre, statut, tarif_min, metiers, bio, methode, delai_livraison, videos, secteurs, packs, premier_echange_offert').eq('communicant_id', user.id).maybeSingle(),
+      supabase.from('annonces').select('slug, titre, statut, tarif_min, metiers, bio, methode, delai_livraison, secteurs, packs, premier_echange_offert').eq('communicant_id', user.id).maybeSingle(),
       supabase
         .from('demandes')
         .select('id, nom_entreprise, prenom_contact, type_projet, statut, created_at')

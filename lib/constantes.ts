@@ -101,12 +101,11 @@ export const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || 'phc_nMUPNneGq
 export const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com';
 
 // Ce qui reste a remplir apres l'inscription. etape = numero dans /espace/annonce?etape=N.
-export const ETAPE = { metier: 1, lieu: 2, prix: 3, titre: 4, photo: 5, bio: 6, prestation: 7, videos: 8 } as const;
+export const ETAPE = { metier: 1, lieu: 2, prix: 3, titre: 4, photo: 5, bio: 6, prestation: 7, liens: 8 } as const;
 export function aCompleter(a: Record<string, any>) {
   const l: { label: string; etape: number }[] = [];
   if (!a.bio?.trim()) l.push({ label: 'À propos de vous', etape: ETAPE.bio });
   if (!a.methode?.trim() || !a.delai_livraison) l.push({ label: 'Votre prestation', etape: ETAPE.prestation });
-  if (!a.videos?.length) l.push({ label: 'Vos vidéos', etape: ETAPE.videos });
   if (!a.secteurs?.length) l.push({ label: 'Vos secteurs', etape: ETAPE.metier });
   const cm = a.metiers?.[0] === 'community-manager';
   if (!a.premier_echange_offert && (cm || !a.packs?.length))

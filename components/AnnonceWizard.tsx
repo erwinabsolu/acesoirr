@@ -18,7 +18,6 @@ import { contientCoordonnees } from "@/lib/coordonnees";
 import { suivre } from "@/components/Analytics";
 import { createClient } from "@/lib/supabase/client";
 import { PhotoUpload } from "@/components/PhotoUpload";
-import { VideoUpload } from "@/components/VideoUpload";
 
 type PackSaisi = { quantite: string; prix: string };
 
@@ -604,18 +603,6 @@ export function AnnonceWizard({
 
         {etape === 7 && (
           <>
-            <div className="field">
-              <span className="label">Vos vidéos (3 maximum)</span>
-              <span className="aide">
-                Montrez votre travail directement ici. Les entreprises regardent
-                vos vidéos sur votre fiche, sans voir vos comptes.
-              </span>
-              <VideoUpload
-                userId={userId}
-                videos={a.videos}
-                onChange={(v) => maj({ videos: v })}
-              />
-            </div>
             <div className="field">
               <span className="label">Vos liens (facultatif)</span>
               <span className="aide">
