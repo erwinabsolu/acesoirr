@@ -693,3 +693,15 @@ h1, h2, h3 { line-height: 1.15; }
 }
 .a-completer { display: grid; gap: 8px; background: var(--red-softer); border-radius: 20px; padding: 16px 18px; margin: 0 0 20px; }
 .a-completer a { color: var(--red-text); font-weight: 700; text-decoration: none; }
+
+/* Temoignages format Superprof : jaune / vert en alternance */
+.section-temoins { padding: 56px 0; }
+.temoins { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
+.temoins::-webkit-scrollbar { display: none; }
+.temoin { margin: 0; flex: 0 0 min(85%, 380px); scroll-snap-align: start; border-radius: var(--encart-radius); padding: 32px 28px 28px; display: flex; flex-direction: column; gap: 16px; min-height: 340px; }
+.temoin.jaune { background: #f9e09b; }
+.temoin.vert { background: #dcefe1; }
+.temoin-chiffre { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.temoin-texte { flex: 1; font-size: 19px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.temoin-pastille { align-self: flex-start; background: var(--white); border-radius: 999px; padding: 12px 20px; font-weight: 700; font-size: 15px; }
+@media (max-width: 560px) { .temoins { margin: 0 calc(-1 * var(--s3)); padding: 0 var(--s3) 8px; } }

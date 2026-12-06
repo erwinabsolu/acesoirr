@@ -4,6 +4,7 @@ import { BarreFlottante } from '@/components/BarreFlottante';
 import { CarteCommunicant, CHAMPS_CARTE, type AnnonceCarte } from '@/components/CarteCommunicant';
 import { IconeEtoile } from '@/components/Icones';
 import { LeadForm } from '@/components/LeadForm';
+import { BlocDevenir, EtapesEncarts } from '@/components/Sections';
 import { METIERS, SECTEURS, metierLabel, slugify, uniteTarif } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
@@ -212,6 +213,10 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
             <LeadForm metier={metier || ''} ville={ville} />
           </div>
         )}
+      </div>
+      <div style={{ marginTop: 56 }}>
+        <EtapesEncarts />
+        <BlocDevenir />
       </div>
       <SuivreAffichage evenement="recherche" proprietes={{ metier: metier || null, ville: ville || null, texte: q || null, resultats: n }} />
       <BarreFlottante metier={metier || ''} toujours />

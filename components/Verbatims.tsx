@@ -40,14 +40,22 @@ export function Encart({ v }: { v: Verbatim }) {
   );
 }
 
+// Format carte Superprof : carrousel, cartes jaune / vert en alternance, pastille en bas.
 export function SectionVerbatims() {
   return (
-    <section className="section section-verbatims">
+    <section className="section section-temoins">
       <div className="wrap">
         <h2 className="section-titre">Une vidéo qui dort dans le téléphone, c’est un client qui ne vient pas</h2>
-        <div className="encarts">
-          {VERBATIMS.map((v) => (
-            <Encart key={v.chiffre} v={v} />
+        <div className="temoins">
+          {VERBATIMS.map((v, i) => (
+            <figure key={v.chiffre} className={`temoin ${i % 2 ? 'vert' : 'jaune'}`}>
+              <strong className="temoin-chiffre">{v.chiffre}</strong>
+              <p className="temoin-texte">
+                {v.contexte}
+                {v.citation && <> « {v.citation} »</>}
+              </p>
+              <figcaption className="temoin-pastille">{v.qui}</figcaption>
+            </figure>
           ))}
         </div>
       </div>
