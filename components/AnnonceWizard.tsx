@@ -535,7 +535,7 @@ export function AnnonceWizard({
                       maj({ premier_echange_offert: e.target.checked })
                     }
                   />{" "}
-                  J&apos;offre le premier échange
+                  J&apos;offre un premier appel pour comprendre le besoin de l&apos;entreprise
                 </label>
                 {a.premier_echange_offert && (
                   <div className="chips">

@@ -41,7 +41,7 @@ export function CarteProf({
       ) : (
         <span className="muted">Nouveau sur acesoirr</span>
       )}
-      {offert && <span className="offert">1er échange offert !</span>}
+      {offert && <span className="offert">1er appel offert</span>}
     </div>
   );
 }

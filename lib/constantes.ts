@@ -109,7 +109,7 @@ export function aCompleter(a: Record<string, any>) {
   if (!a.secteurs?.length) l.push({ label: 'Vos secteurs', etape: ETAPE.metier });
   const cm = a.metiers?.[0] === 'community-manager';
   if (!a.premier_echange_offert && (cm || !a.packs?.length))
-    l.push({ label: cm ? '1er échange offert' : 'Packs et 1er échange offert', etape: ETAPE.prix });
+    l.push({ label: cm ? '1er appel offert' : 'Packs et 1er appel offert', etape: ETAPE.prix });
   return l;
 }
 
