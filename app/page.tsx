@@ -61,7 +61,7 @@ export default async function Accueil() {
               <span className="encart-etape-num">{n}</span>
               <h2>{t}</h2>
               <p>{d}</p>
-              <img src={img} alt="" loading="lazy" />
+              <img src={img} alt="" loading="lazy" className={n === '01' ? 'contain' : undefined} />
             </div>
           ))}
         </div>

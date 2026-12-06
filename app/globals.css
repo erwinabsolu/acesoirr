@@ -578,21 +578,30 @@ h1, h2, h3 { line-height: 1.15; }
   .encart { flex: 0 0 80%; scroll-snap-align: start; }
 }
 
+/* ===== Encart unique : meme forme partout (etapes, temoignages, bloc devenir) ===== */
+:root { --encart-radius: 32px; --encart-pad: 24px; --encart-img-radius: 20px; --encart-img-ratio: 5 / 4; }
+
 /* Comment ca marche : encarts 01 02 03 */
-.encarts-etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); align-items: stretch; }
-.encart-etape { background: var(--red-soft); border-radius: 40px; padding: var(--s6) var(--s5) var(--s5); display: grid; gap: var(--s2); }
-.encart-etape-num { color: var(--red); opacity: 0.55; font-size: clamp(64px, 9vw, 96px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
-.encart-etape h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.1; }
-.encart-etape p { font-size: 18px; line-height: 1.7; }
-.encart-etape img { width: 100%; height: auto; border-radius: 28px; margin-top: var(--s3); }
+.encarts-etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); align-items: stretch; }
+.encart-etape { background: var(--red-soft); border-radius: var(--encart-radius); padding: 40px var(--encart-pad) var(--encart-pad); display: flex; flex-direction: column; }
+.encart-etape-num { color: var(--red); opacity: 0.5; font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.encart-etape h2 { font-size: 34px; line-height: 1.15; margin: 16px 0 12px; }
+.encart-etape p { font-size: 16px; line-height: 1.6; }
+/* Toutes les images dans le meme cadre : meme ratio, meme arrondi, meme marge */
+.encart-etape img { display: block; width: calc(100% - 20px); margin: 32px auto 0; aspect-ratio: var(--encart-img-ratio); object-fit: cover; border-radius: var(--encart-img-radius); }
+.encart-etape img.contain { object-fit: contain; border-radius: 0; }
+.encart-etape p { flex: 1; }
 @media (max-width: 960px) { .encarts-etapes { grid-template-columns: 1fr; } }
 
-/* Bloc devenir communicant, format mobile : photo en haut, carte dessous */
+/* Temoignages : meme arrondi et meme marge interne */
+.encart { border-radius: var(--encart-radius); padding: var(--encart-pad); }
+
+/* Bloc devenir communicant, format mobile : photo paysage en haut, carte qui la chevauche */
 @media (max-width: 760px) {
-  .bloc-devenir { border-radius: 40px; background: none; }
-  .bloc-devenir img { height: auto; aspect-ratio: auto; border-radius: 40px 40px 0 0; }
-  .bloc-devenir .carte-texte { border-radius: 40px; margin-top: -48px; position: relative; right: auto; bottom: auto; padding: var(--s5) var(--s4); }
-  .bloc-devenir .carte-texte h2 { font-size: 34px; line-height: 1.15; }
-  .bloc-devenir .carte-texte p { font-size: 19px; }
-  .bloc-devenir .carte-texte .btn { width: 100%; justify-content: center; }
+  .bloc-devenir { border-radius: var(--encart-radius); background: none; }
+  .bloc-devenir img { height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 35%; border-radius: var(--encart-radius) var(--encart-radius) 0 0; }
+  .bloc-devenir .carte-texte { border-radius: var(--encart-radius); margin-top: -32px; position: relative; right: auto; bottom: auto; padding: 32px var(--encart-pad) var(--encart-pad); gap: 16px; }
+  .bloc-devenir .carte-texte h2 { font-size: 28px; line-height: 1.2; }
+  .bloc-devenir .carte-texte p { font-size: 16px; line-height: 1.6; font-weight: 600; }
+  .bloc-devenir .carte-texte .btn { width: 100%; justify-content: center; min-height: 56px; margin-top: 8px; }
 }
