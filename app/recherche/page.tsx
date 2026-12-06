@@ -4,13 +4,13 @@ import { BarreFlottante } from '@/components/BarreFlottante';
 import { CarteCommunicant, CHAMPS_CARTE, type AnnonceCarte } from '@/components/CarteCommunicant';
 import { IconeEtoile } from '@/components/Icones';
 import { LeadForm } from '@/components/LeadForm';
-import { METIERS, SECTEURS, metierLabel, slugify } from '@/lib/constantes';
+import { METIERS, SECTEURS, metierLabel, slugify, uniteTarif } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
-type SP = Promise<{ q?: string; metier?: string; ville?: string; secteur?: string; distance?: string; tarif?: string; premier?: string }>;
+type SP = Promise<{ q?: string; metier?: string; ville?: string; secteur?: string; distance?: string; tarif?: string; tri?: string; premier?: string }>;
 
 // Recherche libre : "monteur", "videaste"... devient un metier quand c'est possible.
 function metierDepuis(q: string) {
@@ -49,7 +49,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
   const texteLibre = q && !metier ? q.replace(/[%,()]/g, '') : '';
   const supabase = await createClient();
 
-  let req = supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee');
+  let req = supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee').not('tarif_min', 'is', null);
   if (metier) req = req.contains('metiers', [metier]);
   if (texteLibre) req = req.or(`titre.ilike.%${texteLibre}%,bio.ilike.%${texteLibre}%`);
   if (sp.secteur) req = req.contains('secteurs', [sp.secteur]);
@@ -58,7 +58,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
   if (sp.tarif && Number.isFinite(tarif)) req = req.lte('tarif_min', tarif);
   const ville = (sp.ville || '').trim().replace(/[%,()]/g, '');
   if (ville) req = req.or(`ville.ilike.%${ville}%,a_distance.eq.true`);
-  const { data } = await req.order('created_at', { ascending: false }).limit(60);
+  const { data } = await (sp.tri === 'prix' ? req.order('tarif_min', { ascending: true }) : req.order('created_at', { ascending: false })).limit(60);
   let annonces = (data ?? []) as AnnonceCarte[];
   if (sp.premier) {
     const i = annonces.findIndex((a) => a.slug === sp.premier);
@@ -177,14 +177,21 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
             </select>
           </div>
           <div className="field">
-            <label htmlFor="f-tarif">Tarif maximum</label>
+            <label htmlFor="f-tarif">Prix maximum</label>
             <select id="f-tarif" className="select" name="tarif" defaultValue={sp.tarif || ''}>
               <option value="">Peu importe</option>
               {[50, 100, 200, 500, 1000].map((t) => (
                 <option key={t} value={t}>
-                  {t} €
+                  {t} €/{uniteTarif(metier ? [metier] : [])}
                 </option>
               ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="f-tri">Trier par</label>
+            <select id="f-tri" className="select" name="tri" defaultValue={sp.tri || ''}>
+              <option value="">Les plus récents</option>
+              <option value="prix">Prix croissant</option>
             </select>
           </div>
           <label className="check" style={{ paddingBottom: 16 }}>

@@ -56,6 +56,24 @@ export const DELAIS = [
   'Pas de date précise',
 ] as const;
 
+// Un prix fixe, une unite par metier. Pas de devis, pas de « a partir de ».
+const UNITES: Record<string, string> = {
+  videaste: 'vidéo',
+  monteur: 'vidéo',
+  'motion-designer': 'vidéo',
+  photographe: 'séance',
+  graphiste: 'visuel',
+  'community-manager': 'mois',
+};
+
+export function uniteTarif(metiers: readonly string[] | null | undefined) {
+  return UNITES[metiers?.[0] ?? ''] ?? 'vidéo';
+}
+
+export function prixAffiche(tarif: number | null | undefined, metiers: readonly string[] | null | undefined) {
+  return tarif == null ? null : `${tarif} €/${uniteTarif(metiers)}`;
+}
+
 export function metierLabel(id: string) {
   return METIERS.find((m) => m.id === id)?.label ?? id;
 }

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { IconeEtoile } from '@/components/Icones';
-import { metierLabel } from '@/lib/constantes';
+import { metierLabel, prixAffiche } from '@/lib/constantes';
 
 export type AnnonceCarte = {
   id: string;
@@ -57,7 +57,7 @@ export function CarteCommunicant({ a, note, href }: { a: AnnonceCarte; note?: No
         {a.titre}
       </div>
       <div className="prix">
-        {a.tarif_min != null ? `dès ${a.tarif_min} €` : 'Sur devis'}
+        {prixAffiche(a.tarif_min, a.metiers)}
         {a.premier_echange_offert && <span className="offert"> · 1er échange offert</span>}
       </div>
     </Link>

@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { BoutonContacter, BoutonPartager } from '@/components/ContactModal';
 import { IconeEtoile, IconeMaison, IconeLieu, IconeVisio } from '@/components/Icones';
 import { ReponseAvis } from '@/components/ReponseAvis';
-import { metierLabel } from '@/lib/constantes';
+import { metierLabel, prixAffiche } from '@/lib/constantes';
 import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -55,6 +55,8 @@ export default async function Profil({ params }: { params: P }) {
   const { slug } = await params;
   const r = await charger(slug);
   if (!r) notFound();
+  // Pas de prix = pas de fiche publique. Seul le communicant voit la sienne pour la completer.
+  if (r.a.tarif_min == null && !r.estProprio) notFound();
   const { a, avis, reponseH, entreprises, connecte, estProprio } = r;
   const moyenne = avis.length ? Math.round((avis.reduce((s, x) => s + x.note, 0) / avis.length) * 10) / 10 : null;
   const date = (d: string) => new Date(d).toLocaleDateString('fr-FR');
@@ -216,8 +218,14 @@ export default async function Profil({ params }: { params: P }) {
             )}
             <div className="stats">
               <div>
-                <span>Tarif</span>
-                <strong>{a.tarif_min != null ? `dès ${a.tarif_min}€` : 'Sur devis'}</strong>
+                <span>Prix</span>
+                <strong>
+                  {a.tarif_min != null ? (
+                    prixAffiche(a.tarif_min, a.metiers)
+                  ) : (
+                    <Link href="/espace/annonce?etape=4">À renseigner</Link>
+                  )}
+                </strong>
               </div>
               <div>
                 <span>Réponse</span>

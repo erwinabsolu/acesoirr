@@ -38,6 +38,7 @@ export async function POST(req: Request) {
     .select('id, prenom, communicant_id')
     .eq('slug', String(b.slug || ''))
     .eq('statut', 'publiee')
+    .not('tarif_min', 'is', null)
     .maybeSingle();
   if (!annonce) return NextResponse.json({ erreur: "Ce profil n'existe plus." }, { status: 404 });
 

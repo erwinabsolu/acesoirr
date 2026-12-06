@@ -11,7 +11,7 @@ export default function CGU() {
       <p>
         acesoirr met en relation des entreprises qui veulent communiquer et des communicants indépendants (vidéastes, monteurs,
         community managers, photographes, graphistes). acesoirr n&apos;est pas partie aux prestations conclues entre eux&nbsp;: le
-        devis, la réalisation et le paiement de la prestation se font directement entre l&apos;entreprise et le communicant.
+        commande, la réalisation et le paiement de la prestation se font directement entre l&apos;entreprise et le communicant.
       </p>
 
       <h2 style={{ fontSize: 22, marginTop: 28 }}>2. Communicants</h2>

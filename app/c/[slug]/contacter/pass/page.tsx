@@ -25,7 +25,7 @@ export default async function PagePass({ params }: { params: Promise<{ slug: str
       </Link>
       <div className="tunnel-grille">
         <div>
-          <CarteProf prenom={r.a.prenom} photo={r.a.photo_url} tarif={r.a.tarif_min} note={r.note} nbAvis={r.nbAvis} offert={false} prix={false} />
+          <CarteProf prenom={r.a.prenom} photo={r.a.photo_url} tarif={r.a.tarif_min} metiers={r.a.metiers} note={r.note} nbAvis={r.nbAvis} offert={false} prix={false} />
           {r.a.premier_echange_offert && (
             <p className="sous-carte">
               <IconeCoeur size={22} /> {r.a.prenom} offre le 1er échange pour faire connaissance avec vous

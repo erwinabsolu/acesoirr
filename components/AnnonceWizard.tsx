@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { METIERS, SECTEURS, metierLabel, slugify } from '@/lib/constantes';
+import { METIERS, SECTEURS, metierLabel, slugify, uniteTarif } from '@/lib/constantes';
 import { suivre } from '@/components/Analytics';
 import { createClient } from '@/lib/supabase/client';
 import { PhotoUpload } from '@/components/PhotoUpload';
@@ -67,7 +67,7 @@ export function AnnonceWizard({
     if (i === 1 && a.titre.trim().length < 40) return 'Votre titre doit faire au moins 40 caractères.';
     if (i === 2 && a.bio.trim().length < 80) return 'Présentez-vous en au moins 80 caractères.';
     if (i === 3 && !a.ville.trim() && !a.a_distance) return 'Indiquez votre ville ou cochez « à distance ».';
-    if (i === 3 && a.tarif_min && !(Number(a.tarif_min) >= 0)) return 'Votre tarif doit être un nombre.';
+    if (i === 3 && !(Number(a.tarif_min) > 0)) return `Indiquez votre prix par ${uniteTarif(a.metiers)}. Les entreprises choisissent d'abord sur le prix.`;
     if (i === 4 && !a.photo_url) return 'Ajoutez votre photo : les entreprises veulent voir à qui elles parlent.';
     if (i === 4 && !prenom.trim()) return 'Indiquez votre prénom.';
     if (i === 4 && telephone.replace(/\D/g, '').length < 6) return 'Indiquez votre téléphone (partagé seulement après acceptation).';
@@ -196,9 +196,9 @@ export function AnnonceWizard({
               <input type="checkbox" checked={a.a_distance} onChange={(e) => maj({ a_distance: e.target.checked })} /> Je travaille aussi à distance
             </label>
             <div className="field">
-              <label htmlFor="tarif">Votre tarif de départ (€)</label>
+              <label htmlFor="tarif">Votre prix par {uniteTarif(a.metiers)} (€)</label>
               <input id="tarif" className="input" inputMode="numeric" value={a.tarif_min} onChange={(e) => maj({ tarif_min: e.target.value.replace(/[^\d]/g, '') })} />
-              <span className="aide">Affiché « dès X € ». Laissez vide pour « sur devis ».</span>
+              <span className="aide">Un prix fixe, affiché tel quel sur votre annonce. C&apos;est ce qui fait choisir les entreprises.</span>
             </div>
             <label className="check">
               <input type="checkbox" checked={a.premier_echange_offert} onChange={(e) => maj({ premier_echange_offert: e.target.checked })} /> J&apos;offre le premier échange

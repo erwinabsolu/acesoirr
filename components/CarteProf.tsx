@@ -1,9 +1,11 @@
 import { IconeEtoile } from '@/components/Icones';
+import { prixAffiche } from '@/lib/constantes';
 
 export function CarteProf({
   prenom,
   photo,
   tarif,
+  metiers,
   note,
   nbAvis,
   offert,
@@ -12,6 +14,7 @@ export function CarteProf({
   prenom: string;
   photo: string | null;
   tarif: number | null;
+  metiers: string[];
   note: number | null;
   nbAvis: number;
   offert: boolean;
@@ -21,7 +24,7 @@ export function CarteProf({
     <div className="carte-prof">
       <div className="photo-bloc">
         {photo ? <img className="photo" src={photo} alt={`Photo de ${prenom}`} /> : <div className="photo" />}
-        {prix && tarif != null && <span className="prix-rond">{tarif}€</span>}
+        {prix && tarif != null && <span className="prix-rond">{prixAffiche(tarif, metiers)}</span>}
       </div>
       <div className="nom">{prenom}</div>
       {note ? (
@@ -49,6 +52,7 @@ export async function chargerCommunicant(supabase: any, slug: string) {
     .select('id, slug, prenom, titre, photo_url, tarif_min, metiers, premier_echange_offert, communicant_id')
     .eq('slug', slug)
     .eq('statut', 'publiee')
+    .not('tarif_min', 'is', null)
     .maybeSingle();
   if (!a) return null;
   const [{ data: avis }, { data: stats }] = await Promise.all([

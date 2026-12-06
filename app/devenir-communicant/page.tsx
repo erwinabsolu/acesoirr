@@ -64,7 +64,7 @@ export default async function DevenirCommunicant() {
   const { supabase, user, profile } = await getSessionProfile();
   const dejaCommunicant = !!user && profile?.role === 'communicant';
   const hrefAnnonce = dejaCommunicant ? '/espace/annonce' : '/inscription?role=communicant&next=/espace/annonce';
-  const { count } = await supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee');
+  const { count } = await supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee').not('tarif_min', 'is', null);
   const nb = count ?? 0;
 
   return (
@@ -185,7 +185,7 @@ export default async function DevenirCommunicant() {
         <div className="narrow">
           <h2 className="titre-gauche rouge">Votre argent, en direct</h2>
           {[
-            ['💶', 'Définissez vos tarifs', 'C’est vous qui fixez votre prix. Celui affiché sur votre annonce est celui que vous avez choisi.'],
+            ['💶', 'Fixez votre prix', 'Un prix fixe par vidéo, affiché sur votre annonce. L’entreprise sait ce qu’elle paie avant de vous contacter : pas de devis, pas de négociation.'],
             ['🪙', 'Aucune commission', 'acesoirr ne prend rien sur vos prestations : ni sur le premier client, ni sur les suivants.'],
             ['🤝', 'Paiement direct', 'L’entreprise vous règle directement, selon les conditions que vous convenez ensemble.'],
           ].map(([i, t, d]) => (

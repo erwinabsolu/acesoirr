@@ -13,8 +13,8 @@ export const dynamic = 'force-dynamic';
 export default async function Accueil() {
   const supabase = await createClient();
   const [{ data }, { count }] = await Promise.all([
-    supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee').order('created_at', { ascending: false }).limit(6),
-    supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee'),
+    supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee').not('tarif_min', 'is', null).order('created_at', { ascending: false }).limit(6),
+    supabase.from('annonces').select('id', { count: 'exact', head: true }).eq('statut', 'publiee').not('tarif_min', 'is', null),
   ]);
   const annonces = (data ?? []) as AnnonceCarte[];
   const notes = await notesPour(supabase, annonces.map((a) => a.id));

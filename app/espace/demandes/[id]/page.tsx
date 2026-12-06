@@ -64,7 +64,7 @@ export default async function PageDemande({
         {estCommunicant && <div className="label">{d.nom_entreprise}</div>}
         {d.type_projet && (
           <div className="small muted">
-            {[d.type_projet, d.budget && `Budget : ${d.budget}`, d.delai].filter(Boolean).join(' · ')}
+            {[d.type_projet, d.delai].filter(Boolean).join(' · ')}
           </div>
         )}
         <p className="texte" style={{ fontSize: 16 }}>

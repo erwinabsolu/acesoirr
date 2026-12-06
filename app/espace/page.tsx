@@ -26,7 +26,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
 
   if (profile.role === 'communicant') {
     const [{ data: annonce }, { data: demandes }] = await Promise.all([
-      supabase.from('annonces').select('slug, titre, statut').eq('communicant_id', user.id).maybeSingle(),
+      supabase.from('annonces').select('slug, titre, statut, tarif_min').eq('communicant_id', user.id).maybeSingle(),
       supabase
         .from('demandes')
         .select('id, nom_entreprise, prenom_contact, type_projet, statut, created_at')
@@ -46,6 +46,12 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
             {annonce ? (
               <>
                 <p className="muted">{annonce.titre}</p>
+                {annonce.tarif_min == null && (
+                  <p className="erreur">
+                    Votre annonce est invisible : ajoutez votre prix. Les entreprises choisissent d&apos;abord sur le prix.{' '}
+                    <Link href="/espace/annonce?etape=4">Ajouter mon prix</Link>
+                  </p>
+                )}
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <Link className="btn" href={`/c/${annonce.slug}`}>
                     Voir mon annonce

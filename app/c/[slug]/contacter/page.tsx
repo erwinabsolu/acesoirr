@@ -32,7 +32,7 @@ ${profile.prenom || ''}`;
       </Link>
       <div className="tunnel-grille">
         <div>
-          <CarteProf prenom={r.a.prenom} photo={r.a.photo_url} tarif={r.a.tarif_min} note={r.note} nbAvis={r.nbAvis} offert={r.a.premier_echange_offert} />
+          <CarteProf prenom={r.a.prenom} photo={r.a.photo_url} tarif={r.a.tarif_min} metiers={r.a.metiers} note={r.note} nbAvis={r.nbAvis} offert={r.a.premier_echange_offert} />
           {r.reponseH != null && (
             <p className="sous-carte">
               <IconeEclair size={22} /> Disponible et répond en général en {r.reponseH < 1 ? 'moins d’une heure' : `${Math.round(r.reponseH)} h`}
