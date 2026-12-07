@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: { params: P }) {
   const { slug } = await params;
   const r = await charger(slug);
   if (!r) return { title: 'Profil introuvable | acesoirr' };
-  return { title: `${r.a.prenom}, ${metierLabel(r.a.metiers?.[0] ?? '')}} à distance | acesoirr`, description: r.a.titre };
+  return { title: `${r.a.prenom}, ${enMinuscule(metierLabel(r.a.metiers?.[0] ?? ''))} à distance | acesoirr`, description: r.a.titre };
 }
 
 export default async function Profil({ params }: { params: P }) {
