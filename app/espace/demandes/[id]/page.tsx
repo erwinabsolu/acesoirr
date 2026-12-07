@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { AvisForm, Messages, Reponse } from '@/components/Demande';
+import { deNom } from '@/lib/constantes';
 import { getSessionProfile } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 
@@ -83,7 +84,7 @@ export default async function PageDemande({
 
       {d.statut === 'acceptee' && contact && (
         <div className="bloc" style={{ marginTop: 24 }}>
-          <h2>Coordonnées de {contact.prenom}</h2>
+          <h2>Coordonnées {deNom(contact.prenom)}</h2>
           <p>
             <a className="lien" href={`mailto:${contact.email}`}>
               {contact.email}
@@ -120,7 +121,7 @@ export default async function PageDemande({
 
       {!estCommunicant && d.statut === 'envoyee' && (
         <div className="bloc" style={{ marginTop: 24 }}>
-          <h2>En attente de la réponse de {annonce.prenom}</h2>
+          <h2>En attente de la réponse {deNom(annonce.prenom)}</h2>
           <p className="muted">
             Vous recevez un email dès qu&apos;il accepte ou refuse. S&apos;il accepte, ses coordonnées s&apos;affichent ici et vous pourrez échanger directement.
           </p>

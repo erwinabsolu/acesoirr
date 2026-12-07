@@ -6,7 +6,7 @@ import { BoutonContacter, BoutonPartager } from '@/components/ContactModal';
 import { BoutonRetour, TexteVoirPlus } from '@/components/FicheClient';
 import { IconeCadeau, IconeChevronDroite, IconeEtoile, IconeInfo } from '@/components/Icones';
 import { ReponseAvis } from '@/components/ReponseAvis';
-import { ETAPE, METIERS, METIERS_IDS, aCompleter, metierLabel, texteMetier, prixAffiche, uniteAuPluriel, uniteTarif, type Pack } from '@/lib/constantes';
+import { ETAPE, METIERS, METIERS_IDS, aCompleter, deNom, enMinuscule, metierLabel, texteMetier, prixAffiche, uniteAuPluriel, uniteTarif, type Pack } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
 
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: { params: P }) {
   const { slug } = await params;
   const r = await charger(slug);
   if (!r) return { title: 'Profil introuvable | acesoirr' };
-  return { title: `${r.a.prenom}, ${metierLabel(r.a.metiers?.[0] ?? '')}${r.a.ville ? ` à ${r.a.ville}` : ''} | acesoirr`, description: r.a.titre };
+  return { title: `${r.a.prenom}, ${metierLabel(r.a.metiers?.[0] ?? '')}} à distance | acesoirr`, description: r.a.titre };
 }
 
 export default async function Profil({ params }: { params: P }) {
@@ -156,7 +156,7 @@ export default async function Profil({ params }: { params: P }) {
           </div>
           <div>
             <strong>{entreprises > 50 ? '50+' : entreprises}</strong>
-            <span>Entreprises</span>
+            <span>{entreprises > 1 ? 'Entreprises' : 'Entreprise'}</span>
           </div>
         </div>
 
@@ -195,8 +195,8 @@ export default async function Profil({ params }: { params: P }) {
         {/* 7. A propos de la personne */}
         {a.bio?.trim() && (
           <>
-            <h2 className="fiche-h2">À propos de {a.prenom}</h2>
-            <TexteVoirPlus titre={`À propos de ${a.prenom}`} texte={a.bio} />
+            <h2 className="fiche-h2">À propos {deNom(a.prenom)}</h2>
+            <TexteVoirPlus titre={`À propos ${deNom(a.prenom)}`} texte={a.bio} />
           </>
         )}
 
@@ -249,7 +249,7 @@ export default async function Profil({ params }: { params: P }) {
                 {v.commentaire && <p>{v.commentaire}</p>}
                 {v.reponse ? (
                   <p className="reponse">
-                    <strong>Réponse de {a.prenom} :</strong> {v.reponse}
+                    <strong>Réponse {deNom(a.prenom)} :</strong> {v.reponse}
                   </p>
                 ) : (
                   estProprio && <ReponseAvis avisId={v.id} />
@@ -350,7 +350,7 @@ export default async function Profil({ params }: { params: P }) {
           </Link>
           {(a.secteurs ?? []).map((sct: string) => (
             <Link key={sct} href={`/recherche?metier=monteur&secteur=${encodeURIComponent(sct)}`}>
-              Monteurs vidéo : {sct.toLowerCase()} <IconeChevronDroite size={20} />
+              Monteurs vidéo : {enMinuscule(sct)} <IconeChevronDroite size={20} />
             </Link>
           ))}
         </nav>

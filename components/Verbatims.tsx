@@ -4,24 +4,28 @@ export const VERBATIMS = [
   {
     chiffre: '3 commandes',
     contexte: 'Après un seul réel publié.',
+    phrase: 'Trois commandes après un seul réel publié.',
     citation: 'J’ai eu trois commandes derrière.',
     qui: 'Artisan, covering automobile',
   },
   {
     chiffre: '3 à 4 h',
     contexte: 'De montage chaque semaine, à la place de séances de coaching facturées.',
+    phrase: '3 à 4 h de montage chaque semaine, à la place de séances de coaching facturées.',
     citation: null,
     qui: 'Coach',
   },
   {
     chiffre: '5 vidéos',
     contexte: 'Tournées, puis jamais publiées.',
+    phrase: 'Cinq vidéos tournées, puis jamais publiées.',
     citation: 'J’en ai fait cinq et je les ai toutes montées, je les ai toutes programmées et je les ai toutes supprimées.',
     qui: 'Dirigeant, publicité en ligne',
   },
   {
     chiffre: '7 ans',
     contexte: 'Uniquement au bouche-à-oreille.',
+    phrase: 'Sept ans uniquement au bouche-à-oreille.',
     citation: 'Le bouche-à-oreille, c’est bien, mais tu ne peux pas avancer à la vitesse que tu voudrais.',
     qui: 'Dirigeant, débosselage sans peinture',
   },
@@ -65,7 +69,7 @@ export function SectionVerbatims() {
                 </span>
               </figcaption>
               <p className="temoin-texte">
-                {v.contexte}
+                {v.phrase}
                 {v.citation && <> « {v.citation} »</>}
               </p>
               <span className="temoin-pastille">{v.chiffre}</span>

@@ -5,7 +5,7 @@ import { CarteCommunicant, CHAMPS_CARTE, type AnnonceCarte } from '@/components/
 import { IconeEtoile } from '@/components/Icones';
 import { LeadForm } from '@/components/LeadForm';
 import { BlocDevenir, EtapesEncarts } from '@/components/Sections';
-import { METIERS, METIERS_IDS, SECTEURS, metierLabel, slugify, uniteTarif } from '@/lib/constantes';
+import { METIERS, METIERS_IDS, SECTEURS, enMinuscule, metierLabel, slugify, uniteTarif } from '@/lib/constantes';
 import { notesPour } from '@/lib/notes';
 import { createClient } from '@/lib/supabase/server';
 
@@ -18,11 +18,6 @@ function metierDepuis(q: string) {
   const s = slugify(q);
   return METIERS.find((m) => s.includes(m.id) || s.includes(slugify(m.label)) || slugify(m.label).includes(s))?.id;
 }
-
-const PROMESSE: Record<string, string> = {
-  videaste: 'pour filmer votre activité',
-  monteur: 'pour monter les vidéos de votre téléphone',
-};
 
 const PLURIELS: Record<string, string> = {
   'Monteur vidéo': 'monteurs vidéo',
@@ -88,9 +83,9 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
       <section className="hero-liste">
         <div className="wrap">
           <h1>
-            Monteurs vidéo{secteur ? ` pour ${secteur.toLowerCase()}` : ''}
+            Monteurs vidéo{secteur ? ` pour ${enMinuscule(secteur)}` : ''}
             {lieu}
-            {n > 0 ? ` : ${n} ${pluriel(label, n)} ${metier ? PROMESSE[metier] ?? '' : 'pour vos vidéos'}` : ''}
+            {n > 0 ? ` : ${n} monteur${n > 1 ? 's' : ''} pour sortir vos vidéos du téléphone` : ''}
           </h1>
           <ul>
             {n > 0 && (
@@ -144,11 +139,11 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
         <nav className="fil-ariane" aria-label="Fil d'Ariane">
           <Link href="/">acesoirr</Link>
           <span aria-hidden="true">›</span>
-          <Link href="/recherche">Vidéo & réseaux</Link>
-          {metier && (
+          <Link href="/recherche">Monteurs vidéo</Link>
+          {secteur && (
             <>
               <span aria-hidden="true">›</span>
-              <span>{label}</span>
+              <span>{secteur}</span>
             </>
           )}
         </nav>
@@ -156,7 +151,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
         <input type="checkbox" id="voir-filtres" className="filtres-case" aria-label="Afficher les filtres" />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 }}>
           <h2 className="titre-liste">
-            {n > 0 ? `Les ${pluriel(label, 2)}${secteur ? ` qui connaissent ${secteur.toLowerCase()}` : ''} : ils montent à distance` : `Les premiers ${pluriel(label, 2)}${secteur ? ` pour ${secteur.toLowerCase()}` : ''} arrivent`}
+            {n > 0 ? `Les ${pluriel(label, 2)}${secteur ? ` qui connaissent ${enMinuscule(secteur)}` : ''} : ils montent à distance` : `Les premiers ${pluriel(label, 2)}${secteur ? ` pour ${enMinuscule(secteur)}` : ''} arrivent`}
           </h2>
           <label htmlFor="voir-filtres" className="pill" style={{ cursor: 'pointer', flex: 'none' }}>
             Filtres

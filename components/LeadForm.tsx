@@ -33,7 +33,7 @@ export function LeadForm({ metier, ville, secteur = '' }: { metier: string; vill
       </div>
       <div className="field">
         <label htmlFor="lead-besoin">Votre besoin</label>
-        <textarea id="lead-besoin" className="textarea" name="besoin" style={{ minHeight: 100 }} placeholder="Ex : j'ai des vidéos de chantier à monter chaque semaine" />
+        <textarea id="lead-besoin" className="textarea" name="besoin" style={{ minHeight: 100 }} placeholder="Ex : j'ai des vidéos dans mon téléphone, je veux des réels chaque semaine" />
       </div>
       {erreur && <p className="erreur">{erreur}</p>}
       <button className="btn" disabled={etat === 'envoi'}>

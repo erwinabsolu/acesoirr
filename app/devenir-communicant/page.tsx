@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { METIERS, metierLabel } from '@/lib/constantes';
+import { SECTEURS } from '@/lib/constantes';
 import { getSessionProfile } from '@/lib/supabase/server';
-import { VILLES_BELGIQUE, VILLES_FRANCE } from '@/lib/villes';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
@@ -14,9 +13,9 @@ const VERBATIMS = [
   {
     qui: 'Dirigeant d’un atelier de covering automobile',
     contexte:
-      'Il publie rarement, mais chaque vidéo lui fait du bouche-à-oreille. Un seul Reel tourné vite fait lui a apporté trois commandes. Pourtant, ses vidéos s’accumulent : entre ses semaines de 70 heures et sa famille, il ne trouve jamais le temps de les monter.',
+      'Il publie rarement, mais chaque vidéo lui fait du bouche-à-oreille. Un seul réel tourné vite fait lui a apporté trois commandes. Pourtant, ses vidéos s’accumulent : entre ses semaines de 70 heures et sa famille, il ne trouve jamais le temps de les monter.',
     texte: 'J’ai eu trois commandes derrière. Mais je ne prends pas le temps de faire les montages.',
-    besoin: 'Un monteur qui transforme ses vidéos de chantier en Reels chaque semaine.',
+    besoin: 'Un monteur qui transforme ses vidéos d’atelier en réels chaque semaine.',
   },
   {
     qui: 'Dirigeant d’une entreprise de transport',
@@ -28,7 +27,7 @@ const VERBATIMS = [
   {
     qui: 'Coach sportif indépendant',
     contexte:
-      'Il publie 4 à 5 Reels par semaine pour trouver des clients. Il les tourne lui-même, mais le montage lui prend 3 à 4 heures chaque semaine : autant d’heures de coaching qu’il ne facture pas.',
+      'Il publie 4 à 5 réels par semaine pour trouver des clients. Il les tourne lui-même, mais le montage lui prend 3 à 4 heures chaque semaine : autant d’heures de coaching qu’il ne facture pas.',
     texte: 'C’est vraiment les montages qui me prennent le plus de temps.',
     besoin: 'Un monteur pour récupérer ces heures et les passer avec ses clients.',
   },
@@ -130,7 +129,7 @@ export default async function DevenirCommunicant() {
           </div>
           <h2 className="titre-gauche">Leur métier, vos vidéos</h2>
           <p className="texte">
-            Un carrossier, un coach, un transporteur : ils ont des chantiers, des clients contents, un vrai savoir-faire. Il leur manque
+            Un artisan, un coach, un transporteur : ils ont des clients contents, un vrai savoir-faire. Il leur manque
             quelqu&apos;un pour le montrer.
           </p>
           <h2 className="titre-gauche">Un client qui revient chaque mois</h2>
@@ -201,8 +200,8 @@ export default async function DevenirCommunicant() {
               <span>monteur{nb > 1 ? 's' : ''} en ligne</span>
             </div>
             <div>
-              <strong>{METIERS.length}</strong>
-              <span>métier : le montage vidéo</span>
+              <strong>100 %</strong>
+              <span>à distance</span>
             </div>
             <div>
               <strong>0 %</strong>
@@ -215,32 +214,12 @@ export default async function DevenirCommunicant() {
       <section className="section">
         <div className="narrow">
           <div className="carte-liens rose">
-            <h2>Des entreprises par ville</h2>
-          </div>
-          {[
-            ['France', VILLES_FRANCE],
-            ['Belgique', VILLES_BELGIQUE],
-          ].map(([pays, villes]) => (
-            <div key={pays as string}>
-              <p className="pays-titre" style={{ marginTop: 'var(--s4)' }}>
-                {pays as string}
-              </p>
-              <div className="deux-colonnes">
-                {(villes as typeof VILLES_FRANCE).map(([v]) => (
-                  <Link key={v} href={`/recherche?ville=${encodeURIComponent(v)}`}>
-                    {v}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-          <div className="carte-liens gris">
-            <h2>Tous nos métiers</h2>
+            <h2>Des patrons de tous les secteurs</h2>
           </div>
           <div className="deux-colonnes">
-            {METIERS.map((m) => (
-              <Link key={m.id} href={`/recherche?metier=${m.id}`}>
-                {metierLabel(m.id)}
+            {SECTEURS.map((s) => (
+              <Link key={s} href={`/recherche?metier=monteur&secteur=${encodeURIComponent(s)}`}>
+                {s}
               </Link>
             ))}
           </div>

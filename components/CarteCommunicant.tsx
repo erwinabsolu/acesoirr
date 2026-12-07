@@ -53,7 +53,7 @@ export function CarteCommunicant({ a, note, href }: { a: AnnonceCarte; note?: No
         )}
       </div>
       <div className="descr">
-        <b>{metierLabel(a.metiers[0] ?? '')} - </b>
+        {!/^monteu/i.test(a.titre.trim()) && <b>{metierLabel(a.metiers[0] ?? '')} - </b>}
         {a.titre}
       </div>
       <div className="prix">

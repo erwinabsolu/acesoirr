@@ -120,7 +120,7 @@ export const TEXTES_METIER: Record<string, TexteMetier> = {
     offre: '1er montage offert',
     caseOffre: "J'offre le premier montage",
     offreDuree: false,
-    titre: '« Je monte les vidéos de votre téléphone en Reels prêts à publier »',
+    titre: '« Je monte les vidéos de votre téléphone en réels prêts à publier »',
     prestation: "Comment ça se passe : ce que l'entreprise vous envoie (vidéos brutes, logo), ce que vous livrez, combien de retouches.",
   },
   videaste: {
@@ -149,3 +149,9 @@ export function texteMetier(m?: string) {
 
 // Seuls ces metiers sont visibles sur le site (les anciennes annonces CM restent en base mais masquees).
 export const METIERS_IDS = METIERS.map((m) => m.id as string);
+
+/** "automobile", "artisanat et BTP" : minuscule initiale seulement. */
+export const enMinuscule = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
+/** "de Marc", "d'Eliot". */
+export const deNom = (prenom: string) => (/^[aeiouyhàâéèêëîïôûü]/i.test(prenom) ? `d'${prenom}` : `de ${prenom}`);
