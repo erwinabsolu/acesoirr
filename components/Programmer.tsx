@@ -56,7 +56,7 @@ export function Programmer({ slug, messageInitial, ville: v0, telephone: t0 }: {
       <p style={{ fontSize: 17 }}>Seule la personne que vous contactez les voit, et seulement si elle accepte</p>
       <div className="deux-champs">
         <div className="field">
-          <label htmlFor="ville">Ville</label>
+          <label htmlFor="ville">Ville (facultatif)</label>
           <input id="ville" className="input" value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Paris, Bruxelles, Liège…" autoComplete="address-level2" />
         </div>
         <div className="field">

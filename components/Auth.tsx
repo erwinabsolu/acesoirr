@@ -71,10 +71,10 @@ export function Inscription() {
 
   return (
     <form onSubmit={envoyer} className="stack">
-      <h1>{role === 'entreprise' ? 'Créez votre compte entreprise' : 'Créez votre compte pro'}</h1>
+      <h1>{role === 'entreprise' ? 'Créez votre compte entreprise' : 'Créez votre compte monteur'}</h1>
       <div className="chips">
         <button type="button" className="chip" aria-pressed={role === 'entreprise'} onClick={() => setRole('entreprise')}>
-          Je cherche un pro
+          Je cherche un monteur
         </button>
         <button type="button" className="chip" aria-pressed={role === 'communicant'} onClick={() => setRole('communicant')}>
           Je suis monteur vidéo

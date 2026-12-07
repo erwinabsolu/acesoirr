@@ -31,7 +31,7 @@ export default async function Accueil() {
           <form action="/recherche" role="search">
             <label className="champ">
               <ICONES_METIERS.monteur size={24} />
-              <input name="q" placeholder='Essayez "Monteur vidéo"' aria-label="Qui cherchez-vous ?" />
+              <input name="q" placeholder="Votre secteur, ex : Automobile" aria-label="Qui cherchez-vous ?" />
             </label>
             <button className="btn" type="submit" aria-label="Rechercher">
               <IconeRecherche size={24} />

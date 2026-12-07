@@ -54,7 +54,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     statut === 'acceptee' ? `${annonce?.prenom} a accepté votre demande` : `${annonce?.prenom} n'est pas disponible`,
     statut === 'acceptee'
       ? `Bonjour ${avant.prenom_contact},\n\nBonne nouvelle : ${annonce?.prenom} a accepté votre demande. Ses coordonnées sont dans votre espace :\n${base}/espace/demandes/${id}\n\nacesoirr`
-      : `Bonjour ${avant.prenom_contact},\n\n${annonce?.prenom} n'est pas disponible pour ce projet. D'autres profils vous attendent ici :\n${base}/recherche\n\nacesoirr`,
+      : `Bonjour ${avant.prenom_contact},\n\n${annonce?.prenom} n'est pas disponible pour ce projet. D'autres monteurs vous attendent ici :\n${base}/recherche\n\nacesoirr`,
   );
   return NextResponse.json({ ok: true });
 }

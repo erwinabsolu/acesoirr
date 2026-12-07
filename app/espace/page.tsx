@@ -134,7 +134,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
             </p>
           ) : (
             <p className="muted">
-              Pas de Pass actif. Vous enregistrez votre carte en contactant un profil : {PASS.prixAffiche}/mois, prélevés seulement à la première
+              Pas de Pass actif. Vous enregistrez votre carte en contactant un monteur : {PASS.prixAffiche}/mois, prélevés seulement à la première
               acceptation, sans engagement.
             </p>
           )}
@@ -145,7 +145,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
           )}
           {sp.portail === 'indisponible' && <p className="erreur">La gestion de l&apos;abonnement est indisponible. Réessayez plus tard.</p>}
           <Link className="btn" href="/recherche">
-            Voir les profils
+            Voir les monteurs
           </Link>
         </div>
         <div className="bloc">

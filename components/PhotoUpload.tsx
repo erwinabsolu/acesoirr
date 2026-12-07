@@ -52,7 +52,7 @@ export function PhotoUpload({ userId, url, prenom, onChange }: { userId: string;
       <div className="stack" style={{ flex: 1 }}>
         <div>
           <div className="label">Votre photo</div>
-          <p className="aide">Une vraie photo de vous, visage visible. Les profils avec photo sont bien plus contactés.</p>
+          <p className="aide">Une vraie photo de vous, visage visible. Les monteurs avec photo sont bien plus contactés.</p>
         </div>
         <button type="button" className="btn btn-ghost" onClick={() => input.current?.click()} disabled={etat === 'envoi'}>
           {etat === 'envoi' ? 'Envoi…' : url ? 'Changer ma photo' : 'Ajouter ma photo'}

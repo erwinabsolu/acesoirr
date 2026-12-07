@@ -146,6 +146,8 @@ export function AnnonceWizard({
     if (i === 4 && !a.photo_url)
       return "Ajoutez votre photo : les entreprises veulent voir à qui elles parlent.";
     if (i === 4 && !prenom.trim()) return "Indiquez votre prénom.";
+    if (i === 4 && contientCoordonnees(prenom))
+      return "Le champ Prénom contient un email ou un numéro : mettez seulement votre prénom.";
     if (i === 4 && telephone.replace(/\D/g, "").length < 6)
       return "Indiquez votre téléphone (partagé seulement après acceptation).";
     if (i === 5 && contientCoordonnees(a.bio)) return MESSAGE_COORDONNEES;
@@ -153,12 +155,18 @@ export function AnnonceWizard({
     return "";
   }
 
+  // Change d'ecran : l'erreur de l'ecran precedent ne doit pas rester affichee.
+  function allerA(i: number) {
+    setErreur("");
+    setEtape(i);
+    window.scrollTo(0, 0);
+  }
+
   function suivant() {
     const e = verifier(etape);
     setErreur(e);
     if (!e) {
-      setEtape(etape + 1);
-      window.scrollTo(0, 0);
+      allerA(etape + 1);
     }
   }
 
@@ -422,11 +430,94 @@ export function AnnonceWizard({
                     className="textarea"
                     value={a.precisions}
                     onChange={(e) => maj({ precisions: e.target.value })}
-                    placeholder="Ce qui est compris dans le prix, nombre de retouches, annulation, frais de déplacement…"
+                    placeholder="Ce qui est compris dans le prix, nombre de retouches, délai, annulation…"
                   />
                 </div>
               </>
             )}
+          </>
+        )}
+
+        {etape === 3 && (
+          <div className="field">
+            <textarea
+              id="titre"
+              aria-label="Le titre de votre annonce"
+              className="textarea"
+              style={{ minHeight: 100 }}
+              value={a.titre}
+              maxLength={160}
+              onChange={(e) => maj({ titre: e.target.value })}
+            />
+            <span className="aide">
+              {a.titre.trim().length}/40 caractères minimum. Exemple :{" "}
+              {tm.titre}
+            </span>
+          </div>
+        )}
+
+        {etape === 5 && (
+          <div className="field">
+            <textarea
+              id="bio"
+              aria-label="À propos de vous"
+              className="textarea"
+              style={{ minHeight: 200 }}
+              value={a.bio}
+              onChange={(e) => maj({ bio: e.target.value })}
+            />
+            <span className="aide">
+              Votre parcours, avec qui vous avez travaillé, ce que vous aimez
+              faire. Pas de téléphone, d&apos;email, de lien ni de @compte.
+            </span>
+          </div>
+        )}
+
+        {etape === 6 && (
+          <>
+            <div className="field">
+              <textarea
+                id="methode"
+                aria-label="À propos de votre prestation"
+                className="textarea"
+                style={{ minHeight: 200 }}
+                value={a.methode}
+                onChange={(e) => maj({ methode: e.target.value })}
+              />
+              <span className="aide">{tm.prestation}</span>
+            </div>
+            <div className="field">
+              <span className="label">{tm.rythmeLabel}</span>
+              <div className="chips">
+                {tm.rythmes.map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    className="chip"
+                    aria-pressed={a.delai_livraison === d}
+                    onClick={() => maj({ delai_livraison: d })}
+                  >
+                    {d}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="field">
+              <span className="label">Langues parlées</span>
+              <div className="chips">
+                {LANGUES.map((l) => (
+                  <button
+                    key={l}
+                    type="button"
+                    className="chip"
+                    aria-pressed={a.langues.includes(l)}
+                    onClick={() => maj({ langues: bascule(a.langues, l) })}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </div>
           </>
         )}
 
@@ -509,7 +600,7 @@ export function AnnonceWizard({
                 type="button"
                 className="btn btn-ghost"
                 style={{ flex: 1 }}
-                onClick={() => setEtape(etape - 1)}
+                onClick={() => allerA(etape - 1)}
                 disabled={etape === 0}
               >
                 Retour
@@ -539,7 +630,7 @@ export function AnnonceWizard({
               <button
                 type="button"
                 className="btn btn-ghost"
-                onClick={() => setEtape(etape - 1)}
+                onClick={() => allerA(etape - 1)}
               >
                 Retour
               </button>

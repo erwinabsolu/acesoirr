@@ -46,12 +46,12 @@ export default async function PagePass({ params }: { params: Promise<{ slug: str
               <span className="rond">✓</span>
               <span>
                 Prélevé uniquement quand {r.a.prenom} accepte votre demande.
-                {r.a.premier_echange_offert ? ' Son 1er échange est offert !' : ''}
+                {r.a.premier_echange_offert ? ` ${texteMetier(r.a.metiers?.[0]).offre} !` : ''}
               </span>
             </div>
             <div>
               <span className="rond">✓</span>
-              <span>Écrivez à tous les profils que vous voulez pendant 1 mois.</span>
+              <span>Écrivez à tous les monteurs que vous voulez pendant 1 mois.</span>
             </div>
           </div>
           <Encart v={VERBATIMS[0]} />

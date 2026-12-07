@@ -26,9 +26,14 @@ const PROMESSE: Record<string, string> = {
 
 const PLURIELS: Record<string, string> = {
   'Monteur vidéo': 'monteurs vidéo',
-  Vidéaste: 'vidéastes',
-  Profil: 'profils',
 };
+
+// "automobile", "btp", "coach"... tape dans la barre devient le filtre secteur.
+function secteurDepuis(q: string) {
+  const s = slugify(q);
+  if (s.length < 3) return undefined;
+  return SECTEURS.find((x) => slugify(x).includes(s) || s.includes(slugify(x)));
+}
 
 function pluriel(label: string, n: number) {
   return n <= 1 ? label.toLowerCase() : PLURIELS[label] ?? `${label.toLowerCase()}s`;
@@ -43,14 +48,17 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }) {
 export default async function Recherche({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const q = (sp.q || '').trim();
-  const metier = sp.metier || (q ? metierDepuis(q) : undefined);
-  const texteLibre = q && !metier ? q.replace(/[%,()]/g, '') : '';
+  const metierTape = q ? metierDepuis(q) : undefined;
+  const secteurTape = q && !metierTape ? secteurDepuis(q) : undefined;
+  const metier = sp.metier || metierTape || (secteurTape ? 'monteur' : undefined);
+  const secteur = sp.secteur || secteurTape;
+  const texteLibre = q && !metierTape && !secteurTape ? q.replace(/[%,()]/g, '') : '';
   const supabase = await createClient();
 
   let req = supabase.from('annonces').select(CHAMPS_CARTE).eq('statut', 'publiee').not('tarif_min', 'is', null).overlaps('metiers', METIERS_IDS);
   if (metier) req = req.contains('metiers', [metier]);
   if (texteLibre) req = req.or(`titre.ilike.%${texteLibre}%,bio.ilike.%${texteLibre}%`);
-  if (sp.secteur) req = req.contains('secteurs', [sp.secteur]);
+  if (secteur) req = req.contains('secteurs', [secteur]);
   if (sp.distance === '1') req = req.eq('a_distance', true);
   const tarif = Number(sp.tarif);
   if (sp.tarif && Number.isFinite(tarif)) req = req.lte('tarif_min', tarif);
@@ -80,7 +88,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
       <section className="hero-liste">
         <div className="wrap">
           <h1>
-            {metier ? label : 'Monteurs vidéo'}
+            Monteurs vidéo{secteur ? ` pour ${secteur.toLowerCase()}` : ''}
             {lieu}
             {n > 0 ? ` : ${n} ${pluriel(label, n)} ${metier ? PROMESSE[metier] ?? '' : 'pour vos vidéos'}` : ''}
           </h1>
@@ -148,7 +156,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
         <input type="checkbox" id="voir-filtres" className="filtres-case" aria-label="Afficher les filtres" />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 }}>
           <h2 className="titre-liste">
-            {n > 0 ? `Les ${pluriel(label, 2)}${sp.secteur ? ` qui connaissent ${sp.secteur.toLowerCase()}` : ''} : ils montent à distance` : `Les premiers ${pluriel(label, 2)}${sp.secteur ? ` pour ${sp.secteur.toLowerCase()}` : ''} arrivent`}
+            {n > 0 ? `Les ${pluriel(label, 2)}${secteur ? ` qui connaissent ${secteur.toLowerCase()}` : ''} : ils montent à distance` : `Les premiers ${pluriel(label, 2)}${secteur ? ` pour ${secteur.toLowerCase()}` : ''} arrivent`}
           </h2>
           <label htmlFor="voir-filtres" className="pill" style={{ cursor: 'pointer', flex: 'none' }}>
             Filtres
@@ -159,7 +167,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
           <input type="hidden" name="ville" value={ville} />
           <div className="field">
             <label htmlFor="f-secteur">Connaît mon secteur</label>
-            <select id="f-secteur" className="select" name="secteur" defaultValue={sp.secteur || ''}>
+            <select id="f-secteur" className="select" name="secteur" defaultValue={secteur || ''}>
               <option value="">Peu importe</option>
               {SECTEURS.map((s) => (
                 <option key={s} value={s}>
@@ -200,7 +208,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
         ) : (
           <div className="vide stack">
             <h2 style={{ fontSize: 26 }}>Personne ici pour l&apos;instant.</h2>
-            <p className="muted">Pas encore de profil ici. Laissez votre besoin : on vous prévient dès qu&apos;il y en a un.</p>
+            <p className="muted">Pas encore de monteur ici. Laissez votre besoin : on vous prévient dès qu&apos;il y en a un.</p>
             <LeadForm metier={metier || ''} ville={ville} />
           </div>
         )}

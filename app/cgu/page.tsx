@@ -9,8 +9,7 @@ export default function CGU() {
 
       <h2 style={{ fontSize: 22, marginTop: 28 }}>1. Le service</h2>
       <p>
-        acesoirr met en relation des entreprises et des prestataires indépendants (monteurs vidéo et
-        vidéastes). acesoirr n&apos;est pas partie aux prestations conclues entre eux&nbsp;: le
+        acesoirr met en relation des entreprises et des monteurs vidéo indépendants. acesoirr n&apos;est pas partie aux prestations conclues entre eux&nbsp;: la
         commande, la réalisation et le paiement de la prestation se font directement entre l&apos;entreprise et le prestataire.
       </p>
 

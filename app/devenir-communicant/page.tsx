@@ -198,7 +198,7 @@ export default async function DevenirCommunicant() {
           <div className="chiffres">
             <div>
               <strong>{nb}</strong>
-              <span>profil{nb > 1 ? 's' : ''} en ligne</span>
+              <span>monteur{nb > 1 ? 's' : ''} en ligne</span>
             </div>
             <div>
               <strong>{METIERS.length}</strong>

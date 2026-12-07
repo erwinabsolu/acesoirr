@@ -111,9 +111,9 @@ export default async function PageDemande({
 
       {d.statut === 'refusee' && !estCommunicant && (
         <div className="bloc" style={{ marginTop: 24 }}>
-          <p>{annonce.prenom} n&apos;est pas disponible pour ce projet. Essayez un autre profil : vous n&apos;êtes prélevé que quand quelqu&apos;un accepte.</p>
+          <p>{annonce.prenom} n&apos;est pas disponible pour ce projet. Essayez un autre monteur : vous n&apos;êtes prélevé que quand quelqu&apos;un accepte.</p>
           <Link className="btn" href="/recherche">
-            Voir d&apos;autres profils
+            Voir d&apos;autres monteurs
           </Link>
         </div>
       )}
