@@ -45,7 +45,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     }
   }
 
-  const { error } = await supabase.from('demandes').update({ statut }).eq('id', id).eq('communicant_id', user.id).eq('statut', 'envoyee');
+  // La reponse passe par le serveur : en base, le monteur ne peut pas changer le statut lui-meme (sinon pas de prelevement).
+  const { error } = await admin.from('demandes').update({ statut }).eq('id', id).eq('communicant_id', user.id).eq('statut', 'envoyee');
   if (error) return NextResponse.json({ erreur: 'Impossible de répondre à cette demande.' }, { status: 400 });
 
   await suivreServeur(user.id, statut === 'acceptee' ? 'demande_acceptee' : 'demande_refusee', { demande: id, entreprise: avant.entreprise_id });

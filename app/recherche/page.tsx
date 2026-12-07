@@ -209,7 +209,7 @@ export default async function Recherche({ searchParams }: { searchParams: SP }) 
           <div className="vide stack">
             <h2 style={{ fontSize: 26 }}>Personne ici pour l&apos;instant.</h2>
             <p className="muted">Pas encore de monteur ici. Laissez votre besoin : on vous prévient dès qu&apos;il y en a un.</p>
-            <LeadForm metier={metier || ''} ville={ville} />
+            <LeadForm metier={metier || ''} ville={ville} secteur={secteur || ''} />
           </div>
         )}
       </div>

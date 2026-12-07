@@ -38,7 +38,7 @@ export async function POST(req: Request) {
     .not('tarif_min', 'is', null)
     .overlaps('metiers', ['monteur'])
     .maybeSingle();
-  if (!annonce) return NextResponse.json({ erreur: "Ce profil n'existe plus." }, { status: 404 });
+  if (!annonce) return NextResponse.json({ erreur: "Ce monteur n'est plus disponible." }, { status: 404 });
 
   const { data: d, error } = await supabase
     .from('demandes')
@@ -51,6 +51,10 @@ export async function POST(req: Request) {
     })
     .select('id')
     .single();
+  if (error?.code === '23505')
+    return NextResponse.json({ erreur: `Vous avez déjà écrit à ${annonce.prenom}. Sa réponse arrive dans votre espace.` }, { status: 400 });
+  if (error?.message?.includes('COORDONNEES'))
+    return NextResponse.json({ erreur: 'Retirez téléphone, email et liens du message : ils sont transmis quand la personne accepte.' }, { status: 400 });
   if (error || !d) {
     console.error('demande', error);
     return NextResponse.json({ erreur: "L'envoi n'a pas marché. Réessayez." }, { status: 400 });

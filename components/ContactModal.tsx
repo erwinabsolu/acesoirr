@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { IconeEtoile, IconeMessage, IconePartage } from '@/components/Icones';
 import { suivre } from '@/components/Analytics';
 import { createClient } from '@/lib/supabase/client';
+import { contientCoordonnees } from '@/lib/coordonnees';
 
 type Props = {
   slug: string;
@@ -94,6 +95,8 @@ function FenetreInscription({
     const entreprise = String(f.get('entreprise') || '').trim();
     const password = String(f.get('password') || '');
     if (!prenomU || !entreprise || password.length < 8) return setErreur('Remplissez tous les champs. Mot de passe : 8 caractères minimum.');
+    if (contientCoordonnees(prenomU) || contientCoordonnees(entreprise))
+      return setErreur('Mettez seulement votre prénom et le nom de votre entreprise, sans email ni numéro.');
     setOccupe(true);
     setErreur('');
     const { data, error } = await createClient().auth.signUp({

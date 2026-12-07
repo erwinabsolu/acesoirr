@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
-export function LeadForm({ metier, ville }: { metier: string; ville: string }) {
+export function LeadForm({ metier, ville, secteur = '' }: { metier: string; ville: string; secteur?: string }) {
   const [etat, setEtat] = useState<'' | 'envoi' | 'ok'>('');
   const [erreur, setErreur] = useState('');
 
@@ -17,7 +17,7 @@ export function LeadForm({ metier, ville }: { metier: string; ville: string }) {
       return;
     }
     setEtat('envoi');
-    const { error } = await createClient().from('leads').insert({ email, besoin, metier: metier || null, ville: ville || null });
+    const { error } = await createClient().from('leads').insert({ email, besoin, metier: metier || null, ville: ville || null, secteur: secteur || null });
     if (error) {
       setErreur("L'envoi n'a pas marché. Réessayez.");
       setEtat('');
@@ -33,7 +33,7 @@ export function LeadForm({ metier, ville }: { metier: string; ville: string }) {
       </div>
       <div className="field">
         <label htmlFor="lead-besoin">Votre besoin</label>
-        <textarea id="lead-besoin" className="textarea" name="besoin" style={{ minHeight: 100 }} />
+        <textarea id="lead-besoin" className="textarea" name="besoin" style={{ minHeight: 100 }} placeholder="Ex : j'ai des vidéos de chantier à monter chaque semaine" />
       </div>
       {erreur && <p className="erreur">{erreur}</p>}
       <button className="btn" disabled={etat === 'envoi'}>
